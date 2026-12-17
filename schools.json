@@ -1,0 +1,1271 @@
+{
+  "title": "اطلس مدارس عشایری شهرستان شیروان",
+  "version": 2,
+  "count": 79,
+  "schools": [
+    {
+      "school_code": "40978838",
+      "school_name": "شهید مهدی اصغرزاده",
+      "educational_guide": "جلال عدالت",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 1,
+        "total": 2
+      },
+      "location": {
+        "latitude": 38.184303,
+        "longitude": 56.372139
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53732901",
+      "school_name": "کاوانلو تیره 1",
+      "educational_guide": "جلال عدالت",
+      "classrooms": 1,
+      "students": {
+        "girls": 7,
+        "boys": 6,
+        "total": 13
+      },
+      "location": {
+        "latitude": 37.808056,
+        "longitude": 56.881583
+      },
+      "facility_type": "ساختنمان آجری سیمانی"
+    },
+    {
+      "school_code": "53733101",
+      "school_name": "کاوانلو تیره 2",
+      "educational_guide": "جلال عدالت",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 2,
+        "total": 4
+      },
+      "location": {
+        "latitude": 37.741813,
+        "longitude": 56.926134
+      },
+      "facility_type": "ساختنمان آجری سیمانی"
+    },
+    {
+      "school_code": "53747008",
+      "school_name": "عشایری ملوانلو تیره 4",
+      "educational_guide": "جلال عدالت",
+      "classrooms": 1,
+      "students": {
+        "girls": 4,
+        "boys": 0,
+        "total": 4
+      },
+      "location": {
+        "latitude": 37.712557,
+        "longitude": 57.009603
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53747103",
+      "school_name": "عشایری ملوانلو تیره 3",
+      "educational_guide": "جلال عدالت",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 1,
+        "total": 1
+      },
+      "location": {
+        "latitude": 37.709574,
+        "longitude": 57.02252
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53748909",
+      "school_name": "عشایر حلوا چشمه",
+      "educational_guide": "جلال عدالت",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 2,
+        "total": 3
+      },
+      "location": {
+        "latitude": 37.837772,
+        "longitude": 56.961333
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "95142851",
+      "school_name": "شهید صداقت",
+      "educational_guide": "جلال عدالت",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 2,
+        "total": 2
+      },
+      "location": {
+        "latitude": 37.651654,
+        "longitude": 56.982227
+      },
+      "facility_type": "ساختمان"
+    },
+    {
+      "school_code": "96044649",
+      "school_name": "عشایررباط تیره 1",
+      "educational_guide": "جلال عدالت",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 2,
+        "total": 3
+      },
+      "location": {
+        "latitude": 38.139226,
+        "longitude": 56.365067
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53732700",
+      "school_name": "خیراباد تیره  3",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 7,
+        "boys": 10,
+        "total": 17
+      },
+      "location": {
+        "latitude": 38.016852,
+        "longitude": 55.991394
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53732605",
+      "school_name": "نامانلوتیره 2",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 2,
+        "total": 3
+      },
+      "location": {
+        "latitude": 38.031855,
+        "longitude": 56.029588
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53749001",
+      "school_name": "عشایربلغان",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 4,
+        "boys": 4,
+        "total": 8
+      },
+      "location": {
+        "latitude": 38.012566,
+        "longitude": 55.868555
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53733300",
+      "school_name": "هشت مرخ مراوه",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 4,
+        "boys": 2,
+        "total": 6
+      },
+      "location": {
+        "latitude": 38.00741,
+        "longitude": 55.859335
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53759401",
+      "school_name": "شهیدرمضانی",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 4,
+        "boys": 0,
+        "total": 4
+      },
+      "location": {
+        "latitude": 38.025516,
+        "longitude": 55.817021
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53739703",
+      "school_name": "اسلام آبادتیره ا",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 2,
+        "total": 2
+      },
+      "location": {
+        "latitude": 38.011258,
+        "longitude": 55.915822
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53752301",
+      "school_name": "آموزشگاه عشایری بیک گوگلان",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 2,
+        "total": 3
+      },
+      "location": {
+        "latitude": 38.059066,
+        "longitude": 55.929877
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53732108",
+      "school_name": "ترانلوتیره 1",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 4,
+        "boys": 4,
+        "total": 8
+      },
+      "location": {
+        "latitude": 38.022893,
+        "longitude": 55.936393
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53732203",
+      "school_name": "ترانلو تیره 2",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 2,
+        "total": 3
+      },
+      "location": {
+        "latitude": 38.03047,
+        "longitude": 55.838165
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53732309",
+      "school_name": "سیبکانلوتیره 1",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 3,
+        "boys": 3,
+        "total": 6
+      },
+      "location": {
+        "latitude": 38.023365,
+        "longitude": 55.919604
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53732404",
+      "school_name": "سیبکانلوتیره 2",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 3,
+        "boys": 5,
+        "total": 8
+      },
+      "location": {
+        "latitude": 38.025374,
+        "longitude": 55.965377
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53731709",
+      "school_name": "میلانلو عشایر",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 1,
+        "total": 2
+      },
+      "location": {
+        "latitude": 38.024306,
+        "longitude": 55.984032
+      },
+      "facility_type": "ساختمان گلی سنگی"
+    },
+    {
+      "school_code": "53732002",
+      "school_name": "ترانلوتیره 3",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 1,
+        "total": 3
+      },
+      "location": {
+        "latitude": 38.069829,
+        "longitude": 55.903989
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "57675507",
+      "school_name": "تپه خانلق",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 1,
+        "total": 3
+      },
+      "location": {
+        "latitude": 38.006801,
+        "longitude": 55.983968
+      },
+      "facility_type": "خانه عشایر"
+    },
+    {
+      "school_code": "40978840",
+      "school_name": "شهید پارسا سوزنی",
+      "educational_guide": "سید حسن باقرزاده",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 1,
+        "total": 3
+      },
+      "location": {
+        "latitude": 37.753806,
+        "longitude": 55.381895
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53731201",
+      "school_name": "قولیانلوتیره 1",
+      "educational_guide": "سید حسن باقرزاده",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 1,
+        "total": 1
+      },
+      "location": {
+        "latitude": 37.749477,
+        "longitude": 55.384874
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53733205",
+      "school_name": "رباط _عشایر",
+      "educational_guide": "سید حسن باقرزاده",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 2,
+        "total": 2
+      },
+      "location": {
+        "latitude": 37.747346,
+        "longitude": 55.360552
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53747304",
+      "school_name": "عشایری قلعه حسن",
+      "educational_guide": "سید حسن باقرزاده",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 1,
+        "total": 2
+      },
+      "location": {
+        "latitude": 37.683979,
+        "longitude": 55.308369
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53747801",
+      "school_name": "عشایری نقدو",
+      "educational_guide": "سید حسن باقرزاده",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 8,
+        "total": 9
+      },
+      "location": {
+        "latitude": 37.667059,
+        "longitude": 55.418561
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53748105",
+      "school_name": "عشایرنظرمحمدتیره 1",
+      "educational_guide": "سید حسن باقرزاده",
+      "classrooms": 1,
+      "students": {
+        "girls": 9,
+        "boys": 5,
+        "total": 14
+      },
+      "location": {
+        "latitude": 37.653501,
+        "longitude": 55.461334
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53748708",
+      "school_name": "عشایری شهید ستاررمضانی",
+      "educational_guide": "سید حسن باقرزاده",
+      "classrooms": 1,
+      "students": {
+        "girls": 3,
+        "boys": 3,
+        "total": 6
+      },
+      "location": {
+        "latitude": 37.656411,
+        "longitude": 55.492487
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53759103",
+      "school_name": "نظرمحمدتیره 2",
+      "educational_guide": "سید حسن باقرزاده",
+      "classrooms": 1,
+      "students": {
+        "girls": 3,
+        "boys": 4,
+        "total": 7
+      },
+      "location": {
+        "latitude": 37.609094,
+        "longitude": 55.378298
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53759304",
+      "school_name": "نقدوتیره 2",
+      "educational_guide": "سید حسن باقرزاده",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 1,
+        "total": 3
+      },
+      "location": {
+        "latitude": 37.67358,
+        "longitude": 55.333122
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53715608",
+      "school_name": "باچوانلو_تیره 2",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 1,
+      "students": {
+        "girls": 7,
+        "boys": 3,
+        "total": 10
+      },
+      "location": {
+        "latitude": 37.848437,
+        "longitude": 55.995531
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53726701",
+      "school_name": "باچوانلوتیره 1",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 1,
+      "students": {
+        "girls": 7,
+        "boys": 7,
+        "total": 14
+      },
+      "location": {
+        "latitude": 37.836678,
+        "longitude": 56.046504
+      },
+      "facility_type": "ساختمان"
+    },
+    {
+      "school_code": "53731000",
+      "school_name": "عمارلو عشایر",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 5,
+        "total": 5
+      },
+      "location": {
+        "latitude": 37.865297,
+        "longitude": 55.884303
+      },
+      "facility_type": "ساختمان"
+    },
+    {
+      "school_code": "53731307",
+      "school_name": "قهرمانلوتیره 1",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 1,
+      "students": {
+        "girls": 7,
+        "boys": 8,
+        "total": 15
+      },
+      "location": {
+        "latitude": 37.808743,
+        "longitude": 55.724112
+      },
+      "facility_type": "ساختمان"
+    },
+    {
+      "school_code": "53731804",
+      "school_name": "روتانلوعشایر",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 7,
+        "total": 7
+      },
+      "location": {
+        "latitude": 37.946627,
+        "longitude": 55.663372
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53746905",
+      "school_name": "عشایری شهیدعظیمیان",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 0,
+        "total": 2
+      },
+      "location": {
+        "latitude": 37.816645,
+        "longitude": 55.793543
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53748602",
+      "school_name": "عشایری روتانلوتیره 2",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 1,
+      "students": {
+        "girls": 6,
+        "boys": 4,
+        "total": 10
+      },
+      "location": {
+        "latitude": 37.944379,
+        "longitude": 55.68806
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53759209",
+      "school_name": "ملوانلوتیره 5",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 1,
+      "students": {
+        "girls": 3,
+        "boys": 4,
+        "total": 7
+      },
+      "location": {
+        "latitude": 37.812623,
+        "longitude": 55.652238
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "95142855",
+      "school_name": "شهید ایمانی",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 2,
+      "students": {
+        "girls": 4,
+        "boys": 1,
+        "total": 5
+      },
+      "location": {
+        "latitude": 37.841222,
+        "longitude": 56.038597
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "95142856",
+      "school_name": "شهید رجعتی",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 11,
+        "total": 12
+      },
+      "location": {
+        "latitude": 37.852758,
+        "longitude": 55.948386
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "96044648",
+      "school_name": "عشایر تپه جیک",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 1,
+      "students": {
+        "girls": 7,
+        "boys": 3,
+        "total": 10
+      },
+      "location": {
+        "latitude": 37.823934,
+        "longitude": 55.69874
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "96069727",
+      "school_name": "عشایر پرسیمان",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 2,
+      "students": {
+        "girls": 2,
+        "boys": 3,
+        "total": 5
+      },
+      "location": {
+        "latitude": 37.801387,
+        "longitude": 55.743174
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "96118526",
+      "school_name": "هشت مرخ مانه سفیدار",
+      "educational_guide": "سید محسن علوی",
+      "classrooms": 1,
+      "students": {
+        "girls": 7,
+        "boys": 8,
+        "total": 15
+      },
+      "location": {
+        "latitude": 37.808743,
+        "longitude": 55.724112
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53731106",
+      "school_name": "قولیانلو تیره 2",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 2,
+        "total": 5
+      },
+      "location": {
+        "latitude": 37.937351,
+        "longitude": 55.744833
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53731901",
+      "school_name": "هفت چاه عشایر",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 2,
+        "total": 4
+      },
+      "location": {
+        "latitude": 37.923594,
+        "longitude": 55.788675
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53746801",
+      "school_name": "عشایری قپز",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 0,
+        "total": 2
+      },
+      "location": {
+        "latitude": 37.918017,
+        "longitude": 55.765599
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53747505",
+      "school_name": "عشایری دشت تقر 1",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 2,
+        "total": 2
+      },
+      "location": {
+        "latitude": 37.990001,
+        "longitude": 55.66834
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53747600",
+      "school_name": "عشایری دشت تقر2",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 3,
+        "total": 3
+      },
+      "location": {
+        "latitude": 37.968327,
+        "longitude": 55.605045
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53748200",
+      "school_name": "عشایری سرخ قلعه",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 0,
+        "total": 2
+      },
+      "location": {
+        "latitude": 37.916396,
+        "longitude": 55.818806
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53748306",
+      "school_name": "عشایری باچوانلوتیره 4",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 2,
+        "total": 4
+      },
+      "location": {
+        "latitude": 38.081876,
+        "longitude": 55.638347
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53748401",
+      "school_name": "عشایری قره چاردک 1",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 4,
+        "boys": 1,
+        "total": 5
+      },
+      "location": {
+        "latitude": 37.923915,
+        "longitude": 55.792954
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53748803",
+      "school_name": "عشایری قره چاردک 2",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 6,
+        "boys": 6,
+        "total": 12
+      },
+      "location": {
+        "latitude": 37.965188,
+        "longitude": 55.725315
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53759008",
+      "school_name": "عشایری هفت چاه تیره 2",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 4,
+        "boys": 2,
+        "total": 6
+      },
+      "location": {
+        "latitude": 37.94415,
+        "longitude": 55.805159
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "95041762",
+      "school_name": "شهدای عشایر",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 5,
+        "boys": 10,
+        "total": 15
+      },
+      "location": {
+        "latitude": 37.952534,
+        "longitude": 55.637634
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "95142854",
+      "school_name": "شهید عمادی",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 5,
+        "total": 6
+      },
+      "location": {
+        "latitude": 38.081833,
+        "longitude": 55.638159
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "96118662",
+      "school_name": "قره چاردک 3",
+      "educational_guide": "محسن اسمعیلی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 2,
+        "total": 4
+      },
+      "location": {
+        "latitude": 37.963933,
+        "longitude": 55.728187
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53731402",
+      "school_name": "خیرابادتیره 1",
+      "educational_guide": "هادی الهی",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 4,
+        "total": 5
+      },
+      "location": {
+        "latitude": 37.804505,
+        "longitude": 55.520207
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53731508",
+      "school_name": "خیراباد تیره 2",
+      "educational_guide": "هادی الهی",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 2,
+        "total": 2
+      },
+      "location": {
+        "latitude": 37.825987,
+        "longitude": 55.502295
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53732501",
+      "school_name": "نامانلوتیره1",
+      "educational_guide": "هادی الهی",
+      "classrooms": 1,
+      "students": {
+        "girls": 4,
+        "boys": 0,
+        "total": 4
+      },
+      "location": {
+        "latitude": 37.859033,
+        "longitude": 55.509529
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53742400",
+      "school_name": "عشایرکلاته زمان",
+      "educational_guide": "هادی الهی",
+      "classrooms": 1,
+      "students": {
+        "girls": 8,
+        "boys": 4,
+        "total": 12
+      },
+      "location": {
+        "latitude": 37.785965,
+        "longitude": 55.446797
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53747401",
+      "school_name": "عشایری سرداب",
+      "educational_guide": "هادی الهی",
+      "classrooms": 1,
+      "students": {
+        "girls": 4,
+        "boys": 11,
+        "total": 15
+      },
+      "location": {
+        "latitude": 37.824963,
+        "longitude": 55.508831
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53747706",
+      "school_name": "عشایری میلانلوتیره 2",
+      "educational_guide": "هادی الهی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 3,
+        "total": 5
+      },
+      "location": {
+        "latitude": 37.816602,
+        "longitude": 55.462916
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53748001",
+      "school_name": "عشایری کلاته زمان تیره 2",
+      "educational_guide": "هادی الهی",
+      "classrooms": 1,
+      "students": {
+        "girls": 7,
+        "boys": 5,
+        "total": 12
+      },
+      "location": {
+        "latitude": 37.86681,
+        "longitude": 55.509265
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53749107",
+      "school_name": "عشایربیگ",
+      "educational_guide": "هادی الهی",
+      "classrooms": 1,
+      "students": {
+        "girls": 3,
+        "boys": 1,
+        "total": 4
+      },
+      "location": {
+        "latitude": 37.806393,
+        "longitude": 55.511482
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "96069728",
+      "school_name": "عمارلو عشایر تیره 1",
+      "educational_guide": "هادی الهی",
+      "classrooms": 1,
+      "students": {
+        "girls": 8,
+        "boys": 2,
+        "total": 10
+      },
+      "location": {
+        "latitude": 37.804347,
+        "longitude": 55.535981
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "96069946",
+      "school_name": "عشایری سرداب تیره 2",
+      "educational_guide": "هادی الهی",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 3,
+        "total": 3
+      },
+      "location": {
+        "latitude": 37.801283,
+        "longitude": 55.420563
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "40978839",
+      "school_name": "شهید علی رستمی",
+      "educational_guide": "یونس حسینی",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 4,
+        "total": 4
+      },
+      "location": {
+        "latitude": 37.887133,
+        "longitude": 55.659477
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53731603",
+      "school_name": "قهرمانلو تیره 2",
+      "educational_guide": "یونس حسینی",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 3,
+        "total": 4
+      },
+      "location": {
+        "latitude": 37.862464,
+        "longitude": 55.321179
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53732806",
+      "school_name": "قهرمانلوشامیر",
+      "educational_guide": "یونس حسینی",
+      "classrooms": 1,
+      "students": {
+        "girls": 3,
+        "boys": 3,
+        "total": 6
+      },
+      "location": {
+        "latitude": 37.800703,
+        "longitude": 55.413549
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53736909",
+      "school_name": "قهرمانلوتیره 3",
+      "educational_guide": "یونس حسینی",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 2,
+        "total": 2
+      },
+      "location": {
+        "latitude": 37.836381,
+        "longitude": 55.324929
+      },
+      "facility_type": "ساختمان سیمانی نیاز به تعمیر"
+    },
+    {
+      "school_code": "53738500",
+      "school_name": "عشایرقهرمانلوتیره 5",
+      "educational_guide": "یونس حسینی",
+      "classrooms": 1,
+      "students": {
+        "girls": 4,
+        "boys": 3,
+        "total": 7
+      },
+      "location": {
+        "latitude": 37.799207,
+        "longitude": 55.38951
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53738606",
+      "school_name": "عشایرباچوانلوتیره 3",
+      "educational_guide": "یونس حسینی",
+      "classrooms": 1,
+      "students": {
+        "girls": 5,
+        "boys": 4,
+        "total": 9
+      },
+      "location": {
+        "latitude": 37.893981,
+        "longitude": 55.296938
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53738701",
+      "school_name": "عشایرچوبانجق",
+      "educational_guide": "یونس حسینی",
+      "classrooms": 1,
+      "students": {
+        "girls": 6,
+        "boys": 5,
+        "total": 11
+      },
+      "location": {
+        "latitude": 37.90824,
+        "longitude": 55.325645
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53738807",
+      "school_name": "عشایرقهرمانلوتیره 4",
+      "educational_guide": "یونس حسینی",
+      "classrooms": 2,
+      "students": {
+        "girls": 1,
+        "boys": 4,
+        "total": 5
+      },
+      "location": {
+        "latitude": 37.793707,
+        "longitude": 55.3595
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "53747907",
+      "school_name": "عشایری ملوانلوتیره 1",
+      "educational_guide": "یونس حسینی",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 2,
+        "total": 3
+      },
+      "location": {
+        "latitude": 37.858652,
+        "longitude": 55.596037
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "80045795",
+      "school_name": "شهدای مرزبانی",
+      "educational_guide": "یونس حسینی",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 3,
+        "total": 4
+      },
+      "location": {
+        "latitude": 37.796117,
+        "longitude": 55.398468
+      },
+      "facility_type": "ساختمان گلی سنگی"
+    },
+    {
+      "school_code": "95142853",
+      "school_name": "شهید جوادی",
+      "educational_guide": "یونس حسینی",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 2,
+        "total": 2
+      },
+      "location": {
+        "latitude": 37.855291,
+        "longitude": 55.646061
+      },
+      "facility_type": "کانکس"
+    },
+    {
+      "school_code": "95142857",
+      "school_name": "شهید احیا حسنی",
+      "educational_guide": "یونس حسینی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 1,
+        "total": 3
+      },
+      "location": {
+        "latitude": 37.835054,
+        "longitude": 55.566274
+      },
+      "facility_type": "کانکس"
+    }
+  ]
+}
