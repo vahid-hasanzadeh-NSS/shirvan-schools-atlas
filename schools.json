@@ -1,11 +1,13 @@
 {
   "title": "اطلس مدارس عشایری شهرستان شیروان",
-  "version": 2,
+  "version": 3,
   "count": 79,
   "schools": [
     {
-      "school_code": "40978838",
+      "row": 1,
+      "school_code": 40978838,
       "school_name": "شهید مهدی اصغرزاده",
+      "manager_name": "سهیل قربان پور",
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
@@ -13,6 +15,7 @@
         "boys": 1,
         "total": 2
       },
+      "GIS": "38.184303, 56.372139",
       "location": {
         "latitude": 38.184303,
         "longitude": 56.372139
@@ -20,8 +23,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53732901",
+      "row": 2,
+      "school_code": 53732901,
       "school_name": "کاوانلو تیره 1",
+      "manager_name": "جواد محمدی",
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
@@ -29,6 +34,7 @@
         "boys": 6,
         "total": 13
       },
+      "GIS": "37.808056, 56.881583",
       "location": {
         "latitude": 37.808056,
         "longitude": 56.881583
@@ -36,8 +42,10 @@
       "facility_type": "ساختنمان آجری سیمانی"
     },
     {
-      "school_code": "53733101",
+      "row": 3,
+      "school_code": 53733101,
       "school_name": "کاوانلو تیره 2",
+      "manager_name": "ولی امامی",
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
@@ -45,6 +53,7 @@
         "boys": 2,
         "total": 4
       },
+      "GIS": "37.741813, 56.926134",
       "location": {
         "latitude": 37.741813,
         "longitude": 56.926134
@@ -52,8 +61,10 @@
       "facility_type": "ساختنمان آجری سیمانی"
     },
     {
-      "school_code": "53747008",
+      "row": 4,
+      "school_code": 53747008,
       "school_name": "عشایری ملوانلو تیره 4",
+      "manager_name": "ابوالحسن صابر ورگ",
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
@@ -61,6 +72,7 @@
         "boys": 0,
         "total": 4
       },
+      "GIS": "37.712557, 57.009603",
       "location": {
         "latitude": 37.712557,
         "longitude": 57.009603
@@ -68,8 +80,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53747103",
+      "row": 5,
+      "school_code": 53747103,
       "school_name": "عشایری ملوانلو تیره 3",
+      "manager_name": "محمدعلی گلدی پور",
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
@@ -77,6 +91,7 @@
         "boys": 1,
         "total": 1
       },
+      "GIS": "37.709574, 57.022520",
       "location": {
         "latitude": 37.709574,
         "longitude": 57.02252
@@ -84,8 +99,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53748909",
+      "row": 6,
+      "school_code": 53748909,
       "school_name": "عشایر حلوا چشمه",
+      "manager_name": "ولی امامی (شیفت)",
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
@@ -93,6 +110,7 @@
         "boys": 2,
         "total": 3
       },
+      "GIS": "37.837772, 56.961333",
       "location": {
         "latitude": 37.837772,
         "longitude": 56.961333
@@ -100,8 +118,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "95142851",
+      "row": 7,
+      "school_code": 95142851,
       "school_name": "شهید صداقت",
+      "manager_name": "اشرف خسروانی درپرچین",
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
@@ -109,6 +129,7 @@
         "boys": 2,
         "total": 2
       },
+      "GIS": "37.651654, 56.982227",
       "location": {
         "latitude": 37.651654,
         "longitude": 56.982227
@@ -116,8 +137,10 @@
       "facility_type": "ساختمان"
     },
     {
-      "school_code": "96044649",
+      "row": 8,
+      "school_code": 96044649,
       "school_name": "عشایررباط تیره 1",
+      "manager_name": "حسین حسن زاده",
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
@@ -125,6 +148,7 @@
         "boys": 2,
         "total": 3
       },
+      "GIS": "38.139226, 56.365067",
       "location": {
         "latitude": 38.139226,
         "longitude": 56.365067
@@ -132,8 +156,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53732700",
+      "row": 9,
+      "school_code": 53732700,
       "school_name": "خیراباد تیره  3",
+      "manager_name": "امیر محمد لطیفی",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -141,6 +167,7 @@
         "boys": 10,
         "total": 17
       },
+      "GIS": "38.016852, 55.991394",
       "location": {
         "latitude": 38.016852,
         "longitude": 55.991394
@@ -148,8 +175,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53732605",
+      "row": 10,
+      "school_code": 53732605,
       "school_name": "نامانلوتیره 2",
+      "manager_name": "امين عيدمحمدزاده عبداباد",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -157,6 +186,7 @@
         "boys": 2,
         "total": 3
       },
+      "GIS": "38.031855, 56.029588",
       "location": {
         "latitude": 38.031855,
         "longitude": 56.029588
@@ -164,8 +194,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53749001",
+      "row": 11,
+      "school_code": 53749001,
       "school_name": "عشایربلغان",
+      "manager_name": "مهدی رشیدی توپکانلو",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -173,6 +205,7 @@
         "boys": 4,
         "total": 8
       },
+      "GIS": "38.012566, 55.868555",
       "location": {
         "latitude": 38.012566,
         "longitude": 55.868555
@@ -180,8 +213,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53733300",
+      "row": 12,
+      "school_code": 53733300,
       "school_name": "هشت مرخ مراوه",
+      "manager_name": "امین مقدس کورکانلو",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -189,6 +224,7 @@
         "boys": 2,
         "total": 6
       },
+      "GIS": "38.007410, 55.859335",
       "location": {
         "latitude": 38.00741,
         "longitude": 55.859335
@@ -196,8 +232,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53759401",
+      "row": 13,
+      "school_code": 53759401,
       "school_name": "شهیدرمضانی",
+      "manager_name": "محمد رضا پناهی",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -205,6 +243,7 @@
         "boys": 0,
         "total": 4
       },
+      "GIS": "38.025516, 55.817021",
       "location": {
         "latitude": 38.025516,
         "longitude": 55.817021
@@ -212,8 +251,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53739703",
+      "row": 14,
+      "school_code": 53739703,
       "school_name": "اسلام آبادتیره ا",
+      "manager_name": "جلیل نشان",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -221,6 +262,7 @@
         "boys": 2,
         "total": 2
       },
+      "GIS": "38.011258,  55.915822",
       "location": {
         "latitude": 38.011258,
         "longitude": 55.915822
@@ -228,8 +270,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53752301",
+      "row": 15,
+      "school_code": 53752301,
       "school_name": "آموزشگاه عشایری بیک گوگلان",
+      "manager_name": "علی محمد نادری",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -237,6 +281,7 @@
         "boys": 2,
         "total": 3
       },
+      "GIS": "38.059066, 55.929877",
       "location": {
         "latitude": 38.059066,
         "longitude": 55.929877
@@ -244,8 +289,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53732108",
+      "row": 16,
+      "school_code": 53732108,
       "school_name": "ترانلوتیره 1",
+      "manager_name": "جلیل نشان (شیفت)",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -253,6 +300,7 @@
         "boys": 4,
         "total": 8
       },
+      "GIS": "38.022893, 55.936393",
       "location": {
         "latitude": 38.022893,
         "longitude": 55.936393
@@ -260,8 +308,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53732203",
+      "row": 17,
+      "school_code": 53732203,
       "school_name": "ترانلو تیره 2",
+      "manager_name": "محمد کاظم زاده مایوان",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -269,6 +319,7 @@
         "boys": 2,
         "total": 3
       },
+      "GIS": "38.030470, 55.838165",
       "location": {
         "latitude": 38.03047,
         "longitude": 55.838165
@@ -276,8 +327,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53732309",
+      "row": 18,
+      "school_code": 53732309,
       "school_name": "سیبکانلوتیره 1",
+      "manager_name": "جواد قوی هیکل بوانلو",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -285,6 +338,7 @@
         "boys": 3,
         "total": 6
       },
+      "GIS": "38.023365, 55.919604",
       "location": {
         "latitude": 38.023365,
         "longitude": 55.919604
@@ -292,8 +346,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53732404",
+      "row": 19,
+      "school_code": 53732404,
       "school_name": "سیبکانلوتیره 2",
+      "manager_name": "عارف قوی اندام",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -301,6 +357,7 @@
         "boys": 5,
         "total": 8
       },
+      "GIS": "38.025374, 55.965377",
       "location": {
         "latitude": 38.025374,
         "longitude": 55.965377
@@ -308,8 +365,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53731709",
+      "row": 20,
+      "school_code": 53731709,
       "school_name": "میلانلو عشایر",
+      "manager_name": "محمد مهدی بک زاده باغان",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -317,6 +376,7 @@
         "boys": 1,
         "total": 2
       },
+      "GIS": "38.024306, 55.984032",
       "location": {
         "latitude": 38.024306,
         "longitude": 55.984032
@@ -324,8 +384,10 @@
       "facility_type": "ساختمان گلی سنگی"
     },
     {
-      "school_code": "53732002",
+      "row": 21,
+      "school_code": 53732002,
       "school_name": "ترانلوتیره 3",
+      "manager_name": "کیوان نادری",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -333,6 +395,7 @@
         "boys": 1,
         "total": 3
       },
+      "GIS": "38.069829, 55.903989",
       "location": {
         "latitude": 38.069829,
         "longitude": 55.903989
@@ -340,8 +403,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "57675507",
+      "row": 22,
+      "school_code": 57675507,
       "school_name": "تپه خانلق",
+      "manager_name": "مهدی آقاخانی",
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
@@ -349,6 +414,7 @@
         "boys": 1,
         "total": 3
       },
+      "GIS": "38.006801, 55.983968",
       "location": {
         "latitude": 38.006801,
         "longitude": 55.983968
@@ -356,8 +422,10 @@
       "facility_type": "خانه عشایر"
     },
     {
-      "school_code": "40978840",
+      "row": 23,
+      "school_code": 40978840,
       "school_name": "شهید پارسا سوزنی",
+      "manager_name": "علی کریمیان باغ محله(شیفت)",
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
@@ -365,6 +433,7 @@
         "boys": 1,
         "total": 3
       },
+      "GIS": "37.753806, 55.381895",
       "location": {
         "latitude": 37.753806,
         "longitude": 55.381895
@@ -372,8 +441,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53731201",
+      "row": 24,
+      "school_code": 53731201,
       "school_name": "قولیانلوتیره 1",
+      "manager_name": "امیر علی محمدی زارع(شیفت)",
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
@@ -381,6 +452,7 @@
         "boys": 1,
         "total": 1
       },
+      "GIS": "37.749477, 55.384874",
       "location": {
         "latitude": 37.749477,
         "longitude": 55.384874
@@ -388,8 +460,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53733205",
+      "row": 25,
+      "school_code": 53733205,
       "school_name": "رباط _عشایر",
+      "manager_name": "مرتضی کاظم پور",
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
@@ -397,6 +471,7 @@
         "boys": 2,
         "total": 2
       },
+      "GIS": "37.747346, 55.360552",
       "location": {
         "latitude": 37.747346,
         "longitude": 55.360552
@@ -404,8 +479,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53747304",
+      "row": 26,
+      "school_code": 53747304,
       "school_name": "عشایری قلعه حسن",
+      "manager_name": "امیر علی محمدی زارع(شیفت اصلی)",
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
@@ -413,6 +490,7 @@
         "boys": 1,
         "total": 2
       },
+      "GIS": "37.683979, 55.308369",
       "location": {
         "latitude": 37.683979,
         "longitude": 55.308369
@@ -420,8 +498,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53747801",
+      "row": 27,
+      "school_code": 53747801,
       "school_name": "عشایری نقدو",
+      "manager_name": "حسن خوش خبرامیرانلو(شیفت)",
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
@@ -429,6 +509,7 @@
         "boys": 8,
         "total": 9
       },
+      "GIS": "37.667059,  55.418561",
       "location": {
         "latitude": 37.667059,
         "longitude": 55.418561
@@ -436,8 +517,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53748105",
+      "row": 28,
+      "school_code": 53748105,
       "school_name": "عشایرنظرمحمدتیره 1",
+      "manager_name": "علی حیدر پور سکه",
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
@@ -445,6 +528,7 @@
         "boys": 5,
         "total": 14
       },
+      "GIS": "37.653501, 55.461334",
       "location": {
         "latitude": 37.653501,
         "longitude": 55.461334
@@ -452,8 +536,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53748708",
+      "row": 29,
+      "school_code": 53748708,
       "school_name": "عشایری شهید ستاررمضانی",
+      "manager_name": "حسن خوش خبرامیرانلو",
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
@@ -461,6 +547,7 @@
         "boys": 3,
         "total": 6
       },
+      "GIS": "37.656411, 55.492487",
       "location": {
         "latitude": 37.656411,
         "longitude": 55.492487
@@ -468,8 +555,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53759103",
+      "row": 30,
+      "school_code": 53759103,
       "school_name": "نظرمحمدتیره 2",
+      "manager_name": "سیدسعید حسین زاده",
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
@@ -477,6 +566,7 @@
         "boys": 4,
         "total": 7
       },
+      "GIS": "37.609094, 55.378298",
       "location": {
         "latitude": 37.609094,
         "longitude": 55.378298
@@ -484,8 +574,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53759304",
+      "row": 31,
+      "school_code": 53759304,
       "school_name": "نقدوتیره 2",
+      "manager_name": "سینا سیف اله زاده",
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
@@ -493,6 +585,7 @@
         "boys": 1,
         "total": 3
       },
+      "GIS": "37.673580, 55.333122",
       "location": {
         "latitude": 37.67358,
         "longitude": 55.333122
@@ -500,8 +593,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53715608",
+      "row": 32,
+      "school_code": 53715608,
       "school_name": "باچوانلو_تیره 2",
+      "manager_name": "وحید گوهرنیا",
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
@@ -509,6 +604,7 @@
         "boys": 3,
         "total": 10
       },
+      "GIS": "37.848437, 55.995531",
       "location": {
         "latitude": 37.848437,
         "longitude": 55.995531
@@ -516,8 +612,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53726701",
+      "row": 33,
+      "school_code": 53726701,
       "school_name": "باچوانلوتیره 1",
+      "manager_name": "میلاد علینژاد",
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
@@ -525,6 +623,7 @@
         "boys": 7,
         "total": 14
       },
+      "GIS": "37.836678, 56.046504",
       "location": {
         "latitude": 37.836678,
         "longitude": 56.046504
@@ -532,8 +631,10 @@
       "facility_type": "ساختمان"
     },
     {
-      "school_code": "53731000",
+      "row": 34,
+      "school_code": 53731000,
       "school_name": "عمارلو عشایر",
+      "manager_name": "مصطفی رسولی",
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
@@ -541,6 +642,7 @@
         "boys": 5,
         "total": 5
       },
+      "GIS": "37.865297,55.884303",
       "location": {
         "latitude": 37.865297,
         "longitude": 55.884303
@@ -548,8 +650,10 @@
       "facility_type": "ساختمان"
     },
     {
-      "school_code": "53731307",
+      "row": 35,
+      "school_code": 53731307,
       "school_name": "قهرمانلوتیره 1",
+      "manager_name": "یاسین بختیاری",
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
@@ -557,6 +661,7 @@
         "boys": 8,
         "total": 15
       },
+      "GIS": "37.808743, 55.724112",
       "location": {
         "latitude": 37.808743,
         "longitude": 55.724112
@@ -564,8 +669,10 @@
       "facility_type": "ساختمان"
     },
     {
-      "school_code": "53731804",
+      "row": 36,
+      "school_code": 53731804,
       "school_name": "روتانلوعشایر",
+      "manager_name": "پوریا جعفری",
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
@@ -573,6 +680,7 @@
         "boys": 7,
         "total": 7
       },
+      "GIS": "37.946627, 55.663372",
       "location": {
         "latitude": 37.946627,
         "longitude": 55.663372
@@ -580,8 +688,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53746905",
+      "row": 37,
+      "school_code": 53746905,
       "school_name": "عشایری شهیدعظیمیان",
+      "manager_name": "میلاد زمانی",
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
@@ -589,6 +699,7 @@
         "boys": 0,
         "total": 2
       },
+      "GIS": "37.816645, 55.793543",
       "location": {
         "latitude": 37.816645,
         "longitude": 55.793543
@@ -596,8 +707,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53748602",
+      "row": 38,
+      "school_code": 53748602,
       "school_name": "عشایری روتانلوتیره 2",
+      "manager_name": "سید حسین جعفرزاده",
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
@@ -605,6 +718,7 @@
         "boys": 4,
         "total": 10
       },
+      "GIS": "37.944379, 55.688060",
       "location": {
         "latitude": 37.944379,
         "longitude": 55.68806
@@ -612,8 +726,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53759209",
+      "row": 39,
+      "school_code": 53759209,
       "school_name": "ملوانلوتیره 5",
+      "manager_name": "محمد فضلی قهرمانلو",
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
@@ -621,6 +737,7 @@
         "boys": 4,
         "total": 7
       },
+      "GIS": "37.812623, 55.652238",
       "location": {
         "latitude": 37.812623,
         "longitude": 55.652238
@@ -628,8 +745,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "95142855",
+      "row": 40,
+      "school_code": 95142855,
       "school_name": "شهید ایمانی",
+      "manager_name": "سجاد سعادت (شیفت دارد)",
       "educational_guide": "سید محسن علوی",
       "classrooms": 2,
       "students": {
@@ -637,6 +756,7 @@
         "boys": 1,
         "total": 5
       },
+      "GIS": "37.841222, 56.038597",
       "location": {
         "latitude": 37.841222,
         "longitude": 56.038597
@@ -644,8 +764,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "95142856",
+      "row": 41,
+      "school_code": 95142856,
       "school_name": "شهید رجعتی",
+      "manager_name": "اميرحسين صبور",
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
@@ -653,6 +775,7 @@
         "boys": 11,
         "total": 12
       },
+      "GIS": "37.852758, 55.948386",
       "location": {
         "latitude": 37.852758,
         "longitude": 55.948386
@@ -660,8 +783,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "96044648",
+      "row": 42,
+      "school_code": 96044648,
       "school_name": "عشایر تپه جیک",
+      "manager_name": "سیدسعید محسنی",
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
@@ -669,6 +794,7 @@
         "boys": 3,
         "total": 10
       },
+      "GIS": "37.823934, 55.698740",
       "location": {
         "latitude": 37.823934,
         "longitude": 55.69874
@@ -676,8 +802,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "96069727",
+      "row": 43,
+      "school_code": 96069727,
       "school_name": "عشایر پرسیمان",
+      "manager_name": "حیدرعلی شهیدیان (شیفت)",
       "educational_guide": "سید محسن علوی",
       "classrooms": 2,
       "students": {
@@ -685,6 +813,7 @@
         "boys": 3,
         "total": 5
       },
+      "GIS": "37.801387, 55.743174",
       "location": {
         "latitude": 37.801387,
         "longitude": 55.743174
@@ -692,8 +821,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "96118526",
+      "row": 44,
+      "school_code": 96118526,
       "school_name": "هشت مرخ مانه سفیدار",
+      "manager_name": "محمد رضا مایل",
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
@@ -701,6 +832,7 @@
         "boys": 8,
         "total": 15
       },
+      "GIS": "37.808743, 55.724112",
       "location": {
         "latitude": 37.808743,
         "longitude": 55.724112
@@ -708,8 +840,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53731106",
+      "row": 45,
+      "school_code": 53731106,
       "school_name": "قولیانلو تیره 2",
+      "manager_name": "امیر حسین حیدرزاده حصار",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -717,6 +851,7 @@
         "boys": 2,
         "total": 5
       },
+      "GIS": "37.937351, 55.744833",
       "location": {
         "latitude": 37.937351,
         "longitude": 55.744833
@@ -724,8 +859,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53731901",
+      "row": 46,
+      "school_code": 53731901,
       "school_name": "هفت چاه عشایر",
+      "manager_name": "داود جهاندیده",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -733,6 +870,7 @@
         "boys": 2,
         "total": 4
       },
+      "GIS": "37.923594, 55.788675",
       "location": {
         "latitude": 37.923594,
         "longitude": 55.788675
@@ -740,8 +878,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53746801",
+      "row": 47,
+      "school_code": 53746801,
       "school_name": "عشایری قپز",
+      "manager_name": "امیر حسین حیدرزاده حصار (شیفت)",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -749,6 +889,7 @@
         "boys": 0,
         "total": 2
       },
+      "GIS": "37.918017, 55.765599",
       "location": {
         "latitude": 37.918017,
         "longitude": 55.765599
@@ -756,8 +897,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53747505",
+      "row": 48,
+      "school_code": 53747505,
       "school_name": "عشایری دشت تقر 1",
+      "manager_name": "مهدی خودآرام",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -765,6 +908,7 @@
         "boys": 2,
         "total": 2
       },
+      "GIS": "37.990001, 55.668340",
       "location": {
         "latitude": 37.990001,
         "longitude": 55.66834
@@ -772,8 +916,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53747600",
+      "row": 49,
+      "school_code": 53747600,
       "school_name": "عشایری دشت تقر2",
+      "manager_name": "احمد فرهادی",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -781,6 +927,7 @@
         "boys": 3,
         "total": 3
       },
+      "GIS": "37.968327, 55.605045",
       "location": {
         "latitude": 37.968327,
         "longitude": 55.605045
@@ -788,8 +935,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53748200",
+      "row": 50,
+      "school_code": 53748200,
       "school_name": "عشایری سرخ قلعه",
+      "manager_name": "علی شکفته",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -797,6 +946,7 @@
         "boys": 0,
         "total": 2
       },
+      "GIS": "37.916396, 55.818806",
       "location": {
         "latitude": 37.916396,
         "longitude": 55.818806
@@ -804,8 +954,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53748306",
+      "row": 51,
+      "school_code": 53748306,
       "school_name": "عشایری باچوانلوتیره 4",
+      "manager_name": "علی تقویان",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -813,6 +965,7 @@
         "boys": 2,
         "total": 4
       },
+      "GIS": "38.081876, 55.638347",
       "location": {
         "latitude": 38.081876,
         "longitude": 55.638347
@@ -820,8 +973,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53748401",
+      "row": 52,
+      "school_code": 53748401,
       "school_name": "عشایری قره چاردک 1",
+      "manager_name": "موسی سعادتیار چوکانلو",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -829,6 +984,7 @@
         "boys": 1,
         "total": 5
       },
+      "GIS": "37.923915, 55.792954",
       "location": {
         "latitude": 37.923915,
         "longitude": 55.792954
@@ -836,8 +992,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53748803",
+      "row": 53,
+      "school_code": 53748803,
       "school_name": "عشایری قره چاردک 2",
+      "manager_name": "سید محمد مهدی ولی زاده سکه",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -845,6 +1003,7 @@
         "boys": 6,
         "total": 12
       },
+      "GIS": "37.965188, 55.725315",
       "location": {
         "latitude": 37.965188,
         "longitude": 55.725315
@@ -852,8 +1011,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53759008",
+      "row": 54,
+      "school_code": 53759008,
       "school_name": "عشایری هفت چاه تیره 2",
+      "manager_name": "بهنام حیدری",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -861,6 +1022,7 @@
         "boys": 2,
         "total": 6
       },
+      "GIS": "37.944150, 55.805159",
       "location": {
         "latitude": 37.94415,
         "longitude": 55.805159
@@ -868,8 +1030,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "95041762",
+      "row": 55,
+      "school_code": 95041762,
       "school_name": "شهدای عشایر",
+      "manager_name": "جعفر حبیبی قولانلو",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -877,6 +1041,7 @@
         "boys": 10,
         "total": 15
       },
+      "GIS": "37.952534, 55.637634",
       "location": {
         "latitude": 37.952534,
         "longitude": 55.637634
@@ -884,8 +1049,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "95142854",
+      "row": 56,
+      "school_code": 95142854,
       "school_name": "شهید عمادی",
+      "manager_name": "مهدی مومنی نسب",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -893,6 +1060,7 @@
         "boys": 5,
         "total": 6
       },
+      "GIS": "38.081833, 55.638159",
       "location": {
         "latitude": 38.081833,
         "longitude": 55.638159
@@ -900,8 +1068,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "96118662",
+      "row": 57,
+      "school_code": 96118662,
       "school_name": "قره چاردک 3",
+      "manager_name": "احسان مینا",
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
@@ -909,6 +1079,7 @@
         "boys": 2,
         "total": 4
       },
+      "GIS": "37.963933, 55.728187",
       "location": {
         "latitude": 37.963933,
         "longitude": 55.728187
@@ -916,8 +1087,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53731402",
+      "row": 58,
+      "school_code": 53731402,
       "school_name": "خیرابادتیره 1",
+      "manager_name": "متین طاهری",
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
@@ -925,6 +1098,7 @@
         "boys": 4,
         "total": 5
       },
+      "GIS": "37.804505, 55.520207",
       "location": {
         "latitude": 37.804505,
         "longitude": 55.520207
@@ -932,8 +1106,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53731508",
+      "row": 59,
+      "school_code": 53731508,
       "school_name": "خیراباد تیره 2",
+      "manager_name": "مهدی تنها",
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
@@ -941,6 +1117,7 @@
         "boys": 2,
         "total": 2
       },
+      "GIS": "37.825987, 55.502295",
       "location": {
         "latitude": 37.825987,
         "longitude": 55.502295
@@ -948,8 +1125,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53732501",
+      "row": 60,
+      "school_code": 53732501,
       "school_name": "نامانلوتیره1",
+      "manager_name": "مصطفی صابریان",
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
@@ -957,6 +1136,7 @@
         "boys": 0,
         "total": 4
       },
+      "GIS": "37.859033, 55.509529",
       "location": {
         "latitude": 37.859033,
         "longitude": 55.509529
@@ -964,8 +1144,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53742400",
+      "row": 61,
+      "school_code": 53742400,
       "school_name": "عشایرکلاته زمان",
+      "manager_name": "رضا محمودی",
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
@@ -973,6 +1155,7 @@
         "boys": 4,
         "total": 12
       },
+      "GIS": "37.785965, 55.446797",
       "location": {
         "latitude": 37.785965,
         "longitude": 55.446797
@@ -980,8 +1163,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53747401",
+      "row": 62,
+      "school_code": 53747401,
       "school_name": "عشایری سرداب",
+      "manager_name": "عرفان علیزاده شیروان",
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
@@ -989,6 +1174,7 @@
         "boys": 11,
         "total": 15
       },
+      "GIS": "37.824963, 55.508831",
       "location": {
         "latitude": 37.824963,
         "longitude": 55.508831
@@ -996,8 +1182,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53747706",
+      "row": 63,
+      "school_code": 53747706,
       "school_name": "عشایری میلانلوتیره 2",
+      "manager_name": "امیرحسین اخلاقیان",
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
@@ -1005,6 +1193,7 @@
         "boys": 3,
         "total": 5
       },
+      "GIS": "37.816602, 55.462916",
       "location": {
         "latitude": 37.816602,
         "longitude": 55.462916
@@ -1012,8 +1201,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53748001",
+      "row": 64,
+      "school_code": 53748001,
       "school_name": "عشایری کلاته زمان تیره 2",
+      "manager_name": "رضا رحیمیان",
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
@@ -1021,6 +1212,7 @@
         "boys": 5,
         "total": 12
       },
+      "GIS": "37.866810,  55.509265",
       "location": {
         "latitude": 37.86681,
         "longitude": 55.509265
@@ -1028,8 +1220,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53749107",
+      "row": 65,
+      "school_code": 53749107,
       "school_name": "عشایربیگ",
+      "manager_name": "محمد حسام خزایی",
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
@@ -1037,6 +1231,7 @@
         "boys": 1,
         "total": 4
       },
+      "GIS": "37.806393, 55.511482",
       "location": {
         "latitude": 37.806393,
         "longitude": 55.511482
@@ -1044,8 +1239,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "96069728",
+      "row": 66,
+      "school_code": 96069728,
       "school_name": "عمارلو عشایر تیره 1",
+      "manager_name": "محمد محمد زاده",
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
@@ -1053,6 +1250,7 @@
         "boys": 2,
         "total": 10
       },
+      "GIS": "37.804347, 55.535981",
       "location": {
         "latitude": 37.804347,
         "longitude": 55.535981
@@ -1060,8 +1258,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "96069946",
+      "row": 67,
+      "school_code": 96069946,
       "school_name": "عشایری سرداب تیره 2",
+      "manager_name": "علی کریمیان باغ محله",
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
@@ -1069,6 +1269,7 @@
         "boys": 3,
         "total": 3
       },
+      "GIS": "37.801283, 55.420563",
       "location": {
         "latitude": 37.801283,
         "longitude": 55.420563
@@ -1076,8 +1277,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "40978839",
+      "row": 68,
+      "school_code": 40978839,
       "school_name": "شهید علی رستمی",
+      "manager_name": "یونس محمدابراهیم زاده سپاسگزار",
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
@@ -1085,6 +1288,7 @@
         "boys": 4,
         "total": 4
       },
+      "GIS": "37.887133, 55.659477",
       "location": {
         "latitude": 37.887133,
         "longitude": 55.659477
@@ -1092,8 +1296,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53731603",
+      "row": 69,
+      "school_code": 53731603,
       "school_name": "قهرمانلو تیره 2",
+      "manager_name": "عباس  صدیق زاده",
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
@@ -1101,6 +1307,7 @@
         "boys": 3,
         "total": 4
       },
+      "GIS": "37.862464, 55.321179",
       "location": {
         "latitude": 37.862464,
         "longitude": 55.321179
@@ -1108,8 +1315,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53732806",
+      "row": 70,
+      "school_code": 53732806,
       "school_name": "قهرمانلوشامیر",
+      "manager_name": "علی رستگار",
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
@@ -1117,6 +1326,7 @@
         "boys": 3,
         "total": 6
       },
+      "GIS": "37.800703, 55.413549",
       "location": {
         "latitude": 37.800703,
         "longitude": 55.413549
@@ -1124,8 +1334,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53736909",
+      "row": 71,
+      "school_code": 53736909,
       "school_name": "قهرمانلوتیره 3",
+      "manager_name": "رضا رضايي مقدم رشوانلو",
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
@@ -1133,6 +1345,7 @@
         "boys": 2,
         "total": 2
       },
+      "GIS": "37.836381, 55.324929",
       "location": {
         "latitude": 37.836381,
         "longitude": 55.324929
@@ -1140,8 +1353,10 @@
       "facility_type": "ساختمان سیمانی نیاز به تعمیر"
     },
     {
-      "school_code": "53738500",
+      "row": 72,
+      "school_code": 53738500,
       "school_name": "عشایرقهرمانلوتیره 5",
+      "manager_name": "علیرضا اکبری بهمدی",
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
@@ -1149,6 +1364,7 @@
         "boys": 3,
         "total": 7
       },
+      "GIS": "37.799207, 55.389510",
       "location": {
         "latitude": 37.799207,
         "longitude": 55.38951
@@ -1156,8 +1372,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53738606",
+      "row": 73,
+      "school_code": 53738606,
       "school_name": "عشایرباچوانلوتیره 3",
+      "manager_name": "احمد صدیق زاده",
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
@@ -1165,6 +1383,7 @@
         "boys": 4,
         "total": 9
       },
+      "GIS": "37.893981, 55.296938",
       "location": {
         "latitude": 37.893981,
         "longitude": 55.296938
@@ -1172,8 +1391,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53738701",
+      "row": 74,
+      "school_code": 53738701,
       "school_name": "عشایرچوبانجق",
+      "manager_name": "رحیم قربانی",
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
@@ -1181,6 +1402,7 @@
         "boys": 5,
         "total": 11
       },
+      "GIS": "37.908240, 55.325645",
       "location": {
         "latitude": 37.90824,
         "longitude": 55.325645
@@ -1188,8 +1410,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53738807",
+      "row": 75,
+      "school_code": 53738807,
       "school_name": "عشایرقهرمانلوتیره 4",
+      "manager_name": "رضا رضایی مقدم (شیفت)",
       "educational_guide": "یونس حسینی",
       "classrooms": 2,
       "students": {
@@ -1197,6 +1421,7 @@
         "boys": 4,
         "total": 5
       },
+      "GIS": "37.793707, 55.359500",
       "location": {
         "latitude": 37.793707,
         "longitude": 55.3595
@@ -1204,8 +1429,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "53747907",
+      "row": 76,
+      "school_code": 53747907,
       "school_name": "عشایری ملوانلوتیره 1",
+      "manager_name": "محمد غالب حصار",
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
@@ -1213,6 +1440,7 @@
         "boys": 2,
         "total": 3
       },
+      "GIS": "37.858652, 55.596037",
       "location": {
         "latitude": 37.858652,
         "longitude": 55.596037
@@ -1220,8 +1448,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "80045795",
+      "row": 77,
+      "school_code": 80045795,
       "school_name": "شهدای مرزبانی",
+      "manager_name": "عماد صفدرزاده سرچشمه",
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
@@ -1229,6 +1459,7 @@
         "boys": 3,
         "total": 4
       },
+      "GIS": "37.796117, 55.398468",
       "location": {
         "latitude": 37.796117,
         "longitude": 55.398468
@@ -1236,8 +1467,10 @@
       "facility_type": "ساختمان گلی سنگی"
     },
     {
-      "school_code": "95142853",
+      "row": 78,
+      "school_code": 95142853,
       "school_name": "شهید جوادی",
+      "manager_name": "سجاد عمارلو(شیفت اصلی)",
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
@@ -1245,6 +1478,7 @@
         "boys": 2,
         "total": 2
       },
+      "GIS": "37.855291, 55.646061",
       "location": {
         "latitude": 37.855291,
         "longitude": 55.646061
@@ -1252,8 +1486,10 @@
       "facility_type": "کانکس"
     },
     {
-      "school_code": "95142857",
+      "row": 79,
+      "school_code": 95142857,
       "school_name": "شهید احیا حسنی",
+      "manager_name": "حمید سمیعی",
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
@@ -1261,6 +1497,7 @@
         "boys": 1,
         "total": 3
       },
+      "GIS": "37.835054, 55.566274",
       "location": {
         "latitude": 37.835054,
         "longitude": 55.566274
