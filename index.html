@@ -19,38 +19,40 @@ input{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:8px;font:in
 #list{display:flex;flex-direction:column;gap:6px}
 .item{border:1px solid #e5e9ee;border-radius:8px;padding:9px;cursor:pointer;background:#fff;text-align:right;font:inherit}
 .item:hover{background:#edf5fa;border-color:#9ab8ce}
-.item small{display:block;color:#697586;margin-top:4px;direction:ltr;text-align:right}
+.item small{display:block;color:#697586;margin-top:4px}
 #map{height:100%;min-height:520px;border-radius:12px;border:1px solid #dce2e8;z-index:1}
 .note{font-size:11px;color:#667085;line-height:1.8;margin-top:12px}
 .leaflet-tooltip.school-label{font-family:Tahoma,Arial,sans-serif;font-size:11px;font-weight:600;color:#18212b;background:#fff;border:1px solid #9aa8b6;border-radius:4px;padding:2px 5px;box-shadow:0 1px 3px #0003;white-space:nowrap}
-.leaflet-popup-content{font-family:Tahoma,Arial,sans-serif;line-height:1.9;text-align:right}
+.leaflet-popup-content{font-family:Tahoma,Arial,sans-serif;line-height:2;text-align:right;min-width:210px}
+.detail-title{font-weight:bold;color:#173b57;font-size:15px;border-bottom:1px solid #e5e9ee;padding-bottom:6px;margin-bottom:6px}
+.detail-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #f0f2f4;padding:3px 0}
+.detail-row span:first-child{color:#667085}
+.detail-row span:last-child{font-weight:bold;text-align:left}
 @media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100vh - 90px)}#map{min-height:280px}.panel{min-height:180px}h1{font-size:18px}}
 </style>
 </head>
 <body>
 <header>
 <h1>اطلس مدارس عشایری شهرستان شیروان</h1>
-<div class="sub">نمایش موقعیت مکانی و نام مدارس بر اساس مختصات فایل ارسالی</div>
+<div class="sub">نمایش موقعیت مکانی و اطلاعات مدارس عشایری شهرستان شیروان</div>
 </header>
 <div class="layout">
 <aside class="panel">
-<div class="stat">تعداد مدارس: <span id="count">79</span></div>
-<input id="search" type="search" placeholder="جست‌وجوی نام مدرسه یا کد..." aria-label="جست‌وجوی مدرسه">
+<div class="stat">تعداد مدارس: <span id="count">در حال بارگذاری...</span></div>
+<input id="search" type="search" placeholder="جست‌وجوی نام مدرسه، کد یا راهبر..." aria-label="جست‌وجوی مدرسه">
 <div id="list"></div>
-<div class="note">برای دیدن جزئیات، روی نشانگر یا نام مدرسه کلیک کنید. نام مدارس در حالت عادی نیز کنار نشانگرها نمایش داده می‌شود. نقشه پایه از OpenStreetMap بارگذاری می‌شود و نمایش آن به دسترسی اینترنت وابسته است.</div>
+<div class="note">برای مشاهده پرونده مدرسه، روی نشانگر یا نام آن کلیک کنید. نقشه پایه از OpenStreetMap بارگذاری می‌شود و نمایش آن به دسترسی اینترنت وابسته است.</div>
 </aside>
 <div id="map" aria-label="نقشه مدارس عشایری"></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-
 let schools = [];
 const map = L.map('map');
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
-
 const markers = [];
 const list = document.getElementById('list');
 
@@ -59,26 +61,29 @@ function escapeHtml(value) {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[ch]);
 }
-
+function detailRow(label, value) {
+  return `<div class="detail-row"><span>${label}</span><span>${escapeHtml(value ?? 'ثبت نشده')}</span></div>`;
+}
+function schoolPopup(s) {
+  return `<div class="detail-title">${escapeHtml(s.name)}</div>
+    ${detailRow('کد مدرسه', s.code)}
+    ${detailRow('راهبر آموزشی', s.guide || 'ثبت نشده')}
+    ${detailRow('تعداد کلاس', s.classrooms)}
+    ${detailRow('دانش‌آموز دختر', s.girls)}
+    ${detailRow('دانش‌آموز پسر', s.boys)}
+    ${detailRow('جمع دانش‌آموزان', s.total)}
+    ${detailRow('نوع فضای آموزشی', s.facility || 'ثبت نشده')}
+    ${detailRow('عرض جغرافیایی', s.lat)}
+    ${detailRow('طول جغرافیایی', s.lon)}`;
+}
 function addSchool(s) {
   const marker = L.marker([s.lat, s.lon]).addTo(map);
   marker.bindTooltip(escapeHtml(s.name), {
-    permanent: true,
-    direction: 'right',
-    offset: [8, 0],
-    className: 'school-label'
+    permanent: true, direction: 'right', offset: [8, 0], className: 'school-label'
   });
-
-  marker.bindPopup(`
-    <b>${escapeHtml(s.name)}</b><br>
-    کد مدرسه: ${escapeHtml(s.code)}<br>
-    راهبر آموزشی: ${escapeHtml(s.guide || 'ثبت نشده')}<br>
-    عرض جغرافیایی: ${s.lat}<br>
-    طول جغرافیایی: ${s.lon}
-  `);
+  marker.bindPopup(schoolPopup(s));
   markers.push({ marker, s });
 }
-
 function renderList(query = '') {
   list.innerHTML = '';
   const q = query.trim().toLocaleLowerCase('fa');
@@ -87,9 +92,7 @@ function renderList(query = '') {
     s.code.includes(q) ||
     (s.guide || '').toLocaleLowerCase('fa').includes(q)
   );
-
   document.getElementById('count').textContent = found.length + ' از ' + schools.length;
-
   found.forEach(s => {
     const b = document.createElement('button');
     b.className = 'item';
@@ -102,39 +105,35 @@ function renderList(query = '') {
     list.appendChild(b);
   });
 }
-
 async function loadSchools() {
-  document.getElementById('count').textContent = 'در حال بارگذاری...';
   try {
     const response = await fetch('./schools.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const data = await response.json();
-
     schools = (data.schools || []).map(item => ({
       name: item.school_name || '',
       code: String(item.school_code || ''),
       guide: item.educational_guide || '',
+      classrooms: item.classrooms ?? 'ثبت نشده',
+      girls: item.students?.girls ?? 'ثبت نشده',
+      boys: item.students?.boys ?? 'ثبت نشده',
+      total: item.students?.total ?? 'ثبت نشده',
+      facility: item.facility_type || 'ثبت نشده',
       lat: Number(item.location?.latitude),
       lon: Number(item.location?.longitude)
-    })).filter(s =>
-      s.name && s.code && Number.isFinite(s.lat) && Number.isFinite(s.lon)
-    );
-
+    })).filter(s => s.name && s.code && Number.isFinite(s.lat) && Number.isFinite(s.lon));
     if (!schools.length) throw new Error('No valid school records found');
-
     schools.forEach(addSchool);
     map.fitBounds(L.latLngBounds(schools.map(s => [s.lat, s.lon])).pad(0.12));
     renderList();
   } catch (error) {
     document.getElementById('count').textContent = 'خطا در بارگذاری اطلاعات';
-    list.innerHTML = '<p class="note">فایل schools.json پیدا نشد یا ساختار آن معتبر نیست. مطمئن شوید هر دو فایل در یک پوشه از مخزن GitHub قرار دارند.</p>';
+    list.innerHTML = '<p class="note">فایل schools.json پیدا نشد یا ساختار آن معتبر نیست. مطمئن شوید هر دو فایل در پوشه اصلی مخزن GitHub قرار دارند.</p>';
     console.error('Loading schools.json failed:', error);
   }
 }
-
 document.getElementById('search').addEventListener('input', e => renderList(e.target.value));
 loadSchools();
-
 </script>
 </body>
 </html>
