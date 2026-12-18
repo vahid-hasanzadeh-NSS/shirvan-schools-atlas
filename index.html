@@ -4,14 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#173b57">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="اطلس عشایری">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
-
 <title>اطلس مدارس عشایری شهرستان شیروان</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f6f8;color:#202733}
 header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:0 0 7px}.sub{font-size:13px;opacity:.9}
@@ -37,60 +34,104 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 
 @media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100vh - 90px)}#map{min-height:280px}.panel{min-height:180px}h1{font-size:18px}}
 </style></head><body>
-<header>
-<h1>اطلس مدارس عشایری شهرستان شیروان</h1>
-<div class="sub">نمایش موقعیت مکانی و پرونده اطلاعاتی مدارس عشایری شهرستان شیروان</div>
-<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
-<button id="installBtn" type="button" hidden style="border:1px solid #ffffff88;background:#fff;color:#173b57;border-radius:8px;padding:8px 13px;font:inherit;cursor:pointer">نصب اطلس روی گوشی</button>
-<span id="connectionStatus" style="font-size:12px">وضعیت اتصال: در حال بررسی...</span>
-</div>
-</header>
+<header><h1>اطلس مدارس عشایری شهرستان شیروان</h1><div class="sub">نمایش موقعیت مکانی و پرونده اطلاعاتی مدارس عشایری شهرستان شیروان</div></header>
 <div class="layout"><aside class="panel"><div class="stat">تعداد مدارس: <span id="count">در حال بارگذاری...</span></div>
 <input id="search" type="search" placeholder="جست‌وجوی نام مدرسه، کد، مدیر یا راهبر...">
-<div id="list"></div><div class="note">برای مشاهده پرونده کامل مدرسه روی نشانگر یا نام آن کلیک کنید.</div></aside><div id="map"></div></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div id="list"></div><div class="note">برای مشاهده پرونده کامل مدرسه روی نام آن کلیک کنید. نمایش نقشه زمینه‌ای به اینترنت نیاز دارد؛ فهرست و پرونده مدارس در حالت آفلاین نیز در دسترس است.</div>
+<div id="appStatus" class="note" role="status">در حال آماده‌سازی اطلس...</div></aside><div id="map"></div></div>
+<section id="schoolProfile" class="panel" style="margin:0 12px 12px;line-height:2" hidden aria-live="polite"></section>
+
 <script>
-let schools=[];const map=L.map('map');L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
-const markers=[];const list=document.getElementById('list');
-function esc(v){return String(v??'ثبت نشده').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function row(k,v){return `<div class="detail-row"><span>${k}</span><span>${esc(v)}</span></div>`;}
-function popup(s){return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}`;}
-function add(s){const m=L.marker([s.lat,s.lon]).addTo(map);m.bindTooltip(esc(s.name),{permanent:true,direction:'right',offset:[8,0],className:'school-label'});m.bindPopup(popup(s));markers.push({marker:m,s});}
-function render(q=''){list.innerHTML='';const term=q.trim().toLocaleLowerCase('fa');const found=schools.filter(s=>[s.name,s.code,s.manager,s.guide].some(x=>String(x??'').toLocaleLowerCase('fa').includes(term)));
-document.getElementById('count').textContent=found.length+' از '+schools.length;found.forEach(s=>{const b=document.createElement('button');b.className='item';b.innerHTML=`${esc(s.name)}<small>مدیر: ${esc(s.manager)} | کد: ${esc(s.code)}</small>`;b.addEventListener('click',()=>{map.setView([s.lat,s.lon],15);const x=markers.find(x=>x.s===s);if(x)x.marker.openPopup();});list.appendChild(b);});}
-async function load(){try{const res=await fetch('./schools-v3.json',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const d=await res.json();schools=(d.schools||[]).map(x=>({name:x.school_name,code:String(x.school_code??''),manager:x.manager_name,guide:x.educational_guide,classrooms:x.classrooms,girls:x.students?.girls,boys:x.students?.boys,total:x.students?.total,facility:x.facility_type,gis:x.GIS,lat:Number(x.location?.latitude),lon:Number(x.location?.longitude)})).filter(x=>x.name&&Number.isFinite(x.lat)&&Number.isFinite(x.lon));
-if(!schools.length)throw Error('No valid records');schools.forEach(add);map.fitBounds(L.latLngBounds(schools.map(s=>[s.lat,s.lon])).pad(.12));render();}
-catch(e){document.getElementById('count').textContent='خطا در بارگذاری';list.innerHTML='<p class="note">فایل schools-v3.json پیدا نشد یا ساختار آن معتبر نیست. هر دو فایل باید در پوشه اصلی مخزن باشند.</p>';console.error(e);}}
-document.getElementById('search').addEventListener('input',e=>render(e.target.value));load();
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("ثبت Service Worker ناموفق بود:", err));
+'use strict';
+let schools = [];
+let map = null;
+let markers = [];
+const list = document.getElementById('list');
+const count = document.getElementById('count');
+const statusBox = document.getElementById('appStatus');
+const search = document.getElementById('search');
+
+function esc(v) {
+  return String(v ?? 'ثبت نشده').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function row(label, value) {
+  return `<div class="detail-row"><span>${label}</span><span>${esc(value)}</span></div>`;
+}
+function profile(s) {
+  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}${row('مجموع دانش‌آموزان',s.total)}${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}`;
+}
+function showProfile(s) {
+  const panel = document.getElementById('schoolProfile');
+  if (panel) { panel.innerHTML = profile(s); panel.hidden = false; }
+  if (map && markers.length) {
+    map.setView([s.lat,s.lon],15);
+    const found = markers.find(x => x.school === s);
+    if (found) found.marker.openPopup();
+  }
+}
+function render(query='') {
+  list.innerHTML='';
+  const q=query.trim().toLocaleLowerCase('fa');
+  const found=schools.filter(s => [s.name,s.code,s.manager,s.guide].some(v => String(v??'').toLocaleLowerCase('fa').includes(q)));
+  count.textContent = `${found.length} از ${schools.length}`;
+  found.forEach(s => {
+    const b=document.createElement('button');
+    b.type='button'; b.className='item';
+    b.innerHTML=`${esc(s.name)}<small>مدیر: ${esc(s.manager)} | کد: ${esc(s.code)}</small>`;
+    b.addEventListener('click',()=>showProfile(s));
+    list.appendChild(b);
   });
 }
-const installBtn = document.getElementById("installBtn");
-let installPromptEvent = null;
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  installPromptEvent = event;
-  if (installBtn) installBtn.hidden = false;
-});
-if (installBtn) {
-  installBtn.addEventListener("click", async () => {
-    if (!installPromptEvent) return;
-    installPromptEvent.prompt();
-    await installPromptEvent.userChoice;
-    installPromptEvent = null;
-    installBtn.hidden = true;
-  });
+function initMapIfAvailable() {
+  if (!window.L || map) return;
+  try {
+    map=L.map('map');
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+    schools.forEach(s=>{
+      const marker=L.marker([s.lat,s.lon]).addTo(map);
+      marker.bindTooltip(esc(s.name),{permanent:true,direction:'right',offset:[8,0],className:'school-label'});
+      marker.bindPopup(profile(s));
+      marker.on('click',()=>{const p=document.getElementById('schoolProfile');if(p){p.innerHTML=profile(s);p.hidden=false;}});
+      markers.push({marker,school:s});
+    });
+    map.fitBounds(L.latLngBounds(schools.map(s=>[s.lat,s.lon])).pad(.12));
+  } catch(e) { console.warn('Map unavailable; offline directory remains active.',e); }
 }
-function updateConnectionStatus() {
-  const el = document.getElementById("connectionStatus");
-  if (el) el.textContent = navigator.onLine ? "وضعیت اتصال: آنلاین" : "وضعیت اتصال: آفلاین";
+function loadLeaflet() {
+  if (!navigator.onLine) return;
+  const css=document.createElement('link'); css.rel='stylesheet'; css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+  const script=document.createElement('script'); script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  script.onload=initMapIfAvailable;
+  script.onerror=()=>{statusBox.textContent='فهرست و پرونده مدارس فعال است؛ نقشه زمینه‌ای در دسترس نیست.';};
+  document.head.appendChild(script);
 }
-window.addEventListener("online", updateConnectionStatus);
-window.addEventListener("offline", updateConnectionStatus);
-updateConnectionStatus();
-</script>
-</body></html>
+async function loadSchools() {
+  try {
+    const response=await fetch('./schools-v3.json');
+    if(!response.ok) throw new Error('HTTP '+response.status);
+    const data=await response.json();
+    schools=(data.schools||[]).map(x=>({
+      name:x.school_name, code:String(x.school_code??''), manager:x.manager_name,
+      guide:x.educational_guide, classrooms:x.classrooms,
+      girls:x.students?.girls, boys:x.students?.boys, total:x.students?.total,
+      facility:x.facility_type, gis:x.GIS,
+      lat:Number(x.location?.latitude), lon:Number(x.location?.longitude)
+    })).filter(x=>x.name && Number.isFinite(x.lat) && Number.isFinite(x.lon));
+    if(schools.length!==79) throw new Error('Expected 79 records, got '+schools.length);
+    render();
+    statusBox.textContent=navigator.onLine?'اطلاعات ۷۹ مدرسه بارگذاری شد.':'حالت آفلاین: اطلاعات و پرونده مدارس از حافظه دستگاه بارگذاری شد.';
+    loadLeaflet();
+  } catch(e) {
+    count.textContent='خطا در بارگذاری';
+    statusBox.textContent='اطلاعات مدارس در دسترس نیست. یک‌بار با اینترنت باز کنید تا داده‌ها ذخیره شوند.';
+    console.error(e);
+  }
+}
+search.addEventListener('input',e=>render(e.target.value));
+window.addEventListener('online',()=>{statusBox.textContent='اتصال برقرار شد؛ در حال به‌روزرسانی نقشه...';loadLeaflet();});
+window.addEventListener('offline',()=>{statusBox.textContent='حالت آفلاین: فهرست و پرونده مدارس در دسترس است؛ نقشه زمینه‌ای ممکن است نمایش داده نشود.';});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.error('SW registration failed',e)));
+}
+loadSchools();
+</script></body></html>
