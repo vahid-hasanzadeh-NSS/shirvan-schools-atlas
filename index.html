@@ -52,8 +52,16 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .dashboard{padding:16px;max-width:1500px;margin:0 auto}
 .dashboard[hidden],.layout[hidden],.terrain-view[hidden]{display:none!important}
 .terrain-view{padding:12px;height:calc(100vh - 132px);min-height:420px}
-#terrainMap{height:100%;min-height:420px;border:1px solid #dce2e8;border-radius:12px;z-index:1}
+.terrain-layout{display:grid;grid-template-columns:330px 1fr;gap:12px;height:calc(100% - 34px);min-height:380px}
+.terrain-panel{background:#fff;border:1px solid #dce2e8;border-radius:12px;padding:12px;overflow:auto}
+.terrain-stat{font-weight:bold;margin:4px 0 12px;color:#173b57}
+#terrainSearch{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:8px;font:inherit;margin-bottom:10px}
+#terrainList{display:flex;flex-direction:column;gap:6px}
+#terrainProfile{margin:10px 0;padding:12px;border:1px solid #b9cbd8;border-radius:10px;background:#f8fbfd;line-height:2}
+#terrainProfile[hidden]{display:none}
+#terrainMap{height:100%;min-height:380px;border:1px solid #dce2e8;border-radius:12px;z-index:1}
 .terrain-note{font-size:12px;color:#667085;line-height:1.8;margin:0 0 8px}
+@media(max-width:760px){.terrain-view{height:calc(100vh - 140px)}.terrain-layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100% - 40px)}#terrainMap{min-height:250px}.terrain-panel{min-height:160px}}
 .dash-heading{color:#173b57;margin:4px 0 14px;font-size:19px}
 .dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .dash-card{background:#fff;border:1px solid #dce2e8;border-radius:12px;padding:15px;min-width:0}
@@ -104,8 +112,17 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 </section>
 
 <section class="terrain-view" id="terrainView" role="tabpanel" aria-labelledby="terrainTab" hidden>
-  <p class="terrain-note">نمای توپوگرافی برای مشاهده ارتفاعات، دره‌ها و پستی‌وبلندی‌های زمین. نمایش نقشه به اینترنت نیاز دارد.</p>
-  <div id="terrainMap" aria-label="نقشه توپوگرافی عوارض زمین"></div>
+  <p class="terrain-note">نقشه عوارض زمین با نمایش موقعیت، نام و پرونده مدارس؛ برای کاهش مصرف اینترنت، جزئیات کاشی‌های نقشه محدود شده است.</p>
+  <div class="terrain-layout">
+    <aside class="terrain-panel">
+      <div class="terrain-stat">تعداد مدارس: <span id="terrainCount">در حال بارگذاری...</span></div>
+      <input id="terrainSearch" type="search" placeholder="جست‌وجوی نام مدرسه، کد، مدیر یا راهبر...">
+      <section id="terrainProfile" hidden aria-live="polite"></section>
+      <div id="terrainList"></div>
+      <div class="note">برای رفتن به موقعیت مدرسه روی نام آن کلیک کنید. با کلیک روی نشانگر نیز پرونده مدرسه نمایش داده می‌شود.</div>
+    </aside>
+    <div id="terrainMap" aria-label="نقشه توپوگرافی عوارض زمین"></div>
+  </div>
 </section>
 
 <script>
@@ -222,6 +239,7 @@ function setupTabs() {
       setTimeout(() => {
         initTerrainMapIfAvailable();
         if (terrainMap) terrainMap.invalidateSize();
+        renderTerrainList(document.getElementById('terrainSearch')?.value || '');
       }, 80);
     }
   }
@@ -246,23 +264,64 @@ function initMapIfAvailable() {
 }
 
 let terrainMap = null;
+let terrainMarkers = [];
+function renderTerrainList(query='') {
+  const target = document.getElementById('terrainList');
+  const counter = document.getElementById('terrainCount');
+  if (!target || !counter) return;
+  target.innerHTML = '';
+  const q = query.trim().toLocaleLowerCase('fa');
+  const found = schools.filter(s => [s.name,s.code,s.manager,s.guide].some(v => String(v??'').toLocaleLowerCase('fa').includes(q)));
+  counter.textContent = `${found.length} از ${schools.length}`;
+  found.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'item';
+    b.innerHTML = `${esc(s.name)}<small>مدیر: ${esc(s.manager)} | کد: ${esc(s.code)}</small>`;
+    b.addEventListener('click', () => showTerrainSchool(s));
+    target.appendChild(b);
+  });
+}
+function showTerrainSchool(s) {
+  const found = terrainMarkers.find(x => x.school === s);
+  if (terrainMap && found) {
+    terrainMap.setView([s.lat,s.lon], Math.min(13, terrainMap.getZoom() < 11 ? 11 : terrainMap.getZoom()));
+    found.marker.openPopup();
+  }
+  const panel = document.getElementById('terrainProfile');
+  if (panel) {
+    panel.innerHTML = `<div class="profile-head"><strong>پرونده مدرسه</strong><button type="button" class="profile-close" id="closeTerrainProfile">بستن</button></div>${profile(s)}`;
+    panel.hidden = false;
+    panel.scrollIntoView({block:'nearest'});
+  }
+}
 function initTerrainMapIfAvailable() {
   if (!window.L || terrainMap || !navigator.onLine) return;
   try {
-    terrainMap = L.map('terrainMap');
+    terrainMap = L.map('terrainMap', {minZoom:7,maxZoom:16,zoomControl:true,preferCanvas:true,updateWhenIdle:true});
+    // Cap downloaded terrain tile detail at zoom 11; higher zooms are enlarged locally.
     L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-      maxZoom: 17,
-      attribution: 'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap'
+      minZoom:7,maxZoom:16,maxNativeZoom:11,updateWhenIdle:true,keepBuffer:0,detectRetina:false,
+      attribution:'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap'
     }).addTo(terrainMap);
     const located = schools.filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lon) && s.lat !== 0 && s.lon !== 0);
-    if (located.length) {
-      terrainMap.fitBounds(L.latLngBounds(located.map(s => [s.lat, s.lon])).pad(.12));
-    } else {
-      terrainMap.setView([37.409, 57.927], 10);
-    }
-  } catch(e) {
-    console.warn('Terrain map unavailable.', e);
-  }
+    terrainMarkers = [];
+    located.forEach(s => {
+      const marker = L.marker([s.lat,s.lon]).addTo(terrainMap);
+      marker.bindTooltip(esc(s.name),{permanent:true,direction:'right',offset:[8,0],className:'school-label'});
+      marker.bindPopup(profile(s));
+      marker.on('click',()=>{
+        const panel=document.getElementById('terrainProfile');
+        if(panel){
+          panel.innerHTML=`<div class="profile-head"><strong>پرونده مدرسه</strong><button type="button" class="profile-close" id="closeTerrainProfile">بستن</button></div>${profile(s)}`;
+          panel.hidden=false;
+        }
+      });
+      terrainMarkers.push({marker,school:s});
+    });
+    if(located.length) terrainMap.fitBounds(L.latLngBounds(located.map(s=>[s.lat,s.lon])).pad(.12));
+    else terrainMap.setView([37.409,57.927],10);
+    renderTerrainList(document.getElementById('terrainSearch')?.value || '');
+  } catch(e) { console.warn('Terrain map unavailable.',e); }
 }
 
 function loadLeaflet() {
@@ -288,6 +347,7 @@ async function loadSchools() {
     if(schools.length!==79) throw new Error('Expected 79 records, got '+schools.length);
     render();
     renderDashboard();
+    renderTerrainList();
     statusBox.textContent=navigator.onLine?'اطلاعات ۷۹ مدرسه بارگذاری شد.':'حالت آفلاین: اطلاعات و پرونده مدارس از حافظه دستگاه بارگذاری شد.';
     loadLeaflet();
   } catch(e) {
@@ -298,6 +358,12 @@ async function loadSchools() {
 }
 setupTabs();
 search.addEventListener('input',e=>render(e.target.value));
+document.getElementById('terrainSearch').addEventListener('input',e=>renderTerrainList(e.target.value));
+document.getElementById('terrainProfile').addEventListener('click',e=>{
+  if(e.target && e.target.id==='closeTerrainProfile'){
+    const panel=document.getElementById('terrainProfile'); panel.hidden=true; panel.innerHTML='';
+  }
+});
 document.getElementById('schoolProfile').addEventListener('click',e=>{
   if(e.target && e.target.id==='closeProfile'){
     const panel=document.getElementById('schoolProfile');
