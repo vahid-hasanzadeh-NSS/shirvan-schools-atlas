@@ -49,6 +49,9 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .tabs{display:flex;gap:8px;padding:10px 12px 0;background:#f4f6f8}
 .tab-button{border:1px solid #cbd5df;border-radius:9px 9px 0 0;padding:10px 18px;background:#e9eef2;color:#173b57;font:inherit;cursor:pointer}
 .tab-button[aria-selected="true"]{background:#fff;border-bottom-color:#fff;font-weight:bold}
+.tab-button{touch-action:pan-y;user-select:none;cursor:grab}.tab-button.is-dragging{opacity:.55;cursor:grabbing}
+.route-button{display:block;width:100%;margin:10px 0 4px;padding:9px 12px;border:0;border-radius:7px;background:#1d668d;color:#fff;font:inherit;cursor:pointer}.route-button:disabled{opacity:.6;cursor:wait}
+.route-hint{font-size:11px;color:#667085;line-height:1.8;margin-top:5px}
 .dashboard{padding:16px;max-width:1500px;margin:0 auto}
 .dashboard[hidden],.layout[hidden],.terrain-view[hidden]{display:none!important}
 .terrain-view{padding:12px;height:calc(100vh - 132px);min-height:420px}
@@ -112,14 +115,14 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 </section>
 
 <section class="terrain-view" id="terrainView" role="tabpanel" aria-labelledby="terrainTab" hidden>
-  <p class="terrain-note">نقشه عوارض زمین با نمایش موقعیت، نام و پرونده مدارس؛ برای کاهش مصرف اینترنت، جزئیات کاشی‌های نقشه محدود شده است.</p>
+  <p class="terrain-note">نقشه عوارض زمین با نمایش موقعیت، نام و پرونده مدارس؛ امکان نمایش مسیر رانندگی از موقعیت فعلی تا مدرسه انتخاب‌شده نیز فراهم است. برای دریافت مسیر، اینترنت و مجوز مکان‌یابی لازم است.</p>
   <div class="terrain-layout">
     <aside class="terrain-panel">
       <div class="terrain-stat">تعداد مدارس: <span id="terrainCount">در حال بارگذاری...</span></div>
       <input id="terrainSearch" type="search" placeholder="جست‌وجوی نام مدرسه، کد، مدیر یا راهبر...">
       <section id="terrainProfile" hidden aria-live="polite"></section>
       <div id="terrainList"></div>
-      <div class="note">برای رفتن به موقعیت مدرسه روی نام آن کلیک کنید. با کلیک روی نشانگر نیز پرونده مدرسه نمایش داده می‌شود.</div>
+      <div class="note">برای رفتن به موقعیت مدرسه روی نام آن کلیک کنید. با کلیک روی نشانگر نیز پرونده مدرسه نمایش داده می‌شود.</div><div id="terrainRouteStatus" class="route-hint" role="status"></div>
     </aside>
     <div id="terrainMap" aria-label="نقشه توپوگرافی عوارض زمین"></div>
   </div>
@@ -142,7 +145,8 @@ function row(label, value) {
   return `<div class="detail-row"><span>${label}</span><span>${esc(value)}</span></div>`;
 }
 function profile(s) {
-  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}`;
+  const routeIndex = schools.indexOf(s);
+  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat!==0&&s.lon!==0?`<button type="button" class="route-button" data-route-index="${routeIndex}">مسیریابی از موقعیت فعلی تا این مدرسه</button>`:''}`;
 }
 function showProfile(s) {
   // If Leaflet is active, preserve the original online behavior (focus map + popup).
@@ -217,6 +221,102 @@ function renderDashboard() {
   renderBarRows('topSchools', top, Math.max(1,...top.map(x=>x.value)));
   renderBarRows('locationStats', [{label:'دارای مختصات',value:located},{label:'فاقد مختصات',value:schools.length-located}], Math.max(1,schools.length));
 }
+let activeRouteLayers = { map: null, terrain: null };
+let activeRouteStart = { map: null, terrain: null };
+function setRouteStatus(message) {
+  const main = document.getElementById('appStatus');
+  const terrain = document.getElementById('terrainRouteStatus');
+  if (main) main.textContent = message;
+  if (terrain) terrain.textContent = message;
+}
+function clearRoute(which) {
+  const targetMap = which === 'terrain' ? terrainMap : map;
+  if (targetMap && activeRouteLayers[which]) targetMap.removeLayer(activeRouteLayers[which]);
+  if (targetMap && activeRouteStart[which]) targetMap.removeLayer(activeRouteStart[which]);
+  activeRouteLayers[which] = null;
+  activeRouteStart[which] = null;
+}
+async function startRoute(index, button) {
+  const school = schools[Number(index)];
+  if (!school || !Number.isFinite(school.lat) || !Number.isFinite(school.lon) || school.lat === 0 || school.lon === 0) {
+    setRouteStatus('مختصات معتبر این مدرسه برای مسیریابی ثبت نشده است.'); return;
+  }
+  if (!navigator.onLine) { setRouteStatus('برای دریافت مسیر، اتصال اینترنت لازم است.'); return; }
+  if (!navigator.geolocation) { setRouteStatus('مرورگر امکان دریافت موقعیت فعلی را پشتیبانی نمی‌کند.'); return; }
+  const which = document.getElementById('terrainView').hidden ? 'map' : 'terrain';
+  let targetMap = which === 'terrain' ? terrainMap : map;
+  if (!window.L) { setRouteStatus('نقشه هنوز بارگذاری نشده است؛ چند لحظه بعد دوباره تلاش کنید.'); return; }
+  if (!targetMap) {
+    if (which === 'terrain') initTerrainMapIfAvailable(); else initMapIfAvailable();
+    targetMap = which === 'terrain' ? terrainMap : map;
+  }
+  if (!targetMap) { setRouteStatus('نقشه در دسترس نیست؛ برای مسیریابی ابتدا اتصال اینترنت را بررسی کنید.'); return; }
+  if (button) { button.disabled = true; button.textContent = 'در حال دریافت موقعیت و مسیر...'; }
+  setRouteStatus('لطفاً اجازه دسترسی به موقعیت مکانی را در مرورگر تأیید کنید...');
+  try {
+    const position = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, {enableHighAccuracy:true, timeout:20000, maximumAge:60000}));
+    const lat = position.coords.latitude, lon = position.coords.longitude;
+    setRouteStatus('موقعیت دریافت شد؛ در حال محاسبه مسیر رانندگی...');
+    const url = `https://router.project-osrm.org/route/v1/driving/${lon},${lat};${school.lon},${school.lat}?overview=full&geometries=geojson`;
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('route-service');
+    const data = await response.json();
+    if (data.code !== 'Ok' || !data.routes || !data.routes.length) throw new Error('no-route');
+    clearRoute(which);
+    const route = data.routes[0];
+    const line = L.geoJSON(route.geometry, {style:{color:'#d04435',weight:5,opacity:.88}}).addTo(targetMap);
+    const start = L.circleMarker([lat,lon], {radius:8,color:'#fff',weight:2,fillColor:'#1677c8',fillOpacity:1}).addTo(targetMap);
+    start.bindPopup('موقعیت فعلی شما');
+    activeRouteLayers[which] = line;
+    activeRouteStart[which] = start;
+    line.bindPopup(`مسیر تا ${esc(school.name)}<br>فاصله: ${(route.distance/1000).toLocaleString('fa-IR',{maximumFractionDigits:1})} کیلومتر<br>زمان تقریبی رانندگی: ${(route.duration/60).toLocaleString('fa-IR',{maximumFractionDigits:0})} دقیقه`);
+    targetMap.fitBounds(line.getBounds().pad(.12));
+    line.openPopup();
+    setRouteStatus(`مسیر تا «${school.name}» روی نقشه نمایش داده شد. فاصله تقریبی: ${(route.distance/1000).toLocaleString('fa-IR',{maximumFractionDigits:1})} کیلومتر؛ زمان رانندگی: ${(route.duration/60).toLocaleString('fa-IR',{maximumFractionDigits:0})} دقیقه.`);
+  } catch (error) {
+    if (error && typeof error.code === 'number') {
+      const messages = {1:'دسترسی به موقعیت مکانی رد شد. برای مسیریابی، مجوز مکان‌یابی مرورگر را فعال کنید.',2:'موقعیت فعلی پیدا نشد؛ GPS یا دسترسی مکان‌یابی دستگاه را بررسی کنید.',3:'دریافت موقعیت بیش از حد طول کشید؛ دوباره تلاش کنید.'};
+      setRouteStatus(messages[error.code] || 'دریافت موقعیت مکانی ناموفق بود.');
+    } else if (error && error.message === 'no-route') setRouteStatus('برای این مبدأ و مقصد، مسیر رانندگی پیدا نشد.');
+    else setRouteStatus('سرویس محاسبه مسیر موقتاً پاسخ‌گو نیست؛ بعداً دوباره تلاش کنید.');
+    console.warn('Route request failed', error);
+  } finally {
+    if (button && button.isConnected) { button.disabled = false; button.textContent = 'مسیریابی از موقعیت فعلی تا این مدرسه'; }
+  }
+}
+
+function setupDraggableTabs(nav) {
+  const key = 'shirvanAtlasTabOrder';
+  const valid = ['mapTab','dashboardTab','terrainTab'];
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '[]');
+    if (Array.isArray(saved) && saved.length === valid.length && valid.every(id => saved.includes(id))) {
+      saved.forEach(id => { const el = document.getElementById(id); if (el) nav.appendChild(el); });
+    }
+  } catch (_) {}
+  let dragged = null, startX = 0, startY = 0, moved = false;
+  nav.querySelectorAll('.tab-button').forEach(tab => {
+    tab.draggable = true;
+    tab.addEventListener('dragstart', e => { dragged = tab; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', tab.id); });
+    tab.addEventListener('dragover', e => { if (!dragged || dragged === tab) return; e.preventDefault(); const r=tab.getBoundingClientRect(); nav.insertBefore(dragged, e.clientX < r.left+r.width/2 ? tab : tab.nextSibling); });
+    tab.addEventListener('drop', e => { e.preventDefault(); save(); });
+    tab.addEventListener('dragend', () => { dragged = null; save(); });
+    tab.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return; dragged=tab; startX=e.clientX; startY=e.clientY; moved=false; });
+  });
+  document.addEventListener('pointermove', e => {
+    if (!dragged) return;
+    if (!moved && Math.hypot(e.clientX-startX,e.clientY-startY) < 9) return;
+    moved=true; e.preventDefault();
+    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.tab-button');
+    if (target && target.parentElement===nav && target!==dragged) {
+      const r=target.getBoundingClientRect();
+      nav.insertBefore(dragged, e.clientX < r.left+r.width/2 ? target : target.nextSibling);
+    }
+  }, {passive:false});
+  document.addEventListener('pointerup', () => { if (dragged && moved) save(); dragged=null; moved=false; });
+  function save() { try { localStorage.setItem(key, JSON.stringify([...nav.querySelectorAll('.tab-button')].map(x=>x.id))); } catch (_) {} }
+}
+
 function setupTabs() {
   const tabs = {
     map: document.getElementById('mapTab'),
@@ -228,6 +328,7 @@ function setupTabs() {
     dashboard: document.getElementById('dashboardView'),
     terrain: document.getElementById('terrainView')
   };
+  setupDraggableTabs(document.querySelector('.tabs'));
   function activate(name) {
     Object.keys(tabs).forEach(key => {
       tabs[key].setAttribute('aria-selected', key === name ? 'true' : 'false');
@@ -375,5 +476,9 @@ window.addEventListener('offline',()=>{statusBox.textContent='حالت آفلا�
 if ('serviceWorker' in navigator) {
   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.error('SW registration failed',e)));
 }
+document.addEventListener('click', e => {
+  const button = e.target.closest('[data-route-index]');
+  if (button) startRoute(button.getAttribute('data-route-index'), button);
+});
 loadSchools();
 </script></body></html>
