@@ -31,6 +31,14 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .student-details summary span:last-child{text-align:left}
 .student-breakdown{margin:6px 0 2px;padding:6px 9px;background:#f5f8fa;border-radius:6px}
 .student-breakdown .detail-row:last-child{border-bottom:0}
+
+.student-details{border-bottom:1px solid #f0f2f4;padding:5px 0}
+.student-details summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;list-style:none;font-weight:bold}
+.student-details summary::-webkit-details-marker{display:none}
+.student-details summary span:first-child{color:#667085;font-weight:normal}
+.student-details summary span:last-child{text-align:left}
+.student-breakdown{margin:6px 0 2px;padding:6px 9px;background:#f5f8fa;border-radius:6px}
+.student-breakdown .detail-row:last-child{border-bottom:0}
 #schoolProfile{margin:10px 0;padding:12px;border:1px solid #b9cbd8;border-radius:10px;background:#f8fbfd;line-height:2}
 #schoolProfile[hidden]{display:none}
 .profile-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -62,7 +70,7 @@ function row(label, value) {
   return `<div class="detail-row"><span>${label}</span><span>${esc(value)}</span></div>`;
 }
 function profile(s) {
-  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}${row('مجموع دانش‌آموزان',s.total)}${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}`;
+  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}`;
 }
 function showProfile(s) {
   // If Leaflet is active, preserve the original online behavior (focus map + popup).
