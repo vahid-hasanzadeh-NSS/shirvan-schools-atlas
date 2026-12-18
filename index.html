@@ -50,7 +50,10 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .tab-button{border:1px solid #cbd5df;border-radius:9px 9px 0 0;padding:10px 18px;background:#e9eef2;color:#173b57;font:inherit;cursor:pointer}
 .tab-button[aria-selected="true"]{background:#fff;border-bottom-color:#fff;font-weight:bold}
 .dashboard{padding:16px;max-width:1500px;margin:0 auto}
-.dashboard[hidden],.layout[hidden]{display:none!important}
+.dashboard[hidden],.layout[hidden],.terrain-view[hidden]{display:none!important}
+.terrain-view{padding:12px;height:calc(100vh - 132px);min-height:420px}
+#terrainMap{height:100%;min-height:420px;border:1px solid #dce2e8;border-radius:12px;z-index:1}
+.terrain-note{font-size:12px;color:#667085;line-height:1.8;margin:0 0 8px}
 .dash-heading{color:#173b57;margin:4px 0 14px;font-size:19px}
 .dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .dash-card{background:#fff;border:1px solid #dce2e8;border-radius:12px;padding:15px;min-width:0}
@@ -74,6 +77,7 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 <nav class="tabs" role="tablist" aria-label="بخش‌های اطلس">
   <button type="button" class="tab-button" id="mapTab" role="tab" aria-selected="true" aria-controls="mapView">نقشه مدارس</button>
   <button type="button" class="tab-button" id="dashboardTab" role="tab" aria-selected="false" aria-controls="dashboardView">داشبورد آماری</button>
+  <button type="button" class="tab-button" id="terrainTab" role="tab" aria-selected="false" aria-controls="terrainView">نقشه عوارض زمین</button>
 </nav>
 
 <div class="layout" id="mapView" role="tabpanel" aria-labelledby="mapTab"><aside class="panel"><div class="stat">تعداد مدارس: <span id="count">در حال بارگذاری...</span></div>
@@ -97,6 +101,11 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
     <article class="dash-card"><h3 class="dash-section-title">وضعیت اطلاعات مکانی</h3><div id="locationStats" class="dash-empty">در انتظار بارگذاری اطلاعات مدارس...</div></article>
   </div>
   <p class="note">آمار این صفحه به‌صورت خودکار از اطلاعات مدارس بارگذاری‌شده محاسبه می‌شود؛ هیچ داده‌ای جداگانه یا دستی وارد نشده است.</p>
+</section>
+
+<section class="terrain-view" id="terrainView" role="tabpanel" aria-labelledby="terrainTab" hidden>
+  <p class="terrain-note">نمای توپوگرافی برای مشاهده ارتفاعات، دره‌ها و پستی‌وبلندی‌های زمین. نمایش نقشه به اینترنت نیاز دارد.</p>
+  <div id="terrainMap" aria-label="نقشه توپوگرافی عوارض زمین"></div>
 </section>
 
 <script>
@@ -192,17 +201,31 @@ function renderDashboard() {
   renderBarRows('locationStats', [{label:'دارای مختصات',value:located},{label:'فاقد مختصات',value:schools.length-located}], Math.max(1,schools.length));
 }
 function setupTabs() {
-  const mapTab=document.getElementById('mapTab'), dashboardTab=document.getElementById('dashboardTab');
-  const mapView=document.getElementById('mapView'), dashboardView=document.getElementById('dashboardView');
-  mapTab.addEventListener('click',()=>{
-    mapTab.setAttribute('aria-selected','true'); dashboardTab.setAttribute('aria-selected','false');
-    mapView.hidden=false; dashboardView.hidden=true;
-    if(map) setTimeout(()=>map.invalidateSize(),80);
-  });
-  dashboardTab.addEventListener('click',()=>{
-    mapTab.setAttribute('aria-selected','false'); dashboardTab.setAttribute('aria-selected','true');
-    mapView.hidden=true; dashboardView.hidden=false; renderDashboard();
-  });
+  const tabs = {
+    map: document.getElementById('mapTab'),
+    dashboard: document.getElementById('dashboardTab'),
+    terrain: document.getElementById('terrainTab')
+  };
+  const views = {
+    map: document.getElementById('mapView'),
+    dashboard: document.getElementById('dashboardView'),
+    terrain: document.getElementById('terrainView')
+  };
+  function activate(name) {
+    Object.keys(tabs).forEach(key => {
+      tabs[key].setAttribute('aria-selected', key === name ? 'true' : 'false');
+      views[key].hidden = key !== name;
+    });
+    if (name === 'dashboard') renderDashboard();
+    if (name === 'map' && map) setTimeout(() => map.invalidateSize(), 80);
+    if (name === 'terrain') {
+      setTimeout(() => {
+        initTerrainMapIfAvailable();
+        if (terrainMap) terrainMap.invalidateSize();
+      }, 80);
+    }
+  }
+  Object.keys(tabs).forEach(key => tabs[key].addEventListener('click', () => activate(key)));
 }
 
 function initMapIfAvailable() {
@@ -221,11 +244,32 @@ function initMapIfAvailable() {
     if(located.length) map.fitBounds(L.latLngBounds(located.map(s=>[s.lat,s.lon])).pad(.12));
   } catch(e) { console.warn('Map unavailable; offline directory remains active.',e); }
 }
+
+let terrainMap = null;
+function initTerrainMapIfAvailable() {
+  if (!window.L || terrainMap || !navigator.onLine) return;
+  try {
+    terrainMap = L.map('terrainMap');
+    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution: 'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap'
+    }).addTo(terrainMap);
+    const located = schools.filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lon) && s.lat !== 0 && s.lon !== 0);
+    if (located.length) {
+      terrainMap.fitBounds(L.latLngBounds(located.map(s => [s.lat, s.lon])).pad(.12));
+    } else {
+      terrainMap.setView([37.409, 57.927], 10);
+    }
+  } catch(e) {
+    console.warn('Terrain map unavailable.', e);
+  }
+}
+
 function loadLeaflet() {
   if (!navigator.onLine) return;
   const css=document.createElement('link'); css.rel='stylesheet'; css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
   const script=document.createElement('script'); script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-  script.onload=initMapIfAvailable;
+  script.onload=()=>{initMapIfAvailable(); if(!document.getElementById('terrainView').hidden) initTerrainMapIfAvailable();};
   script.onerror=()=>{statusBox.textContent='فهرست و پرونده مدارس فعال است؛ نقشه زمینه‌ای در دسترس نیست.';};
   document.head.appendChild(script);
 }
@@ -260,7 +304,7 @@ document.getElementById('schoolProfile').addEventListener('click',e=>{
     panel.hidden=true; panel.innerHTML='';
   }
 });
-window.addEventListener('online',()=>{statusBox.textContent='اتصال برقرار شد؛ در حال به‌روزرسانی نقشه...';loadLeaflet();});
+window.addEventListener('online',()=>{statusBox.textContent='اتصال برقرار شد؛ در حال به‌روزرسانی نقشه...';loadLeaflet(); if(!document.getElementById('terrainView').hidden) setTimeout(initTerrainMapIfAvailable,300);});
 window.addEventListener('offline',()=>{statusBox.textContent='حالت آفلاین: فهرست و پرونده مدارس در دسترس است؛ نقشه زمینه‌ای ممکن است نمایش داده نشود.';});
 if ('serviceWorker' in navigator) {
   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.error('SW registration failed',e)));
