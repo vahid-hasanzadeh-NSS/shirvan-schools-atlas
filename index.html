@@ -19,6 +19,14 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .detail-title{font-weight:bold;color:#173b57;font-size:15px;border-bottom:1px solid #e5e9ee;padding-bottom:6px;margin-bottom:6px}
 .detail-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #f0f2f4;padding:3px 0}
 .detail-row span:first-child{color:#667085}.detail-row span:last-child{font-weight:bold;text-align:left}
+.student-details{border-bottom:1px solid #f0f2f4;padding:5px 0}
+.student-details summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;list-style:none;font-weight:bold}
+.student-details summary::-webkit-details-marker{display:none}
+.student-details summary span:first-child{color:#667085;font-weight:normal}
+.student-details summary span:last-child{text-align:left}
+.student-breakdown{margin:6px 0 2px;padding:6px 9px;background:#f5f8fa;border-radius:6px}
+.student-breakdown .detail-row:last-child{border-bottom:0}
+
 @media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100vh - 90px)}#map{min-height:280px}.panel{min-height:180px}h1{font-size:18px}}
 </style></head><body>
 <header><h1>اطلس مدارس عشایری شهرستان شیروان</h1><div class="sub">نمایش موقعیت مکانی و پرونده اطلاعاتی مدارس عشایری شهرستان شیروان</div></header>
@@ -31,7 +39,7 @@ let schools=[];const map=L.map('map');L.tileLayer('https://{s}.tile.openstreetma
 const markers=[];const list=document.getElementById('list');
 function esc(v){return String(v??'ثبت نشده').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function row(k,v){return `<div class="detail-row"><span>${k}</span><span>${esc(v)}</span></div>`;}
-function popup(s){return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}${row('جمع دانش‌آموزان',s.total)}${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}`;}
+function popup(s){return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}`;}
 function add(s){const m=L.marker([s.lat,s.lon]).addTo(map);m.bindTooltip(esc(s.name),{permanent:true,direction:'right',offset:[8,0],className:'school-label'});m.bindPopup(popup(s));markers.push({marker:m,s});}
 function render(q=''){list.innerHTML='';const term=q.trim().toLocaleLowerCase('fa');const found=schools.filter(s=>[s.name,s.code,s.manager,s.guide].some(x=>String(x??'').toLocaleLowerCase('fa').includes(term)));
 document.getElementById('count').textContent=found.length+' از '+schools.length;found.forEach(s=>{const b=document.createElement('button');b.className='item';b.innerHTML=`${esc(s.name)}<small>مدیر: ${esc(s.manager)} | کد: ${esc(s.code)}</small>`;b.addEventListener('click',()=>{map.setView([s.lat,s.lon],15);const x=markers.find(x=>x.s===s);if(x)x.marker.openPopup();});list.appendChild(b);});}
