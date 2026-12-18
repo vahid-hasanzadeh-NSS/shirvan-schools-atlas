@@ -83,46 +83,12 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 @media(max-width:760px){.tabs{padding:8px 8px 0}.tab-button{flex:1;padding:10px 6px;font-size:13px}.dashboard{padding:10px}.dash-columns{grid-template-columns:1fr}.dash-value{font-size:23px}}
 
 @media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100vh - 90px)}#map{min-height:280px}.panel{min-height:180px}h1{font-size:18px}}
-
-/* School monitoring */
-.monitor-view{padding:16px;max-width:1500px;margin:0 auto}
-.monitor-view[hidden]{display:none!important}
-.monitor-heading{font-size:19px;color:#173b57;margin:4px 0 8px}
-.monitor-intro{font-size:12px;color:#667085;line-height:1.9;margin:0 0 14px}
-.monitor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.monitor-card{background:#fff;border:1px solid #dce2e8;border-radius:10px;padding:13px;min-width:0}
-.monitor-card .label{font-size:12px;color:#667085}.monitor-card .value{font-size:25px;font-weight:bold;color:#173b57;margin-top:6px}
-.monitor-columns{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1.35fr);gap:12px;align-items:start}
-.monitor-section{background:#fff;border:1px solid #dce2e8;border-radius:10px;padding:14px;margin-bottom:12px;min-width:0}
-.monitor-section h3{font-size:15px;color:#173b57;margin:0 0 12px}
-.monitor-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.monitor-field{min-width:0}.monitor-field.full{grid-column:1/-1}
-.monitor-field label{display:block;font-size:12px;color:#475467;margin:0 0 5px}
-.monitor-field input,.monitor-field select,.monitor-field textarea,.monitor-filter{width:100%;padding:9px;border:1px solid #cbd5df;border-radius:7px;font:inherit;font-size:12px;background:#fff;color:#202733}
-.monitor-field textarea{min-height:70px;resize:vertical;line-height:1.8}
-.monitor-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.monitor-btn{border:0;border-radius:7px;padding:9px 13px;background:#1d668d;color:#fff;font:inherit;font-size:12px;cursor:pointer}
-.monitor-btn.secondary{background:#e9eef2;color:#173b57;border:1px solid #cbd5df}
-.monitor-btn:disabled{opacity:.5;cursor:not-allowed}
-.monitor-list{display:flex;flex-direction:column;gap:7px;max-height:520px;overflow:auto}
-.monitor-school{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:right;width:100%;border:1px solid #e5e9ee;border-radius:8px;padding:9px;background:#fff;font:inherit;cursor:pointer}
-.monitor-school.active{border-color:#477b9e;background:#edf5fa}
-.monitor-school small{display:block;color:#667085;font-size:10px;margin-top:4px}
-.monitor-pill{font-size:10px;border-radius:20px;padding:3px 7px;background:#edf1f4;color:#475467;white-space:nowrap}
-.monitor-pill.high{background:#fff0ed;color:#b42318}.monitor-pill.medium{background:#fff7e6;color:#975a00}.monitor-pill.low{background:#eaf5ee;color:#187044}
-.monitor-log{border-top:1px solid #edf0f2;padding:9px 0;font-size:12px;line-height:1.9}
-.monitor-log:first-child{border-top:0}.monitor-muted{font-size:11px;color:#667085;line-height:1.8}
-.monitor-empty{font-size:12px;color:#667085;padding:12px;background:#f8fafb;border-radius:7px;line-height:1.9}
-@media(max-width:900px){.monitor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.monitor-columns{grid-template-columns:1fr}}
-@media(max-width:760px){.monitor-view{padding:10px}.monitor-form-grid{grid-template-columns:1fr}.monitor-field.full{grid-column:auto}.monitor-card .value{font-size:22px}}
-
 </style></head><body>
 <header><h1>اطلس مدارس عشایری شهرستان شیروان</h1><div class="sub">نمایش موقعیت مکانی و پرونده اطلاعاتی مدارس عشایری شهرستان شیروان</div></header>
 <nav class="tabs" role="tablist" aria-label="بخش‌های اطلس">
   <button type="button" class="tab-button" id="mapTab" role="tab" aria-selected="true" aria-controls="mapView">نقشه مدارس</button>
   <button type="button" class="tab-button" id="dashboardTab" role="tab" aria-selected="false" aria-controls="dashboardView">داشبورد آماری</button>
   <button type="button" class="tab-button" id="terrainTab" role="tab" aria-selected="false" aria-controls="terrainView">نقشه عوارض زمین</button>
-  <button type="button" class="tab-button" id="monitorTab" role="tab" aria-selected="false" aria-controls="monitorView">پایش و وضعیت مدارس</button>
 </nav>
 
 <div class="layout" id="mapView" role="tabpanel" aria-labelledby="mapTab"><aside class="panel"><div class="stat">تعداد مدارس: <span id="count">در حال بارگذاری...</span></div>
@@ -159,65 +125,6 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
       <div class="note">برای رفتن به موقعیت مدرسه روی نام آن کلیک کنید. با کلیک روی نشانگر نیز پرونده مدرسه نمایش داده می‌شود.</div><div id="terrainRouteStatus" class="route-hint" role="status"></div>
     </aside>
     <div id="terrainMap" aria-label="نقشه توپوگرافی عوارض زمین"></div>
-  </div>
-</section>
-
-
-<section class="monitor-view" id="monitorView" role="tabpanel" aria-labelledby="monitorTab" hidden>
-  <h2 class="monitor-heading">پایش و وضعیت مدارس عشایری شهرستان شیروان</h2>
-  <p class="monitor-intro">در این بخش وضعیت فضای آموزشی، تجهیزات، نیروی انسانی و نیازهای هر مدرسه را ثبت و پیگیری کن. اطلاعات این بخش جدا از بانک اصلی مدارس و فقط در حافظه همین مرورگر ذخیره می‌شود؛ برای انتقال یا نگهداری نسخه پشتیبان، خروجی JSON بگیر.</p>
-  <div class="monitor-grid">
-    <article class="monitor-card"><div class="label">مدارس دارای پرونده پایش</div><div class="value" id="monTracked">۰</div></article>
-    <article class="monitor-card"><div class="label">نیازمند رسیدگی فوری</div><div class="value" id="monUrgent">۰</div></article>
-    <article class="monitor-card"><div class="label">پیگیری‌های باز</div><div class="value" id="monOpen">۰</div></article>
-    <article class="monitor-card"><div class="label">مدارس بدون پرونده پایش</div><div class="value" id="monUntracked">۰</div></article>
-  </div>
-  <div class="monitor-columns">
-    <div>
-      <section class="monitor-section">
-        <h3>فهرست و اولویت رسیدگی</h3>
-        <input class="monitor-filter" id="monSearch" type="search" placeholder="جست‌وجوی مدرسه، مدیر یا راهبر...">
-        <select class="monitor-filter" id="monFilter" style="margin-top:7px">
-          <option value="all">همه مدارس</option><option value="urgent">اولویت فوری</option><option value="open">دارای پیگیری باز</option><option value="tracked">دارای پرونده پایش</option><option value="untracked">بدون پرونده پایش</option>
-        </select>
-        <div class="monitor-muted" id="monListCount" style="margin:8px 0">مدرسه‌ای انتخاب نشده است.</div>
-        <div class="monitor-list" id="monSchoolList"></div>
-      </section>
-    </div>
-    <div>
-      <section class="monitor-section">
-        <h3 id="monFormTitle">ثبت وضعیت مدرسه</h3>
-        <div class="monitor-form-grid">
-          <div class="monitor-field full"><label for="monSchool">مدرسه</label><select id="monSchool"><option value="">ابتدا اطلاعات مدارس بارگذاری شود</option></select></div>
-          <div class="monitor-field"><label for="monFacility">وضعیت فضای آموزشی</label><select id="monFacility"><option value="">انتخاب کنید</option><option>مناسب</option><option>نیازمند تعمیر</option><option>نامناسب و نیازمند رسیدگی</option><option>فاقد فضای آموزشی ثابت</option><option>در حال جابه‌جایی</option></select></div>
-          <div class="monitor-field"><label for="monFacilityType">نوع فضای آموزشی فعلی</label><select id="monFacilityType"><option value="">ثبت نشده</option><option>کانکس</option><option>ساختمان</option><option>چادر</option><option>فضای استیجاری</option><option>سایر</option></select></div>
-          <div class="monitor-field"><label for="monFurniture">میز و صندلی</label><select id="monFurniture"><option value="">ثبت نشده</option><option>کافی و سالم</option><option>ناکافی</option><option>فرسوده و نیازمند تعویض</option><option>فاقد تجهیزات</option></select></div>
-          <div class="monitor-field"><label for="monHeating">وسایل گرمایشی</label><select id="monHeating"><option value="">ثبت نشده</option><option>سالم و کافی</option><option>نیازمند تعمیر</option><option>ناکافی</option><option>فاقد وسیله گرمایشی</option></select></div>
-          <div class="monitor-field"><label for="monLighting">روشنایی و برق</label><select id="monLighting"><option value="">ثبت نشده</option><option>مناسب</option><option>دارای نقص</option><option>فاقد برق یا روشنایی کافی</option></select></div>
-          <div class="monitor-field"><label for="monEquipment">تجهیزات آموزشی</label><select id="monEquipment"><option value="">ثبت نشده</option><option>کافی</option><option>نیازمند تکمیل</option><option>فرسوده</option><option>فاقد تجهیزات ضروری</option></select></div>
-          <div class="monitor-field"><label for="monStaff">وضعیت نیروی انسانی</label><select id="monStaff"><option value="">ثبت نشده</option><option>کامل</option><option>کمبود معلم</option><option>کمبود مدیر یا عوامل اجرایی</option><option>نیازمند بررسی</option></select></div>
-          <div class="monitor-field"><label for="monStudentTrend">روند جمعیت دانش‌آموزی</label><select id="monStudentTrend"><option value="">ثبت نشده</option><option>افزایشی</option><option>ثابت</option><option>کاهشی</option><option>نیازمند بررسی</option></select></div>
-          <div class="monitor-field"><label for="monPriority">اولویت رسیدگی</label><select id="monPriority"><option value="normal">عادی</option><option value="medium">متوسط</option><option value="high">فوری</option></select></div>
-          <div class="monitor-field"><label for="monIssueType">موضوع اصلی نیاز یا مشکل</label><select id="monIssueType"><option value="">بدون مورد مشخص</option><option>تعمیر فضای آموزشی</option><option>تأمین کانکس یا فضای آموزشی</option><option>میز و صندلی</option><option>وسایل گرمایشی و سوخت</option><option>روشنایی و برق</option><option>تجهیزات آموزشی</option><option>کمبود نیروی انسانی</option><option>جابه‌جایی مدرسه یا کانکس</option><option>سایر</option></select></div>
-          <div class="monitor-field full"><label for="monIssue">شرح مشکل، نیازها و کمبودها</label><textarea id="monIssue" placeholder="شرح دقیق مشکل، تعداد اقلام موردنیاز، میزان خرابی یا توضیحات تکمیلی..."></textarea></div>
-          <div class="monitor-field"><label for="monFollowStatus">وضعیت پیگیری</label><select id="monFollowStatus"><option value="none">نیاز به پیگیری ثبت نشده</option><option value="new">جدید / ارسال نشده</option><option value="sent">درخواست ارسال شده</option><option value="progress">در دست اقدام</option><option value="done">رفع مشکل / انجام شد</option><option value="blocked">متوقف / نیازمند تصمیم</option></select></div>
-          <div class="monitor-field"><label for="monResponsible">مسئول یا مرجع پیگیری</label><input id="monResponsible" placeholder="نام شخص، واحد یا اداره"></div>
-          <div class="monitor-field"><label for="monDue">مهلت یا تاریخ پیگیری بعدی</label><input id="monDue" type="date"></div>
-          <div class="monitor-field"><label for="monVisitDate">تاریخ آخرین بازدید / بررسی</label><input id="monVisitDate" type="date"></div>
-          <div class="monitor-field full"><label for="monNote">یادداشت کارشناسی و اقدام انجام‌شده</label><textarea id="monNote" placeholder="مکاتبه انجام‌شده، تماس، بازدید، نتیجه پیگیری و اقدام بعدی..."></textarea></div>
-        </div>
-        <div class="monitor-actions">
-          <button class="monitor-btn" id="monSave" type="button">ذخیره وضعیت و پیگیری</button>
-          <button class="monitor-btn secondary" id="monReset" type="button">پاک‌کردن فرم</button>
-          <button class="monitor-btn secondary" id="monExport" type="button">دریافت نسخه پشتیبان JSON</button>
-        </div>
-        <p class="monitor-muted">نکته: وضعیت‌ها و پیگیری‌ها در مرورگر همین دستگاه ذخیره می‌شوند و به‌صورت خودکار برای سایر کاربران یا دستگاه‌ها ارسال نمی‌شوند.</p>
-      </section>
-      <section class="monitor-section">
-        <h3>سوابق پیگیری مدرسه انتخاب‌شده</h3>
-        <div id="monHistory" class="monitor-empty">برای مشاهده سوابق، یک مدرسه را از فهرست انتخاب کن.</div>
-      </section>
-    </div>
   </div>
 </section>
 
@@ -380,7 +287,7 @@ async function startRoute(index, button) {
 
 function setupDraggableTabs(nav) {
   const key = 'shirvanAtlasTabOrder';
-  const valid = ['mapTab','dashboardTab','terrainTab','monitorTab'];
+  const valid = ['mapTab','dashboardTab','terrainTab'];
   try {
     const saved = JSON.parse(localStorage.getItem(key) || '[]');
     if (Array.isArray(saved) && saved.length === valid.length && valid.every(id => saved.includes(id))) {
@@ -410,116 +317,16 @@ function setupDraggableTabs(nav) {
   function save() { try { localStorage.setItem(key, JSON.stringify([...nav.querySelectorAll('.tab-button')].map(x=>x.id))); } catch (_) {} }
 }
 
-
-// Monitoring records are kept separately from the read-only schools-v3.json source.
-const MONITOR_KEY = 'shirvanAtlasSchoolMonitoringV1';
-let monitoring = {};
-let selectedMonitorCode = '';
-function loadMonitoring(){
-  try { const raw=JSON.parse(localStorage.getItem(MONITOR_KEY)||'{}'); monitoring=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{}; }
-  catch(_){ monitoring={}; }
-}
-function saveMonitoringStore(){
-  try { localStorage.setItem(MONITOR_KEY,JSON.stringify(monitoring)); return true; }
-  catch(e){ alert('ذخیره اطلاعات در مرورگر انجام نشد؛ ممکن است فضای ذخیره‌سازی پر یا غیرفعال باشد.'); return false; }
-}
-function monitorSchoolKey(s){ return String(s.code||s.name); }
-function monitorPriorityLabel(v){ return v==='high'?'فوری':v==='medium'?'متوسط':'عادی'; }
-function monitorStatusLabel(v){ return ({none:'بدون پیگیری',new:'جدید / ارسال نشده',sent:'درخواست ارسال شده',progress:'در دست اقدام',done:'رفع مشکل / انجام شد',blocked:'متوقف / نیازمند تصمیم'})[v]||'ثبت نشده'; }
-function renderMonitoring(){
-  const tracked=Object.keys(monitoring).filter(k=>monitoring[k]&&monitoring[k].schoolName);
-  const urgent=tracked.filter(k=>monitoring[k].priority==='high').length;
-  const open=tracked.filter(k=>monitoring[k].followStatus && !['none','done'].includes(monitoring[k].followStatus)).length;
-  document.getElementById('monTracked').textContent=formatNumber(tracked.length);
-  document.getElementById('monUrgent').textContent=formatNumber(urgent);
-  document.getElementById('monOpen').textContent=formatNumber(open);
-  document.getElementById('monUntracked').textContent=formatNumber(Math.max(0,schools.length-tracked.length));
-  const select=document.getElementById('monSchool');
-  const old=selectedMonitorCode||select.value;
-  select.innerHTML='<option value="">انتخاب مدرسه...</option>'+schools.map(s=>`<option value="${esc(monitorSchoolKey(s))}">${esc(s.name)} ـ کد ${esc(s.code)}</option>`).join('');
-  if(old && schools.some(s=>monitorSchoolKey(s)===old)) select.value=old;
-  renderMonitorList();
-  if(select.value) loadMonitorForm(select.value);
-}
-function renderMonitorList(){
-  const q=(document.getElementById('monSearch').value||'').trim().toLocaleLowerCase('fa');
-  const filter=document.getElementById('monFilter').value;
-  const rows=schools.filter(s=>{
-    const rec=monitoring[monitorSchoolKey(s)];
-    const matches=[s.name,s.code,s.manager,s.guide].some(v=>String(v??'').toLocaleLowerCase('fa').includes(q));
-    if(!matches)return false;
-    if(filter==='urgent')return rec&&rec.priority==='high';
-    if(filter==='open')return rec&&rec.followStatus&&!['none','done'].includes(rec.followStatus);
-    if(filter==='tracked')return !!rec;
-    if(filter==='untracked')return !rec;
-    return true;
-  });
-  const target=document.getElementById('monSchoolList'); target.innerHTML='';
-  document.getElementById('monListCount').textContent=`نمایش ${formatNumber(rows.length)} مدرسه از ${formatNumber(schools.length)}`;
-  rows.forEach(s=>{
-    const key=monitorSchoolKey(s), rec=monitoring[key];
-    const b=document.createElement('button'); b.type='button'; b.className='monitor-school'+(key===selectedMonitorCode?' active':'');
-    const status=rec?`${monitorPriorityLabel(rec.priority)} | ${monitorStatusLabel(rec.followStatus)}`:'هنوز پایش نشده';
-    b.innerHTML=`<span>${esc(s.name)}<small>مدیر: ${esc(s.manager)} | راهبر: ${esc(s.guide)}</small></span><span class="monitor-pill ${rec?.priority==='high'?'high':rec?.priority==='medium'?'medium':'low'}">${esc(status)}</span>`;
-    b.addEventListener('click',()=>{selectedMonitorCode=key;document.getElementById('monSchool').value=key;loadMonitorForm(key);renderMonitorList();});
-    target.appendChild(b);
-  });
-  if(!rows.length)target.innerHTML='<div class="monitor-empty">مدرسه‌ای با این فیلتر پیدا نشد.</div>';
-}
-const monitorFields={facility:'monFacility',facilityType:'monFacilityType',furniture:'monFurniture',heating:'monHeating',lighting:'monLighting',equipment:'monEquipment',staff:'monStaff',studentTrend:'monStudentTrend',priority:'monPriority',issueType:'monIssueType',issue:'monIssue',followStatus:'monFollowStatus',responsible:'monResponsible',due:'monDue',visitDate:'monVisitDate',note:'monNote'};
-function loadMonitorForm(key){
-  selectedMonitorCode=key;
-  const rec=monitoring[key]||{};
-  document.getElementById('monFormTitle').textContent=rec.schoolName?'ویرایش و به‌روزرسانی پایش مدرسه':'ثبت نخستین وضعیت مدرسه';
-  Object.entries(monitorFields).forEach(([field,id])=>{document.getElementById(id).value=rec[field]??(field==='priority'?'normal':field==='followStatus'?'none':'');});
-  renderMonitorHistory(key);
-}
-function resetMonitorForm(){
-  Object.entries(monitorFields).forEach(([field,id])=>{document.getElementById(id).value=field==='priority'?'normal':field==='followStatus'?'none':'';});
-  document.getElementById('monHistory').innerHTML='<div class="monitor-empty">فرم پاک شد؛ سوابق قبلی حذف نشده‌اند.</div>';
-}
-function renderMonitorHistory(key){
-  const rec=monitoring[key], box=document.getElementById('monHistory');
-  if(!rec){box.innerHTML='<div class="monitor-empty">برای این مدرسه هنوز پرونده پایش ثبت نشده است.</div>';return;}
-  const logs=(rec.history||[]).slice().reverse();
-  box.innerHTML=`<div class="monitor-log"><strong>آخرین وضعیت:</strong> اولویت ${esc(monitorPriorityLabel(rec.priority))}؛ ${esc(monitorStatusLabel(rec.followStatus))}<br><span class="monitor-muted">آخرین به‌روزرسانی: ${esc(rec.updatedAt||'ثبت نشده')}</span><br>${esc(rec.issue||'شرح مشکل ثبت نشده است')}</div>`+
-    (logs.length?logs.map(x=>`<div class="monitor-log"><strong>${esc(x.date)}</strong> ـ ${esc(monitorStatusLabel(x.status))}<br>${esc(x.note||'بدون یادداشت')}<br><span class="monitor-muted">مسئول پیگیری: ${esc(x.responsible||'تعیین نشده')} | مهلت: ${esc(x.due||'تعیین نشده')}</span></div>`).join(''):'<div class="monitor-muted">هنوز سابقه اقدام جداگانه‌ای ثبت نشده است.</div>');
-}
-function saveMonitorForm(){
-  const key=document.getElementById('monSchool').value;
-  const school=schools.find(s=>monitorSchoolKey(s)===key);
-  if(!school){alert('ابتدا یک مدرسه انتخاب کن.');return;}
-  const previous=monitoring[key]||{};
-  const rec={...previous,schoolName:school.name,schoolCode:school.code,manager:school.manager,guide:school.guide};
-  Object.entries(monitorFields).forEach(([field,id])=>rec[field]=document.getElementById(id).value.trim());
-  const now=new Date();
-  rec.updatedAt=now.toLocaleString('fa-IR');
-  rec.history=Array.isArray(previous.history)?previous.history:[];
-  if(rec.note||rec.followStatus!==(previous.followStatus||'none')||rec.responsible||rec.due){
-    rec.history.push({date:now.toLocaleDateString('fa-IR'),status:rec.followStatus,note:rec.note,responsible:rec.responsible,due:rec.due});
-  }
-  monitoring[key]=rec;
-  if(saveMonitoringStore()){selectedMonitorCode=key;renderMonitoring();loadMonitorForm(key);alert('وضعیت و اطلاعات پیگیری این مدرسه ذخیره شد.');}
-}
-function exportMonitoring(){
-  const payload={title:'نسخه پشتیبان پایش مدارس عشایری شهرستان شیروان',exportedAt:new Date().toISOString(),records:monitoring};
-  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
-  const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='shirvan-schools-monitoring-backup.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
-}
-
 function setupTabs() {
   const tabs = {
     map: document.getElementById('mapTab'),
     dashboard: document.getElementById('dashboardTab'),
-    terrain: document.getElementById('terrainTab'),
-    monitor: document.getElementById('monitorTab')
+    terrain: document.getElementById('terrainTab')
   };
   const views = {
     map: document.getElementById('mapView'),
     dashboard: document.getElementById('dashboardView'),
-    terrain: document.getElementById('terrainView'),
-    monitor: document.getElementById('monitorView')
+    terrain: document.getElementById('terrainView')
   };
   setupDraggableTabs(document.querySelector('.tabs'));
   function activate(name) {
@@ -528,7 +335,6 @@ function setupTabs() {
       views[key].hidden = key !== name;
     });
     if (name === 'dashboard') renderDashboard();
-    if (name === 'monitor') renderMonitoring();
     if (name === 'map' && map) setTimeout(() => map.invalidateSize(), 80);
     if (name === 'terrain') {
       setTimeout(() => {
@@ -643,7 +449,6 @@ async function loadSchools() {
     render();
     renderDashboard();
     renderTerrainList();
-    renderMonitoring();
     statusBox.textContent=navigator.onLine?'اطلاعات ۷۹ مدرسه بارگذاری شد.':'حالت آفلاین: اطلاعات و پرونده مدارس از حافظه دستگاه بارگذاری شد.';
     loadLeaflet();
   } catch(e) {
@@ -653,15 +458,6 @@ async function loadSchools() {
   }
 }
 setupTabs();
-
-loadMonitoring();
-document.getElementById('monSchool').addEventListener('change',e=>{selectedMonitorCode=e.target.value;if(e.target.value)loadMonitorForm(e.target.value);else resetMonitorForm();renderMonitorList();});
-document.getElementById('monSearch').addEventListener('input',renderMonitorList);
-document.getElementById('monFilter').addEventListener('change',renderMonitorList);
-document.getElementById('monSave').addEventListener('click',saveMonitorForm);
-document.getElementById('monReset').addEventListener('click',resetMonitorForm);
-document.getElementById('monExport').addEventListener('click',exportMonitoring);
-
 search.addEventListener('input',e=>render(e.target.value));
 document.getElementById('terrainSearch').addEventListener('input',e=>renderTerrainList(e.target.value));
 document.getElementById('terrainProfile').addEventListener('click',e=>{
