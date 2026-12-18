@@ -2,6 +2,14 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#173b57">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="اطلس عشایری">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
 <title>اطلس مدارس عشایری شهرستان شیروان</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -29,7 +37,14 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 
 @media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100vh - 90px)}#map{min-height:280px}.panel{min-height:180px}h1{font-size:18px}}
 </style></head><body>
-<header><h1>اطلس مدارس عشایری شهرستان شیروان</h1><div class="sub">نمایش موقعیت مکانی و پرونده اطلاعاتی مدارس عشایری شهرستان شیروان</div></header>
+<header>
+<h1>اطلس مدارس عشایری شهرستان شیروان</h1>
+<div class="sub">نمایش موقعیت مکانی و پرونده اطلاعاتی مدارس عشایری شهرستان شیروان</div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
+<button id="installBtn" type="button" hidden style="border:1px solid #ffffff88;background:#fff;color:#173b57;border-radius:8px;padding:8px 13px;font:inherit;cursor:pointer">نصب اطلس روی گوشی</button>
+<span id="connectionStatus" style="font-size:12px">وضعیت اتصال: در حال بررسی...</span>
+</div>
+</header>
 <div class="layout"><aside class="panel"><div class="stat">تعداد مدارس: <span id="count">در حال بارگذاری...</span></div>
 <input id="search" type="search" placeholder="جست‌وجوی نام مدرسه، کد، مدیر یا راهبر...">
 <div id="list"></div><div class="note">برای مشاهده پرونده کامل مدرسه روی نشانگر یا نام آن کلیک کنید.</div></aside><div id="map"></div></div>
@@ -47,4 +62,35 @@ async function load(){try{const res=await fetch('./schools-v3.json',{cache:'no-s
 if(!schools.length)throw Error('No valid records');schools.forEach(add);map.fitBounds(L.latLngBounds(schools.map(s=>[s.lat,s.lon])).pad(.12));render();}
 catch(e){document.getElementById('count').textContent='خطا در بارگذاری';list.innerHTML='<p class="note">فایل schools-v3.json پیدا نشد یا ساختار آن معتبر نیست. هر دو فایل باید در پوشه اصلی مخزن باشند.</p>';console.error(e);}}
 document.getElementById('search').addEventListener('input',e=>render(e.target.value));load();
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("ثبت Service Worker ناموفق بود:", err));
+  });
+}
+const installBtn = document.getElementById("installBtn");
+let installPromptEvent = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPromptEvent = event;
+  if (installBtn) installBtn.hidden = false;
+});
+if (installBtn) {
+  installBtn.addEventListener("click", async () => {
+    if (!installPromptEvent) return;
+    installPromptEvent.prompt();
+    await installPromptEvent.userChoice;
+    installPromptEvent = null;
+    installBtn.hidden = true;
+  });
+}
+function updateConnectionStatus() {
+  const el = document.getElementById("connectionStatus");
+  if (el) el.textContent = navigator.onLine ? "وضعیت اتصال: آنلاین" : "وضعیت اتصال: آفلاین";
+}
+window.addEventListener("online", updateConnectionStatus);
+window.addEventListener("offline", updateConnectionStatus);
+updateConnectionStatus();
+</script>
+</body></html>
