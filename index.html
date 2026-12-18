@@ -45,14 +45,60 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .profile-close{border:0;border-radius:6px;padding:4px 9px;background:#e8eef3;color:#173b57;font:inherit;cursor:pointer}
 .profile-hint{font-size:11px;color:#667085;margin-top:8px}
 
+
+.tabs{display:flex;gap:8px;padding:10px 12px 0;background:#f4f6f8}
+.tab-button{border:1px solid #cbd5df;border-radius:9px 9px 0 0;padding:10px 18px;background:#e9eef2;color:#173b57;font:inherit;cursor:pointer}
+.tab-button[aria-selected="true"]{background:#fff;border-bottom-color:#fff;font-weight:bold}
+.dashboard{padding:16px;max-width:1500px;margin:0 auto}
+.dashboard[hidden],.layout[hidden]{display:none!important}
+.dash-heading{color:#173b57;margin:4px 0 14px;font-size:19px}
+.dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.dash-card{background:#fff;border:1px solid #dce2e8;border-radius:12px;padding:15px;min-width:0}
+.dash-label{font-size:12px;color:#667085;margin-bottom:8px}
+.dash-value{font-size:27px;font-weight:bold;color:#173b57;overflow-wrap:anywhere}
+.dash-sub{font-size:11px;color:#667085;margin-top:5px}
+.dash-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dash-section-title{font-size:15px;font-weight:bold;color:#173b57;margin:0 0 12px}
+.dash-row{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:12px}
+.dash-row-label{width:115px;flex-shrink:0;overflow-wrap:anywhere}
+.dash-track{height:11px;background:#edf1f4;border-radius:20px;overflow:hidden;flex:1}
+.dash-bar{height:100%;background:#477b9e;border-radius:20px;min-width:0}
+.dash-number{width:55px;text-align:left;font-weight:bold;color:#344054}
+.dash-empty{font-size:12px;color:#667085;line-height:1.9}
+@media(max-width:900px){.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.tabs{padding:8px 8px 0}.tab-button{flex:1;padding:10px 6px;font-size:13px}.dashboard{padding:10px}.dash-columns{grid-template-columns:1fr}.dash-value{font-size:23px}}
+
 @media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100vh - 90px)}#map{min-height:280px}.panel{min-height:180px}h1{font-size:18px}}
 </style></head><body>
 <header><h1>اطلس مدارس عشایری شهرستان شیروان</h1><div class="sub">نمایش موقعیت مکانی و پرونده اطلاعاتی مدارس عشایری شهرستان شیروان</div></header>
-<div class="layout"><aside class="panel"><div class="stat">تعداد مدارس: <span id="count">در حال بارگذاری...</span></div>
+<nav class="tabs" role="tablist" aria-label="بخش‌های اطلس">
+  <button type="button" class="tab-button" id="mapTab" role="tab" aria-selected="true" aria-controls="mapView">نقشه مدارس</button>
+  <button type="button" class="tab-button" id="dashboardTab" role="tab" aria-selected="false" aria-controls="dashboardView">داشبورد آماری</button>
+</nav>
+
+<div class="layout" id="mapView" role="tabpanel" aria-labelledby="mapTab"><aside class="panel"><div class="stat">تعداد مدارس: <span id="count">در حال بارگذاری...</span></div>
 <input id="search" type="search" placeholder="جست‌وجوی نام مدرسه، کد، مدیر یا راهبر...">
 <section id="schoolProfile" hidden aria-live="polite"></section>
 <div id="list"></div><div class="note">برای مشاهده پرونده کامل مدرسه روی نام آن کلیک کنید. نمایش نقشه زمینه‌ای به اینترنت نیاز دارد؛ فهرست و پرونده مدارس در حالت آفلاین نیز در دسترس است.</div>
 <div id="appStatus" class="note" role="status">در حال آماده‌سازی اطلس...</div></aside><div id="map"></div></div>
+
+<section class="dashboard" id="dashboardView" role="tabpanel" aria-labelledby="dashboardTab" hidden>
+  <h2 class="dash-heading">داشبورد آماری مدارس عشایری شهرستان شیروان</h2>
+  <div class="dash-grid">
+    <article class="dash-card"><div class="dash-label">تعداد مدارس</div><div class="dash-value" id="dashSchools">—</div><div class="dash-sub">مدارس بارگذاری‌شده</div></article>
+    <article class="dash-card"><div class="dash-label">کل دانش‌آموزان</div><div class="dash-value" id="dashStudents">—</div><div class="dash-sub">مجموع دانش‌آموزان ثبت‌شده</div></article>
+    <article class="dash-card"><div class="dash-label">مجموع کلاس‌ها</div><div class="dash-value" id="dashClasses">—</div><div class="dash-sub">بر اساس اطلاعات ثبت‌شده</div></article>
+    <article class="dash-card"><div class="dash-label">تعداد راهبران</div><div class="dash-value" id="dashGuides">—</div><div class="dash-sub">راهبران یکتای ثبت‌شده</div></article>
+  </div>
+  <div class="dash-columns">
+    <article class="dash-card"><h3 class="dash-section-title">ترکیب دانش‌آموزان</h3><div id="genderStats" class="dash-empty">در انتظار بارگذاری اطلاعات مدارس...</div></article>
+    <article class="dash-card"><h3 class="dash-section-title">مدارس بر اساس نوع فضای آموزشی</h3><div id="facilityStats" class="dash-empty">در انتظار بارگذاری اطلاعات مدارس...</div></article>
+    <article class="dash-card"><h3 class="dash-section-title">مدارس با بیشترین دانش‌آموز</h3><div id="topSchools" class="dash-empty">در انتظار بارگذاری اطلاعات مدارس...</div></article>
+    <article class="dash-card"><h3 class="dash-section-title">وضعیت اطلاعات مکانی</h3><div id="locationStats" class="dash-empty">در انتظار بارگذاری اطلاعات مدارس...</div></article>
+  </div>
+  <p class="note">آمار این صفحه به‌صورت خودکار از اطلاعات مدارس بارگذاری‌شده محاسبه می‌شود؛ هیچ داده‌ای جداگانه یا دستی وارد نشده است.</p>
+</section>
+
 <script>
 'use strict';
 let schools = [];
@@ -101,6 +147,64 @@ function render(query='') {
     list.appendChild(b);
   });
 }
+
+function toNumber(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const normalized = String(value).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬،]/g, '').trim();
+  const match = normalized.match(/-?\d+(?:\.\d+)?/);
+  return match ? Number(match[0]) : null;
+}
+function formatNumber(value) { return Number(value || 0).toLocaleString('fa-IR'); }
+function renderBarRows(containerId, rows, maxValue) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  if (!rows.length) { container.textContent = 'اطلاعات کافی برای نمایش ثبت نشده است.'; return; }
+  container.innerHTML = rows.map(item => {
+    const pct = maxValue > 0 ? Math.max(0, Math.min(100, item.value / maxValue * 100)) : 0;
+    return `<div class="dash-row"><span class="dash-row-label">${esc(item.label)}</span><span class="dash-track"><span class="dash-bar" style="display:block;width:${pct}%"></span></span><span class="dash-number">${formatNumber(item.value)}</span></div>`;
+  }).join('');
+}
+function renderDashboard() {
+  const totalStudents = schools.reduce((sum, s) => sum + (toNumber(s.total) ?? ((toNumber(s.girls) || 0) + (toNumber(s.boys) || 0))), 0);
+  const girls = schools.reduce((sum, s) => sum + (toNumber(s.girls) || 0), 0);
+  const boys = schools.reduce((sum, s) => sum + (toNumber(s.boys) || 0), 0);
+  const classes = schools.reduce((sum, s) => sum + (toNumber(s.classrooms) || 0), 0);
+  const guides = new Set(schools.map(s => String(s.guide ?? '').trim()).filter(v => v && v !== 'ثبت نشده'));
+  const located = schools.filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lon) && s.lat !== 0 && s.lon !== 0).length;
+
+  document.getElementById('dashSchools').textContent = formatNumber(schools.length);
+  document.getElementById('dashStudents').textContent = formatNumber(totalStudents);
+  document.getElementById('dashClasses').textContent = formatNumber(classes);
+  document.getElementById('dashGuides').textContent = formatNumber(guides.size);
+
+  renderBarRows('genderStats', [{label:'دختران',value:girls},{label:'پسران',value:boys}], Math.max(girls,boys,1));
+  const facilityCounts = new Map();
+  schools.forEach(s => {
+    const key = String(s.facility ?? '').trim() || 'ثبت نشده';
+    facilityCounts.set(key, (facilityCounts.get(key) || 0) + 1);
+  });
+  const facilityRows = [...facilityCounts.entries()].sort((a,b)=>b[1]-a[1]).map(([label,value])=>({label,value}));
+  renderBarRows('facilityStats', facilityRows, Math.max(1,...facilityRows.map(x=>x.value)));
+  const top = schools.map(s=>({label:s.name,value:toNumber(s.total) ?? ((toNumber(s.girls)||0)+(toNumber(s.boys)||0))}))
+    .sort((a,b)=>b.value-a.value).slice(0,7);
+  renderBarRows('topSchools', top, Math.max(1,...top.map(x=>x.value)));
+  renderBarRows('locationStats', [{label:'دارای مختصات',value:located},{label:'فاقد مختصات',value:schools.length-located}], Math.max(1,schools.length));
+}
+function setupTabs() {
+  const mapTab=document.getElementById('mapTab'), dashboardTab=document.getElementById('dashboardTab');
+  const mapView=document.getElementById('mapView'), dashboardView=document.getElementById('dashboardView');
+  mapTab.addEventListener('click',()=>{
+    mapTab.setAttribute('aria-selected','true'); dashboardTab.setAttribute('aria-selected','false');
+    mapView.hidden=false; dashboardView.hidden=true;
+    if(map) setTimeout(()=>map.invalidateSize(),80);
+  });
+  dashboardTab.addEventListener('click',()=>{
+    mapTab.setAttribute('aria-selected','false'); dashboardTab.setAttribute('aria-selected','true');
+    mapView.hidden=true; dashboardView.hidden=false; renderDashboard();
+  });
+}
+
 function initMapIfAvailable() {
   if (!window.L || map) return;
   try {
@@ -139,6 +243,7 @@ async function loadSchools() {
     })).filter(x=>x.name);
     if(schools.length!==79) throw new Error('Expected 79 records, got '+schools.length);
     render();
+    renderDashboard();
     statusBox.textContent=navigator.onLine?'اطلاعات ۷۹ مدرسه بارگذاری شد.':'حالت آفلاین: اطلاعات و پرونده مدارس از حافظه دستگاه بارگذاری شد.';
     loadLeaflet();
   } catch(e) {
@@ -147,6 +252,7 @@ async function loadSchools() {
     console.error(e);
   }
 }
+setupTabs();
 search.addEventListener('input',e=>render(e.target.value));
 document.getElementById('schoolProfile').addEventListener('click',e=>{
   if(e.target && e.target.id==='closeProfile'){
