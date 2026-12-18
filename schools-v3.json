@@ -753,8 +753,8 @@
       "classrooms": 2,
       "students": {
         "girls": 4,
-        "boys": 1,
-        "total": 5
+        "boys": 10,
+        "total": 14
       },
       "GIS": "37.841222, 56.038597",
       "location": {
@@ -772,8 +772,8 @@
       "classrooms": 1,
       "students": {
         "girls": 1,
-        "boys": 11,
-        "total": 12
+        "boys": 3,
+        "total": 4
       },
       "GIS": "37.852758, 55.948386",
       "location": {
@@ -849,7 +849,7 @@
       "students": {
         "girls": 2,
         "boys": 2,
-        "total": 5
+        "total": 4
       },
       "GIS": "37.937351, 55.744833",
       "location": {
