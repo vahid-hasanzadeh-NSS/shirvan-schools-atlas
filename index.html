@@ -229,8 +229,8 @@ let activeRouteStart = { map: null, terrain: null };
 function setRouteStatus(message) {
   const main = document.getElementById('appStatus');
   const terrain = document.getElementById('terrainRouteStatus');
-  if (main) main.textContent = message;
-  if (terrain) terrain.textContent = message;
+  if (main) main.innerHTML = message;
+  if (terrain) terrain.innerHTML = message;
 }
 function clearRoute(which) {
   const targetMap = which === 'terrain' ? terrainMap : map;
@@ -245,7 +245,11 @@ async function startRoute(index, button) {
     setRouteStatus('مختصات معتبر این مدرسه برای مسیریابی ثبت نشده است.'); return;
   }
   if (!navigator.onLine) { setRouteStatus('برای دریافت مسیر، اتصال اینترنت لازم است.'); return; }
+  if (!window.isSecureContext) {
+    setRouteStatus('مسیریابی فقط در نسخه امن سایت (HTTPS) امکان دریافت موقعیت فعلی را دارد. اطلس را از لینک GitHub Pages باز کنید.'); return;
+  }
   if (!navigator.geolocation) { setRouteStatus('مرورگر امکان دریافت موقعیت فعلی را پشتیبانی نمی‌کند.'); return; }
+
   const which = document.getElementById('terrainView').hidden ? 'map' : 'terrain';
   let targetMap = which === 'terrain' ? terrainMap : map;
   if (!window.L) { setRouteStatus('نقشه هنوز بارگذاری نشده است؛ چند لحظه بعد دوباره تلاش کنید.'); return; }
@@ -253,18 +257,45 @@ async function startRoute(index, button) {
     if (which === 'terrain') initTerrainMapIfAvailable(); else initMapIfAvailable();
     targetMap = which === 'terrain' ? terrainMap : map;
   }
-  if (!targetMap) { setRouteStatus('نقشه در دسترس نیست؛ برای مسیریابی ابتدا اتصال اینترنت را بررسی کنید.'); return; }
+  if (!targetMap) { setRouteStatus('نقشه در دسترس نیست؛ اتصال اینترنت را بررسی کنید.'); return; }
+
   if (button) { button.disabled = true; button.textContent = 'در حال دریافت موقعیت و مسیر...'; }
   setRouteStatus('لطفاً اجازه دسترسی به موقعیت مکانی را در مرورگر تأیید کنید...');
   try {
-    const position = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, {enableHighAccuracy:true, timeout:20000, maximumAge:60000}));
+    // High accuracy can time out on desktop computers without GPS; allow the browser
+    // to use its best available location source instead.
+    const position = await new Promise((resolve, reject) =>
+      navigator.geolocation.getCurrentPosition(resolve, reject, {
+        enableHighAccuracy: false, timeout: 30000, maximumAge: 120000
+      })
+    );
     const lat = position.coords.latitude, lon = position.coords.longitude;
     setRouteStatus('موقعیت دریافت شد؛ در حال محاسبه مسیر رانندگی...');
-    const url = `https://router.project-osrm.org/route/v1/driving/${lon},${lat};${school.lon},${school.lat}?overview=full&geometries=geojson`;
-    const response = await fetch(url);
-    if (!response.ok) throw new Error('route-service');
-    const data = await response.json();
-    if (data.code !== 'Ok' || !data.routes || !data.routes.length) throw new Error('no-route');
+
+    const directionsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(lat + ',' + lon)}&destination=${encodeURIComponent(school.lat + ',' + school.lon)}&travelmode=driving`;
+    let data = null;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 18000);
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${lon},${lat};${school.lon},${school.lat}?overview=full&geometries=geojson`;
+        const response = await fetch(url, {signal: controller.signal, cache:'no-store'});
+        if (!response.ok) throw new Error('route-service');
+        data = await response.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch (routeError) {
+      // Keep a usable fallback when the public OSRM service is blocked/unavailable.
+      setRouteStatus(`سرویس ترسیم مسیر در دسترس نیست. <a href="${directionsUrl}" target="_blank" rel="noopener noreferrer">باز کردن مسیر رانندگی تا ${esc(school.name)} در نقشه گوگل</a>`);
+      return;
+    }
+
+    if (!data || data.code !== 'Ok' || !data.routes || !data.routes.length) {
+      setRouteStatus(`مسیر در سرویس نقشه پیدا نشد. <a href="${directionsUrl}" target="_blank" rel="noopener noreferrer">مشاهده مسیر رانندگی تا ${esc(school.name)} در نقشه گوگل</a>`);
+      return;
+    }
+
     clearRoute(which);
     const route = data.routes[0];
     const line = L.geoJSON(route.geometry, {style:{color:'#d04435',weight:5,opacity:.88}}).addTo(targetMap);
@@ -275,16 +306,24 @@ async function startRoute(index, button) {
     line.bindPopup(`مسیر تا ${esc(school.name)}<br>فاصله: ${(route.distance/1000).toLocaleString('fa-IR',{maximumFractionDigits:1})} کیلومتر<br>زمان تقریبی رانندگی: ${(route.duration/60).toLocaleString('fa-IR',{maximumFractionDigits:0})} دقیقه`);
     targetMap.fitBounds(line.getBounds().pad(.12));
     line.openPopup();
-    setRouteStatus(`مسیر تا «${school.name}» روی نقشه نمایش داده شد. فاصله تقریبی: ${(route.distance/1000).toLocaleString('fa-IR',{maximumFractionDigits:1})} کیلومتر؛ زمان رانندگی: ${(route.duration/60).toLocaleString('fa-IR',{maximumFractionDigits:0})} دقیقه.`);
+    setRouteStatus(`مسیر تا «${esc(school.name)}» روی نقشه نمایش داده شد. فاصله تقریبی: ${(route.distance/1000).toLocaleString('fa-IR',{maximumFractionDigits:1})} کیلومتر؛ زمان رانندگی: ${(route.duration/60).toLocaleString('fa-IR',{maximumFractionDigits:0})} دقیقه.`);
   } catch (error) {
     if (error && typeof error.code === 'number') {
-      const messages = {1:'دسترسی به موقعیت مکانی رد شد. برای مسیریابی، مجوز مکان‌یابی مرورگر را فعال کنید.',2:'موقعیت فعلی پیدا نشد؛ GPS یا دسترسی مکان‌یابی دستگاه را بررسی کنید.',3:'دریافت موقعیت بیش از حد طول کشید؛ دوباره تلاش کنید.'};
+      const messages = {
+        1:'دسترسی به موقعیت مکانی رد شد. مجوز مکان‌یابی سایت را در تنظیمات مرورگر فعال کنید.',
+        2:'موقعیت فعلی پیدا نشد؛ مکان‌یابی دستگاه یا سرویس موقعیت‌یابی ویندوز را بررسی کنید.',
+        3:'دریافت موقعیت بیش از حد طول کشید؛ اینترنت و دسترسی مکان‌یابی را بررسی و دوباره تلاش کنید.'
+      };
       setRouteStatus(messages[error.code] || 'دریافت موقعیت مکانی ناموفق بود.');
-    } else if (error && error.message === 'no-route') setRouteStatus('برای این مبدأ و مقصد، مسیر رانندگی پیدا نشد.');
-    else setRouteStatus('سرویس محاسبه مسیر موقتاً پاسخ‌گو نیست؛ بعداً دوباره تلاش کنید.');
+    } else {
+      setRouteStatus('دریافت موقعیت مکانی یا محاسبه مسیر با خطا روبه‌رو شد؛ دوباره تلاش کنید.');
+    }
     console.warn('Route request failed', error);
   } finally {
-    if (button && button.isConnected) { button.disabled = false; button.textContent = 'مسیریابی از موقعیت فعلی تا این مدرسه'; }
+    if (button && button.isConnected) {
+      button.disabled = false;
+      button.textContent = 'مسیریابی از موقعیت فعلی تا این مدرسه';
+    }
   }
 }
 
