@@ -104,6 +104,7 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
     <article class="dash-card"><div class="dash-label">کل دانش‌آموزان</div><div class="dash-value" id="dashStudents">—</div><div class="dash-sub">مجموع دانش‌آموزان ثبت‌شده</div></article>
     <article class="dash-card"><div class="dash-label">مجموع کلاس‌ها</div><div class="dash-value" id="dashClasses">—</div><div class="dash-sub">بر اساس اطلاعات ثبت‌شده</div></article>
     <article class="dash-card"><div class="dash-label">تعداد راهبران</div><div class="dash-value" id="dashGuides">—</div><div class="dash-sub">راهبران یکتای ثبت‌شده</div></article>
+    <article class="dash-card"><div class="dash-label">تعداد معلمان</div><div class="dash-value" id="dashTeachers">—</div><div class="dash-sub">معلمان یکتا بر اساس کد پرسنلی</div></article>
   </div>
   <div class="dash-columns">
     <article class="dash-card"><h3 class="dash-section-title">ترکیب دانش‌آموزان</h3><div id="genderStats" class="dash-empty">در انتظار بارگذاری اطلاعات مدارس...</div></article>
@@ -201,12 +202,14 @@ function renderDashboard() {
   const boys = schools.reduce((sum, s) => sum + (toNumber(s.boys) || 0), 0);
   const classes = schools.reduce((sum, s) => sum + (toNumber(s.classrooms) || 0), 0);
   const guides = new Set(schools.map(s => String(s.guide ?? '').trim()).filter(v => v && v !== 'ثبت نشده'));
+  const teachers = new Set(schools.map(s => String(s.teacherPersonnelCode ?? '').trim()).filter(v => v && v !== 'ثبت نشده'));
   const located = schools.filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lon) && s.lat !== 0 && s.lon !== 0).length;
 
   document.getElementById('dashSchools').textContent = formatNumber(schools.length);
   document.getElementById('dashStudents').textContent = formatNumber(totalStudents);
   document.getElementById('dashClasses').textContent = formatNumber(classes);
   document.getElementById('dashGuides').textContent = formatNumber(guides.size);
+  document.getElementById('dashTeachers').textContent = teachers.size ? formatNumber(teachers.size) : 'ثبت نشده';
 
   renderBarRows('genderStats', [{label:'دختران',value:girls},{label:'پسران',value:boys}], Math.max(girls,boys,1));
   const facilityCounts = new Map();
@@ -440,6 +443,7 @@ async function loadSchools() {
     const data=await response.json();
     schools=(data.schools||[]).map(x=>({
       name:x.school_name, code:String(x.school_code??''), manager:x.manager_name,
+      teacherPersonnelCode:String(x.teacher_personnel_code??''),
       guide:x.educational_guide, classrooms:x.classrooms,
       girls:x.students?.girls, boys:x.students?.boys, total:x.students?.total,
       facility:x.facility_type, gis:x.GIS,
