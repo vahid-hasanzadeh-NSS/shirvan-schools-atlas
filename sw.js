@@ -1,4 +1,4 @@
-const CACHE_NAME = "shirvan-atlas-offline-v4";
+const CACHE_NAME = "shirvan-atlas-offline-v5";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./schools-v3.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
