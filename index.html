@@ -445,7 +445,8 @@ async function loadSchools() {
       facility:x.facility_type, gis:x.GIS,
       lat:Number(x.location?.latitude), lon:Number(x.location?.longitude)
     })).filter(x=>x.name);
-    const expectedCount=Number(data.count)||((data.schools||[]).length);\n    if(schools.length!==expectedCount) throw new Error('Expected '+expectedCount+' records, got '+schools.length);
+    const expectedCount=Number(data.count)||((data.schools||[]).length);
+    if(schools.length!==expectedCount) throw new Error('Expected '+expectedCount+' records, got '+schools.length);
     render();
     renderDashboard();
     renderTerrainList();
