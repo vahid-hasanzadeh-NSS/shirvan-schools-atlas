@@ -445,11 +445,11 @@ async function loadSchools() {
       facility:x.facility_type, gis:x.GIS,
       lat:Number(x.location?.latitude), lon:Number(x.location?.longitude)
     })).filter(x=>x.name);
-    if(schools.length!==79) throw new Error('Expected 79 records, got '+schools.length);
+    const expectedCount=Number(data.count)||((data.schools||[]).length);\n    if(schools.length!==expectedCount) throw new Error('Expected '+expectedCount+' records, got '+schools.length);
     render();
     renderDashboard();
     renderTerrainList();
-    statusBox.textContent=navigator.onLine?'اطلاعات ۷۹ مدرسه بارگذاری شد.':'حالت آفلاین: اطلاعات و پرونده مدارس از حافظه دستگاه بارگذاری شد.';
+    statusBox.textContent=navigator.onLine?`اطلاعات ${formatNumber(schools.length)} مدرسه بارگذاری شد.`:'حالت آفلاین: اطلاعات و پرونده مدارس از حافظه دستگاه بارگذاری شد.';
     loadLeaflet();
   } catch(e) {
     count.textContent='خطا در بارگذاری';
