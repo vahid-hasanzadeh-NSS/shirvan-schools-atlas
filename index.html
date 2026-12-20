@@ -23,7 +23,6 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .leaflet-popup-content{font-family:Tahoma,Arial,sans-serif;line-height:2;text-align:right;min-width:225px}
 .detail-title{font-weight:bold;color:#173b57;font-size:15px;border-bottom:1px solid #e5e9ee;padding-bottom:6px;margin-bottom:6px}
 .detail-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #f0f2f4;padding:3px 0}
-.manager-select-row{align-items:center}.manager-select{max-width:62%;min-width:0;padding:5px 7px;border:1px solid #d6dde5;border-radius:7px;background:#fff;color:#243746;font:inherit;font-weight:600}.manager-code-value{direction:ltr;font-variant-numeric:tabular-nums}
 .detail-row span:first-child{color:#667085}.detail-row span:last-child{font-weight:bold;text-align:left}
 .student-details{border-bottom:1px solid #f0f2f4;padding:5px 0}
 .student-details summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;list-style:none;font-weight:bold}
@@ -146,18 +145,9 @@ function esc(v) {
 function row(label, value) {
   return `<div class="detail-row"><span>${label}</span><span>${esc(value)}</span></div>`;
 }
-function managerCode(name) {
-  const person = schools.find(item => String(item.manager ?? '').trim() === String(name ?? '').trim());
-  return person?.teacherPersonnelCode || 'ثبت نشده';
-}
-function managerSelector(selectedName) {
-  const names = [...new Set(schools.map(item => String(item.manager ?? '').trim()).filter(Boolean))]
-    .sort((a,b) => a.localeCompare(b, 'fa'));
-  return `<div class="detail-row manager-select-row"><label for="managerSelect">نام مدیر / معلم</label><select class="manager-select" data-manager-select aria-label="انتخاب نام مدیر یا معلم">${names.map(name => `<option value="${esc(name)}" ${name === String(selectedName ?? '').trim() ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></div><div class="detail-row"><span>کد پرسنلی مدیر / معلم</span><span class="manager-code-value">${esc(managerCode(selectedName))}</span></div>`;
-}
 function profile(s) {
   const routeIndex = schools.indexOf(s);
-  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${managerSelector(s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat!==0&&s.lon!==0?`<button type="button" class="route-button" data-route-index="${routeIndex}">مسیریابی از موقعیت فعلی تا این مدرسه</button>`:''}`;
+  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('کد پرسنلی مدیر',s.teacherPersonnelCode)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat!==0&&s.lon!==0?`<button type="button" class="route-button" data-route-index="${routeIndex}">مسیریابی از موقعیت فعلی تا این مدرسه</button>`:''}`;
 }
 function showProfile(s) {
   // If Leaflet is active, preserve the original online behavior (focus map + popup).
@@ -472,13 +462,6 @@ async function loadSchools() {
     console.error(e);
   }
 }
-document.addEventListener('change', event => {
-  const select = event.target.closest?.('[data-manager-select]');
-  if (!select) return;
-  const profileBox = select.closest('.leaflet-popup-content') || select.closest('#schoolProfile, #terrainProfile');
-  const codeBox = profileBox?.querySelector('.manager-code-value');
-  if (codeBox) codeBox.textContent = managerCode(select.value);
-});
 setupTabs();
 search.addEventListener('input',e=>render(e.target.value));
 document.getElementById('terrainSearch').addEventListener('input',e=>renderTerrainList(e.target.value));
