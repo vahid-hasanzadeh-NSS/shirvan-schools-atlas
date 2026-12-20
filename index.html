@@ -226,6 +226,18 @@ function renderDashboard() {
 }
 let activeRouteLayers = { map: null, terrain: null };
 let activeRouteStart = { map: null, terrain: null };
+function bindRouteButtons(root) {
+  if (!root) return;
+  root.querySelectorAll('[data-route-index]').forEach(button => {
+    if (button.dataset.routeBound === '1') return;
+    button.dataset.routeBound = '1';
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      startRoute(button.getAttribute('data-route-index'), button);
+    });
+  });
+}
 function setRouteStatus(message) {
   const main = document.getElementById('appStatus');
   const terrain = document.getElementById('terrainRouteStatus');
@@ -398,6 +410,7 @@ function initMapIfAvailable() {
       const marker=L.marker([s.lat,s.lon]).addTo(map);
       marker.bindTooltip(esc(s.name),{permanent:true,direction:'right',offset:[8,0],className:'school-label'});
       marker.bindPopup(profile(s));
+      marker.on('popupopen', event => bindRouteButtons(event.popup.getElement()));
       marker.on('click',()=>{const p=document.getElementById('schoolProfile');if(p){p.innerHTML=profile(s);p.hidden=false;}});
       markers.push({marker,school:s});
     });
@@ -458,6 +471,7 @@ function initTerrainMapIfAvailable() {
       const marker = L.marker([s.lat,s.lon]).addTo(terrainMap);
       marker.bindTooltip(esc(s.name),{permanent:true,direction:'right',offset:[8,0],className:'school-label'});
       marker.bindPopup(profile(s));
+      marker.on('popupopen', event => bindRouteButtons(event.popup.getElement()));
       marker.on('click',()=>{
         const panel=document.getElementById('terrainProfile');
         if(panel){
@@ -511,11 +525,15 @@ setupTabs();
 search.addEventListener('input',e=>render(e.target.value));
 document.getElementById('terrainSearch').addEventListener('input',e=>renderTerrainList(e.target.value));
 document.getElementById('terrainProfile').addEventListener('click',e=>{
+  const routeButton = e.target.closest('[data-route-index]');
+  if (routeButton) { e.stopPropagation(); startRoute(routeButton.getAttribute('data-route-index'), routeButton); return; }
   if(e.target && e.target.id==='closeTerrainProfile'){
     const panel=document.getElementById('terrainProfile'); panel.hidden=true; panel.innerHTML='';
   }
 });
 document.getElementById('schoolProfile').addEventListener('click',e=>{
+  const routeButton = e.target.closest('[data-route-index]');
+  if (routeButton) { e.stopPropagation(); startRoute(routeButton.getAttribute('data-route-index'), routeButton); return; }
   if(e.target && e.target.id==='closeProfile'){
     const panel=document.getElementById('schoolProfile');
     panel.hidden=true; panel.innerHTML='';
