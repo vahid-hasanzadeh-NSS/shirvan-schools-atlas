@@ -402,11 +402,17 @@ function initTerrainMapIfAvailable() {
   if (!window.L || terrainMap || !navigator.onLine) return;
   try {
     terrainMap = L.map('terrainMap', {minZoom:7,maxZoom:16,zoomControl:true,preferCanvas:true,updateWhenIdle:true});
-    // Cap downloaded terrain tile detail at zoom 11; higher zooms are enlarged locally.
-    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-      minZoom:7,maxZoom:16,maxNativeZoom:11,updateWhenIdle:true,keepBuffer:0,detectRetina:false,
+    // High-detail topographic base map: use native tiles instead of enlarging low-zoom tiles.
+    const topoLayer = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      minZoom:7,maxZoom:17,maxNativeZoom:17,updateWhenIdle:true,keepBuffer:1,detectRetina:true,
       attribution:'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap'
     }).addTo(terrainMap);
+    // Subtle global hillshade overlay to make ridges, valleys and relief easier to read.
+    const hillshadeLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}', {
+      minZoom:7,maxZoom:17,maxNativeZoom:13,opacity:0.24,updateWhenIdle:true,keepBuffer:1,
+      attribution:'Hillshade: &copy; Esri, NASA, CGIAR, USGS and GIS User Community'
+    }).addTo(terrainMap);
+    L.control.layers({'نقشه توپوگرافی':topoLayer},{'سایه‌روشن ارتفاعات':hillshadeLayer},{collapsed:true,position:'topright'}).addTo(terrainMap);
     const located = schools.filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lon) && s.lat !== 0 && s.lon !== 0);
     terrainMarkers = [];
     located.forEach(s => {
