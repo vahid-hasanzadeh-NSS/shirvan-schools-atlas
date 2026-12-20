@@ -147,7 +147,7 @@ function row(label, value) {
 }
 function profile(s) {
   const routeIndex = schools.indexOf(s);
-  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('کد پرسنلی مدیر',s.teacherPersonnelCode)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat!==0&&s.lon!==0?`<button type="button" class="route-button" data-route-index="${routeIndex}">مسیریابی از موقعیت فعلی تا این مدرسه</button>`:''}`;
+  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('کد پرسنلی مدیر',s.teacherPersonnelCode)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat!==0&&s.lon!==0?`<button type="button" class="route-button" data-route-index="${routeIndex}" onclick="event.preventDefault();event.stopPropagation();startRoute(${routeIndex},this);return false;">مسیریابی از موقعیت فعلی تا این مدرسه</button><div class="route-hint route-feedback" aria-live="polite"></div>`:''}`;
 }
 function showProfile(s) {
   // If Leaflet is active, preserve the original online behavior (focus map + popup).
@@ -231,6 +231,7 @@ function setRouteStatus(message) {
   const terrain = document.getElementById('terrainRouteStatus');
   if (main) main.innerHTML = message;
   if (terrain) terrain.innerHTML = message;
+  document.querySelectorAll('.route-feedback').forEach(box => { box.innerHTML = message; });
 }
 function clearRoute(which) {
   const targetMap = which === 'terrain' ? terrainMap : map;
