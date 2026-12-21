@@ -61,7 +61,7 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .tab-content{display:none}.tab-content.active{display:block}
 .terrain-layout{padding:12px;height:calc(100vh - 145px);min-height:460px}
 .terrain-intro{background:#fff;border:1px solid #dce2e8;border-radius:10px;padding:9px 12px;margin-bottom:9px;font-size:12px;color:#344054;line-height:1.8}
-#terrainMap{height:calc(100% - 54px);min-height:380px;border-radius:12px;border:1px solid #dce2e8;z-index:1}
+#terrainMap{height:calc(100% - 78px);min-height:380px;border-radius:12px;border:1px solid #dce2e8;z-index:1}
 .stats-page{padding:14px;height:calc(100vh - 145px);overflow:auto}
 .stats-page .stats-panel{max-width:900px;margin:0 auto;padding:18px}
 .stats-page .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -86,7 +86,7 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 <section id="terrainTab" class="tab-content">
 <div class="terrain-layout">
 <div class="terrain-intro">در این نما، همان موقعیت ۷۹ مدرسه روی نقشه توپوگرافی نمایش داده می‌شود. خطوط میزان و سایه‌روشن ارتفاعی برای درک بهتر پستی‌وبلندی‌ها و عوارض طبیعی زمین قابل مشاهده است. بارگذاری نقشه به اینترنت نیاز دارد.</div>
-<div id="terrainMap" aria-label="نقشه توپوگرافی مدارس عشایری"></div>
+<div id="terrainStatus" class="note" role="status">در حال آماده‌سازی نقشه توپوگرافی...</div><div id="terrainMap" aria-label="نقشه توپوگرافی مدارس عشایری"></div>
 </div>
 </section>
 <section id="statsTab" class="tab-content stats-page">
@@ -245,23 +245,45 @@ function initMapIfAvailable() {
     if(located.length) map.fitBounds(L.latLngBounds(located.map(s=>[s.lat,s.lon])).pad(.12));
   } catch(e) { console.warn('Map unavailable; offline directory remains active.',e); }
 }
-function initTerrainMap(located) {
-  if(!window.L || window.terrainMap) return;
+function initTerrainMap() {
+  // Do not create an empty map before school data has finished loading.
+  if (!window.L || !schools.length) return;
+  const located=schools.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon));
+  if (!located.length) return;
   try {
-    window.terrainMap=L.map('terrainMap');
-    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{
-      maxZoom:17,
-      attribution:'Map data: &copy; OpenStreetMap contributors | Style: &copy; OpenTopoMap (CC-BY-SA)'
-    }).addTo(window.terrainMap);
-    located.forEach(s=>{
-      const marker=L.marker([s.lat,s.lon]).addTo(window.terrainMap);
-      marker.bindTooltip(esc(s.name),{permanent:true,direction:'right',offset:[8,0],className:'school-label'});
-      marker.bindPopup(profile(s));
-    });
-    if(located.length) window.terrainMap.fitBounds(L.latLngBounds(located.map(s=>[s.lat,s.lon])).pad(.12));
-    // The terrain tab can be opened before Leaflet finishes loading; refresh its size after creation.
-    setTimeout(()=>{ if(window.terrainMap) window.terrainMap.invalidateSize(true); },150);
-  } catch(e) { console.warn('Terrain map unavailable.',e); }
+    if (!window.terrainMap) {
+      window.terrainMap=L.map('terrainMap', { preferCanvas:true });
+      // Esri World Topographic Map: alternative source with terrain shading and relief.
+      const esriTopo=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom:19,
+        attribution:'Tiles &copy; Esri — Sources: Esri, USGS, NOAA, OpenStreetMap contributors'
+      });
+      const openTopo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+        maxZoom:17,
+        attribution:'Map data: &copy; OpenStreetMap contributors | Style: &copy; OpenTopoMap (CC-BY-SA)'
+      });
+      esriTopo.addTo(window.terrainMap);
+      L.control.layers({'توپوگرافی و عوارض زمین (Esri)':esriTopo,'توپوگرافی (OpenTopoMap)':openTopo},null,{collapsed:false,position:'topright'}).addTo(window.terrainMap);
+      window.terrainMap.on('tileerror',()=>{
+        const hint=document.getElementById('terrainStatus');
+        if(hint) hint.textContent='بارگذاری نقشه پایه با مشکل روبه‌رو شده است؛ از انتخاب‌گر لایه نقشه، منبع دیگر را امتحان کنید.';
+      });
+    }
+    if (!window.terrainMarkersAdded) {
+      located.forEach(s=>{
+        const marker=L.marker([s.lat,s.lon]).addTo(window.terrainMap);
+        marker.bindTooltip(esc(s.name),{permanent:true,direction:'right',offset:[8,0],className:'school-label'});
+        marker.bindPopup(profile(s));
+      });
+      window.terrainMarkersAdded=true;
+      window.terrainMap.fitBounds(L.latLngBounds(located.map(s=>[s.lat,s.lon])).pad(.12));
+    }
+    setTimeout(()=>{ if(window.terrainMap) window.terrainMap.invalidateSize(true); },250);
+  } catch(e) {
+    console.error('Terrain map initialization failed.',e);
+    const hint=document.getElementById('terrainStatus');
+    if(hint) hint.textContent='راه‌اندازی نقشه با خطا روبه‌رو شد. لطفاً اتصال اینترنت را بررسی کنید.';
+  }
 }
 function loadLeaflet() {
   if (!navigator.onLine) return;
@@ -272,7 +294,7 @@ function loadLeaflet() {
     // If the user opened the terrain tab while Leaflet was still loading, initialize it now.
     const terrainTab=document.getElementById('terrainTab');
     if(terrainTab && terrainTab.classList.contains('active')) {
-      initTerrainMap(schools.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon)));
+      initTerrainMap();
     }
   };
   script.onerror=()=>{statusBox.textContent='کتابخانه نقشه بارگذاری نشد؛ اتصال اینترنت یا دسترسی به unpkg را بررسی کنید.';};
@@ -320,7 +342,7 @@ document.querySelectorAll('.tab-btn').forEach(button=>button.addEventListener('c
   document.querySelectorAll('.tab-content').forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab));
   setTimeout(()=>{
     if(button.dataset.tab==='mapTab' && map) map.invalidateSize();
-    if(button.dataset.tab==='terrainTab') { if(!window.terrainMap) initTerrainMap(schools.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon))); else window.terrainMap.invalidateSize(); }
+    if(button.dataset.tab==='terrainTab') { initTerrainMap(); if(window.terrainMap) setTimeout(()=>window.terrainMap.invalidateSize(true),250); }
   },80);
 }));
 search.addEventListener('input',e=>render(e.target.value));
