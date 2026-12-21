@@ -12,7 +12,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f6f8;color:#202733}
 header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:0 0 7px}.sub{font-size:13px;opacity:.9}
-.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:12px;padding:12px;height:calc(100vh - 82px);min-height:520px;position:relative}.layout.sidebar-collapsed{grid-template-columns:0 minmax(0,1fr);gap:0}.layout.sidebar-collapsed>.panel{display:none}.sidebar-toggle{position:absolute;z-index:500;top:22px;right:22px;border:1px solid #cbd5df;background:#fff;color:#173b57;border-radius:8px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer;box-shadow:0 1px 5px #0002}.layout.sidebar-collapsed .sidebar-toggle{right:22px}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:12px;padding:12px;height:calc(100vh - 82px);min-height:520px}
 .panel{background:#fff;border:1px solid #dce2e8;border-radius:12px;padding:12px;overflow:auto}
 .stat{font-weight:bold;margin:4px 0 12px;color:#173b57}input{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:8px;font:inherit;margin-bottom:10px}
 #list{display:flex;flex-direction:column;gap:6px}.item{border:1px solid #e5e9ee;border-radius:8px;padding:9px;cursor:pointer;background:#fff;text-align:right;font:inherit}
@@ -66,7 +66,7 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .stats-page .stats-panel{max-width:900px;margin:0 auto;padding:18px}
 .stats-page .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .stats-page .stat-card{padding:16px 10px}.stats-page .stat-card strong{font-size:24px}
-@media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:calc(100vh - 145px);min-height:0}.layout.sidebar-collapsed{grid-template-rows:1fr}.panel{min-height:0;max-height:42vh}.layout.sidebar-collapsed>.panel{display:none}#map{min-height:280px}.sidebar-toggle{top:18px;right:18px}h1{font-size:18px}.terrain-layout{height:calc(100vh - 145px);min-height:420px}#terrainMap{min-height:350px}.stats-page{height:calc(100vh - 145px)}.stats-page .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tab-btn{flex:1;padding:10px 6px;font-size:12px}}
+@media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100vh - 145px)}#map{min-height:280px}.panel{min-height:180px}h1{font-size:18px}.terrain-layout{height:calc(100vh - 145px);min-height:420px}#terrainMap{min-height:350px}.stats-page{height:calc(100vh - 145px)}.stats-page .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tab-btn{flex:1;padding:10px 6px;font-size:12px}}
 
 </style></head><body>
 <header><h1>اطلس مدارس عشایری شهرستان شیروان</h1><div class="sub">نمایش موقعیت مکانی و پرونده اطلاعاتی مدارس عشایری شهرستان شیروان</div></header>
@@ -76,7 +76,7 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 <button type="button" class="tab-btn" data-tab="statsTab">پنل آماری</button>
 </nav>
 <section id="mapTab" class="tab-content active">
-<div class="layout" id="mainLayout"><button type="button" id="sidebarToggle" class="sidebar-toggle" aria-expanded="true">بستن فهرست و اطلاعات</button><aside class="panel" id="schoolSidebar"><div class="stat">تعداد مدارس: <span id="count">در حال بارگذاری...</span></div>
+<div class="layout"><aside class="panel"><div class="stat">تعداد مدارس: <span id="count">در حال بارگذاری...</span></div>
 
 <input id="search" type="search" placeholder="جست‌وجوی نام مدرسه، کد، مدیر یا راهبر...">
 <section id="schoolProfile" hidden aria-live="polite"></section>
@@ -188,7 +188,6 @@ async function drawRouteToSchool(button) {
   }
 }
 function showProfile(s) {
-  const layout=document.getElementById("mainLayout"); const toggle=document.getElementById("sidebarToggle"); if(layout){layout.classList.remove("sidebar-collapsed");} if(toggle){toggle.textContent="بستن فهرست و اطلاعات";toggle.setAttribute("aria-expanded","true");}
   // If Leaflet is active, preserve the original online behavior (focus map + popup).
   if (map && markers.length) {
     map.setView([s.lat,s.lon],15);
@@ -247,33 +246,28 @@ function initMapIfAvailable() {
   } catch(e) { console.warn('Map unavailable; offline directory remains active.',e); }
 }
 function initTerrainMap() {
-  const hint=document.getElementById('terrainStatus');
-  if (!window.L) { if(hint) hint.textContent='کتابخانه نقشه هنوز بارگذاری نشده است؛ اتصال اینترنت را بررسی و دوباره تلاش کنید.'; return; }
-  if (!schools.length) { if(hint) hint.textContent='اطلاعات مدارس هنوز بارگذاری نشده است.'; return; }
+  // Do not create an empty map before school data has finished loading.
+  if (!window.L || !schools.length) return;
   const located=schools.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon));
-  if (!located.length) { if(hint) hint.textContent='مختصات معتبری برای مدارس پیدا نشد.'; return; }
+  if (!located.length) return;
   try {
-    const container=document.getElementById('terrainMap');
-    if(!container) throw new Error('محل نمایش نقشه پیدا نشد.');
     if (!window.terrainMap) {
-      // Clear any stale Leaflet container state left by a previous failed attempt.
-      if(container._leaflet_id) { container.innerHTML=''; delete container._leaflet_id; }
-      window.terrainMap=L.map(container,{preferCanvas:true});
+      window.terrainMap=L.map('terrainMap', { preferCanvas:true });
+      // Esri World Topographic Map: alternative source with terrain shading and relief.
       const esriTopo=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom:19, attribution:'Tiles &copy; Esri — Sources: Esri, USGS, NOAA, OpenStreetMap contributors'
+        maxZoom:19,
+        attribution:'Tiles &copy; Esri — Sources: Esri, USGS, NOAA, OpenStreetMap contributors'
       });
       const openTopo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-        maxZoom:17, attribution:'Map data: &copy; OpenStreetMap contributors | Style: &copy; OpenTopoMap'
+        maxZoom:17,
+        attribution:'Map data: &copy; OpenStreetMap contributors | Style: &copy; OpenTopoMap (CC-BY-SA)'
       });
-      const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom:19, attribution:'&copy; OpenStreetMap contributors'
-      });
-      esriTopo.on('tileerror',()=>{if(hint) hint.textContent='دریافت نقشه توپوگرافی Esri ممکن نیست؛ از انتخاب‌گر لایه، OpenTopoMap را امتحان کنید.';});
-      openTopo.on('tileerror',()=>{if(hint) hint.textContent='دریافت نقشه OpenTopoMap ممکن نیست؛ احتمالاً دسترسی اینترنتی به سرویس نقشه محدود است.';});
-      osm.on('tileerror',()=>{if(hint) hint.textContent='سرویس‌های نقشه در دسترس نیستند؛ اتصال یا محدودیت شبکه را بررسی کنید.';});
       esriTopo.addTo(window.terrainMap);
-      L.control.layers({'توپوگرافی و عوارض زمین (Esri)':esriTopo,'توپوگرافی (OpenTopoMap)':openTopo,'نقشه پایه (OpenStreetMap)':osm},null,{collapsed:true,position:'topright'}).addTo(window.terrainMap);
-      window.terrainMap.on('tileload',()=>{if(hint) hint.textContent='نقشه عوارض زمین بارگذاری شد.';});
+      L.control.layers({'توپوگرافی و عوارض زمین (Esri)':esriTopo,'توپوگرافی (OpenTopoMap)':openTopo},null,{collapsed:false,position:'topright'}).addTo(window.terrainMap);
+      window.terrainMap.on('tileerror',()=>{
+        const hint=document.getElementById('terrainStatus');
+        if(hint) hint.textContent='بارگذاری نقشه پایه با مشکل روبه‌رو شده است؛ از انتخاب‌گر لایه نقشه، منبع دیگر را امتحان کنید.';
+      });
     }
     if (!window.terrainMarkersAdded) {
       located.forEach(s=>{
@@ -284,13 +278,11 @@ function initTerrainMap() {
       window.terrainMarkersAdded=true;
       window.terrainMap.fitBounds(L.latLngBounds(located.map(s=>[s.lat,s.lon])).pad(.12));
     }
-    setTimeout(()=>{ if(window.terrainMap) window.terrainMap.invalidateSize(true); },300);
-    if(hint) hint.textContent='موقعیت مدارس آماده است؛ در صورت خالی‌بودن زمینه نقشه، منبع دیگری را از دکمه لایه‌ها انتخاب کنید.';
+    setTimeout(()=>{ if(window.terrainMap) window.terrainMap.invalidateSize(true); },250);
   } catch(e) {
     console.error('Terrain map initialization failed.',e);
-    if(hint) hint.textContent='خطای راه‌اندازی نقشه: '+(e.message||'خطای نامشخص')+' — صفحه را تازه‌سازی کنید.';
-    // Permit a clean retry on the next tab activation.
-    window.terrainMap=null; window.terrainMarkersAdded=false;
+    const hint=document.getElementById('terrainStatus');
+    if(hint) hint.textContent='راه‌اندازی نقشه با خطا روبه‌رو شد. لطفاً اتصال اینترنت را بررسی کنید.';
   }
 }
 function loadLeaflet() {
@@ -353,14 +345,6 @@ document.querySelectorAll('.tab-btn').forEach(button=>button.addEventListener('c
     if(button.dataset.tab==='terrainTab') { initTerrainMap(); if(window.terrainMap) setTimeout(()=>window.terrainMap.invalidateSize(true),250); }
   },80);
 }));
-document.getElementById('sidebarToggle').addEventListener('click',()=>{
-  const layout=document.getElementById('mainLayout');
-  const button=document.getElementById('sidebarToggle');
-  const collapsed=layout.classList.toggle('sidebar-collapsed');
-  button.textContent=collapsed?'نمایش فهرست و اطلاعات':'بستن فهرست و اطلاعات';
-  button.setAttribute('aria-expanded',String(!collapsed));
-  if(map) setTimeout(()=>map.invalidateSize(),120);
-});
 search.addEventListener('input',e=>render(e.target.value));
 document.getElementById('schoolProfile').addEventListener('click',e=>{
   if(e.target && e.target.id==='closeProfile'){
