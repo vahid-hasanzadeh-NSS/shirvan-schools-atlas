@@ -43,10 +43,33 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .route-panel{position:absolute;z-index:1000;top:12px;left:12px;max-width:280px;background:#fff;border:1px solid #cbd5df;border-radius:10px;padding:10px 12px;box-shadow:0 2px 12px #0003;font:12px/1.9 Tahoma,Arial,sans-serif;display:none}
 .route-panel button{border:0;border-radius:6px;background:#e8eef3;padding:4px 9px;margin-top:5px;font:inherit;cursor:pointer}
 
+
+.stats-panel{margin:10px 0 12px;padding:10px;border:1px solid #dce5ec;border-radius:10px;background:#f8fbfd}
+.stats-title{font-weight:bold;color:#173b57;margin:0 0 8px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.stat-card{background:#fff;border:1px solid #e5e9ee;border-radius:8px;padding:8px;text-align:center}
+.stat-card span{display:block;color:#667085;font-size:11px;margin-bottom:3px}
+.stat-card strong{font-size:18px;color:#173b57}
+.phone-link{color:#087b55;text-decoration:none;direction:ltr;unicode-bidi:embed;font-weight:bold}
+.phone-link:active{opacity:.7}
+
 @media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100vh - 90px)}#map{min-height:280px}.panel{min-height:180px}h1{font-size:18px}}
 </style></head><body>
 <header><h1>اطلس مدارس عشایری شهرستان شیروان</h1><div class="sub">نمایش موقعیت مکانی و پرونده اطلاعاتی مدارس عشایری شهرستان شیروان</div></header>
 <div class="layout"><aside class="panel"><div class="stat">تعداد مدارس: <span id="count">در حال بارگذاری...</span></div>
+<section class="stats-panel" aria-label="پنل آمار مدارس">
+  <div class="stats-title">پنل آماری اطلس</div>
+  <div class="stats-grid">
+    <div class="stat-card"><span>تعداد مدارس</span><strong id="statSchools">—</strong></div>
+    <div class="stat-card"><span>تعداد معلمان (کد پرسنلی یکتا)</span><strong id="statTeachers">—</strong></div>
+    <div class="stat-card"><span>دانش‌آموزان دختر</span><strong id="statGirls">—</strong></div>
+    <div class="stat-card"><span>دانش‌آموزان پسر</span><strong id="statBoys">—</strong></div>
+    <div class="stat-card"><span>مجموع دانش‌آموزان</span><strong id="statStudents">—</strong></div>
+    <div class="stat-card"><span>تعداد کلاس‌ها</span><strong id="statClasses">—</strong></div>
+    <div class="stat-card"><span>تعداد کانکس‌ها</span><strong id="statKiosks">—</strong></div>
+    <div class="stat-card"><span>سایر ساختمان‌ها و فضاها</span><strong id="statBuildings">—</strong></div>
+  </div>
+</section>
 <input id="search" type="search" placeholder="جست‌وجوی نام مدرسه، کد، مدیر یا راهبر...">
 <section id="schoolProfile" hidden aria-live="polite"></section>
 <div id="list"></div><div class="note">برای مشاهده پرونده کامل مدرسه روی نام آن کلیک کنید. نمایش نقشه زمینه‌ای به اینترنت نیاز دارد؛ فهرست و پرونده مدارس در حالت آفلاین نیز در دسترس است.</div>
@@ -70,13 +93,19 @@ function esc(v) {
 function row(label, value) {
   return `<div class="detail-row"><span>${label}</span><span>${esc(value)}</span></div>`;
 }
+function phoneRow(phone) {
+  const p=String(phone??'').trim();
+  if(!p) return row('شماره موبایل مدیر','ثبت نشده');
+  const safe=esc(p);
+  return `<div class="detail-row"><span>شماره موبایل مدیر</span><span><a class="phone-link" href="tel:${safe}">${safe}</a></span></div>`;
+}
 function profile(s) {
   const valid=Number.isFinite(s.lat)&&Number.isFinite(s.lon);
   const actions=valid?`<div class="route-actions">
     <button type="button" class="route-btn route-inmap" data-route="inmap" data-lat="${s.lat}" data-lon="${s.lon}" data-name="${esc(s.name)}">نمایش مسیر روی خود اطلس</button>
     <button type="button" class="route-btn route-phone" data-route="phone" data-lat="${s.lat}" data-lon="${s.lon}">مسیریابی با گوشی</button>
   </div>`:'<div class="profile-hint">مختصات این مدرسه برای مسیریابی ثبت نشده است.</div>';
-  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}${row('مجموع دانش‌آموزان',s.total)}${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${actions}`;
+  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('شماره پرسنلی مدیر',s.personnelCode)}${phoneRow(s.phone)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}${row('مجموع دانش‌آموزان',s.total)}${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${actions}`;
 }
 function routeMessage(message) {
   const panel=document.getElementById('routePanel');
@@ -145,10 +174,23 @@ function showProfile(s) {
   }
 }
 
+function updateStats() {
+  const uniqueTeachers=new Set(schools.map(s=>String(s.personnelCode??'').trim()).filter(Boolean)).size;
+  const sum=key=>schools.reduce((a,s)=>a+(Number(s[key])||0),0);
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number(value).toLocaleString('fa-IR');};
+  set('statSchools',schools.length);
+  set('statTeachers',uniqueTeachers);
+  set('statGirls',sum('girls'));
+  set('statBoys',sum('boys'));
+  set('statStudents',sum('total'));
+  set('statClasses',sum('classrooms'));
+  set('statKiosks',schools.filter(s=>String(s.facility??'').includes('کانکس')).length);
+  set('statBuildings',schools.filter(s=>String(s.facility??'').trim() && !String(s.facility??'').includes('کانکس')).length);
+}
 function render(query='') {
   list.innerHTML='';
   const q=query.trim().toLocaleLowerCase('fa');
-  const found=schools.filter(s => [s.name,s.code,s.manager,s.guide].some(v => String(v??'').toLocaleLowerCase('fa').includes(q)));
+  const found=schools.filter(s => [s.name,s.code,s.manager,s.guide,s.personnelCode,s.phone].some(v => String(v??'').toLocaleLowerCase('fa').includes(q)));
   count.textContent = `${found.length} از ${schools.length}`;
   found.forEach(s => {
     const b=document.createElement('button');
@@ -189,6 +231,7 @@ async function loadSchools() {
     const data=await response.json();
     schools=(data.schools||[]).map(x=>({
       name:x.school_name, code:String(x.school_code??''), manager:x.manager_name,
+      personnelCode:String(x.manager_personnel_code??''), phone:String(x.manager_phone??''),
       guide:x.educational_guide, classrooms:x.classrooms,
       girls:x.students?.girls, boys:x.students?.boys, total:x.students?.total,
       facility:x.facility_type, gis:x.GIS,
@@ -196,6 +239,7 @@ async function loadSchools() {
     })).filter(x=>x.name);
     if(schools.length!==79) throw new Error('Expected 79 records, got '+schools.length);
     render();
+    updateStats();
     statusBox.textContent=navigator.onLine?'اطلاعات ۷۹ مدرسه بارگذاری شد.':'حالت آفلاین: اطلاعات و پرونده مدارس از حافظه دستگاه بارگذاری شد.';
     loadLeaflet();
   } catch(e) {
