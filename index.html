@@ -496,5 +496,19 @@ document.addEventListener('click', e => {
     startRoute(button.getAttribute('data-route-index'), button);
   }
 }, true);
+  
+document.addEventListener('click', e => {
+  const target = e.target instanceof Element
+    ? e.target
+    : e.target?.parentElement;
+
+  const button = target?.closest('[data-route-index]');
+
+  if (button) {
+    e.preventDefault();
+    startRoute(button.getAttribute('data-route-index'), button);
+  }
+}, true);
+
 loadSchools();
 </script></body></html>
