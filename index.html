@@ -104,6 +104,7 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
     <article class="dash-card"><div class="dash-label">کل دانش‌آموزان</div><div class="dash-value" id="dashStudents">—</div><div class="dash-sub">مجموع دانش‌آموزان ثبت‌شده</div></article>
     <article class="dash-card"><div class="dash-label">مجموع کلاس‌ها</div><div class="dash-value" id="dashClasses">—</div><div class="dash-sub">بر اساس اطلاعات ثبت‌شده</div></article>
     <article class="dash-card"><div class="dash-label">تعداد راهبران</div><div class="dash-value" id="dashGuides">—</div><div class="dash-sub">راهبران یکتای ثبت‌شده</div></article>
+    <article class="dash-card"><div class="dash-label">تعداد معلمان</div><div class="dash-value" id="dashTeachers">—</div><div class="dash-sub">معلمان یکتا بر اساس کد پرسنلی</div></article>
   </div>
   <div class="dash-columns">
     <article class="dash-card"><h3 class="dash-section-title">ترکیب دانش‌آموزان</h3><div id="genderStats" class="dash-empty">در انتظار بارگذاری اطلاعات مدارس...</div></article>
@@ -146,7 +147,7 @@ function row(label, value) {
 }
 function profile(s) {
   const routeIndex = schools.indexOf(s);
-  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat!==0&&s.lon!==0?`<button type="button" class="route-button" data-route-index="${routeIndex}">مسیریابی از موقعیت فعلی تا این مدرسه</button>`:''}`;
+  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('کد پرسنلی مدیر',s.teacherPersonnelCode)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat!==0&&s.lon!==0?`<button type="button" class="route-button" data-route-index="${routeIndex}">مسیریابی از موقعیت فعلی تا این مدرسه</button>`:''}`;
 }
 function showProfile(s) {
   // If Leaflet is active, preserve the original online behavior (focus map + popup).
@@ -201,12 +202,14 @@ function renderDashboard() {
   const boys = schools.reduce((sum, s) => sum + (toNumber(s.boys) || 0), 0);
   const classes = schools.reduce((sum, s) => sum + (toNumber(s.classrooms) || 0), 0);
   const guides = new Set(schools.map(s => String(s.guide ?? '').trim()).filter(v => v && v !== 'ثبت نشده'));
+  const teachers = new Set(schools.map(s => String(s.teacherPersonnelCode ?? '').trim()).filter(v => v && v !== 'ثبت نشده'));
   const located = schools.filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lon) && s.lat !== 0 && s.lon !== 0).length;
 
   document.getElementById('dashSchools').textContent = formatNumber(schools.length);
   document.getElementById('dashStudents').textContent = formatNumber(totalStudents);
   document.getElementById('dashClasses').textContent = formatNumber(classes);
   document.getElementById('dashGuides').textContent = formatNumber(guides.size);
+  document.getElementById('dashTeachers').textContent = teachers.size ? formatNumber(teachers.size) : 'ثبت نشده';
 
   renderBarRows('genderStats', [{label:'دختران',value:girls},{label:'پسران',value:boys}], Math.max(girls,boys,1));
   const facilityCounts = new Map();
@@ -237,6 +240,7 @@ function clearRoute(which) {
   activeRouteStart[which] = null;
 }
 async function startRoute(index, button) {
+  setRouteStatus('درخواست مسیریابی دریافت شد؛ در حال بررسی شرایط...');
   const school = schools[Number(index)];
   if (!school || !Number.isFinite(school.lat) || !Number.isFinite(school.lon) || school.lat === 0 || school.lon === 0) {
     setRouteStatus('مختصات معتبر این مدرسه برای مسیریابی ثبت نشده است.'); return;
@@ -284,6 +288,18 @@ async function startRoute(index, button) {
     if (button && button.isConnected) { button.disabled = false; button.textContent = 'مسیریابی از موقعیت فعلی تا این مدرسه'; }
   }
 }
+
+// Route buttons are inserted dynamically into Leaflet popups and profile panels.
+// Delegation on the document ensures clicks are handled in both locations.
+window.startRoute = startRoute;
+document.addEventListener('click', function(event) {
+  const button = event.target && event.target.closest ? event.target.closest('.route-button') : null;
+  if (!button) return;
+  event.preventDefault();
+  event.stopPropagation();
+  const index = button.getAttribute('data-route-index');
+  startRoute(index, button);
+}, true);
 
 function setupDraggableTabs(nav) {
   const key = 'shirvanAtlasTabOrder';
@@ -399,11 +415,17 @@ function initTerrainMapIfAvailable() {
   if (!window.L || terrainMap || !navigator.onLine) return;
   try {
     terrainMap = L.map('terrainMap', {minZoom:7,maxZoom:16,zoomControl:true,preferCanvas:true,updateWhenIdle:true});
-    // Cap downloaded terrain tile detail at zoom 11; higher zooms are enlarged locally.
-    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-      minZoom:7,maxZoom:16,maxNativeZoom:11,updateWhenIdle:true,keepBuffer:0,detectRetina:false,
+    // High-detail topographic base map: use native tiles instead of enlarging low-zoom tiles.
+    const topoLayer = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      minZoom:7,maxZoom:17,maxNativeZoom:17,updateWhenIdle:true,keepBuffer:1,detectRetina:true,
       attribution:'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap'
     }).addTo(terrainMap);
+    // Subtle global hillshade overlay to make ridges, valleys and relief easier to read.
+    const hillshadeLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}', {
+      minZoom:7,maxZoom:17,maxNativeZoom:13,opacity:0.24,updateWhenIdle:true,keepBuffer:1,
+      attribution:'Hillshade: &copy; Esri, NASA, CGIAR, USGS and GIS User Community'
+    }).addTo(terrainMap);
+    L.control.layers({'نقشه توپوگرافی':topoLayer},{'سایه‌روشن ارتفاعات':hillshadeLayer},{collapsed:true,position:'topright'}).addTo(terrainMap);
     const located = schools.filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lon) && s.lat !== 0 && s.lon !== 0);
     terrainMarkers = [];
     located.forEach(s => {
@@ -440,16 +462,18 @@ async function loadSchools() {
     const data=await response.json();
     schools=(data.schools||[]).map(x=>({
       name:x.school_name, code:String(x.school_code??''), manager:x.manager_name,
+      teacherPersonnelCode:String(x.teacher_personnel_code??''),
       guide:x.educational_guide, classrooms:x.classrooms,
       girls:x.students?.girls, boys:x.students?.boys, total:x.students?.total,
       facility:x.facility_type, gis:x.GIS,
       lat:Number(x.location?.latitude), lon:Number(x.location?.longitude)
     })).filter(x=>x.name);
-    if(schools.length!==79) throw new Error('Expected 79 records, got '+schools.length);
+    const expectedCount=Number(data.count)||((data.schools||[]).length);
+    if(schools.length!==expectedCount) throw new Error('Expected '+expectedCount+' records, got '+schools.length);
     render();
     renderDashboard();
     renderTerrainList();
-    statusBox.textContent=navigator.onLine?'اطلاعات ۷۹ مدرسه بارگذاری شد.':'حالت آفلاین: اطلاعات و پرونده مدارس از حافظه دستگاه بارگذاری شد.';
+    statusBox.textContent=navigator.onLine?`اطلاعات ${formatNumber(schools.length)} مدرسه بارگذاری شد.`:'حالت آفلاین: اطلاعات و پرونده مدارس از حافظه دستگاه بارگذاری شد.';
     loadLeaflet();
   } catch(e) {
     count.textContent='خطا در بارگذاری';
@@ -476,9 +500,5 @@ window.addEventListener('offline',()=>{statusBox.textContent='حالت آفلا�
 if ('serviceWorker' in navigator) {
   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.error('SW registration failed',e)));
 }
-document.addEventListener('click', e => {
-  const button = e.target.closest('[data-route-index]');
-  if (button) startRoute(button.getAttribute('data-route-index'), button);
-});
 loadSchools();
 </script></body></html>
