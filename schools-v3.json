@@ -20,7 +20,9 @@
         "latitude": 38.184303,
         "longitude": 56.372139
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21030383",
+      "manager_phone": "09929608016"
     },
     {
       "row": 2,
@@ -39,7 +41,9 @@
         "latitude": 37.808056,
         "longitude": 56.881583
       },
-      "facility_type": "ساختنمان آجری سیمانی"
+      "facility_type": "ساختنمان آجری سیمانی",
+      "manager_personnel_code": "21000426",
+      "manager_phone": "09038533964"
     },
     {
       "row": 3,
@@ -58,7 +62,9 @@
         "latitude": 37.741813,
         "longitude": 56.926134
       },
-      "facility_type": "ساختنمان آجری سیمانی"
+      "facility_type": "ساختنمان آجری سیمانی",
+      "manager_personnel_code": "96135764",
+      "manager_phone": "09158893451"
     },
     {
       "row": 4,
@@ -77,7 +83,9 @@
         "latitude": 37.712557,
         "longitude": 57.009603
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "11811828",
+      "manager_phone": "09394333500"
     },
     {
       "row": 5,
@@ -96,7 +104,9 @@
         "latitude": 37.709574,
         "longitude": 57.02252
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "32091353",
+      "manager_phone": "09376122151"
     },
     {
       "row": 6,
@@ -115,7 +125,9 @@
         "latitude": 37.837772,
         "longitude": 56.961333
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "96135764",
+      "manager_phone": "09158893451"
     },
     {
       "row": 7,
@@ -134,7 +146,9 @@
         "latitude": 37.651654,
         "longitude": 56.982227
       },
-      "facility_type": "ساختمان"
+      "facility_type": "ساختمان",
+      "manager_personnel_code": "32093318",
+      "manager_phone": "09151887570"
     },
     {
       "row": 8,
@@ -153,7 +167,9 @@
         "latitude": 38.139226,
         "longitude": 56.365067
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21030424",
+      "manager_phone": "09921551602"
     },
     {
       "row": 9,
@@ -172,7 +188,9 @@
         "latitude": 38.016852,
         "longitude": 55.991394
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000957",
+      "manager_phone": "09154936887"
     },
     {
       "row": 10,
@@ -191,7 +209,9 @@
         "latitude": 38.031855,
         "longitude": 56.029588
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000683",
+      "manager_phone": "09332846364"
     },
     {
       "row": 11,
@@ -210,7 +230,9 @@
         "latitude": 38.012566,
         "longitude": 55.868555
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040057",
+      "manager_phone": "09050133276"
     },
     {
       "row": 12,
@@ -229,7 +251,9 @@
         "latitude": 38.00741,
         "longitude": 55.859335
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040360",
+      "manager_phone": "09157189683"
     },
     {
       "row": 13,
@@ -248,7 +272,9 @@
         "latitude": 38.025516,
         "longitude": 55.817021
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21020924",
+      "manager_phone": "09307677890"
     },
     {
       "row": 14,
@@ -267,7 +293,9 @@
         "latitude": 38.011258,
         "longitude": 55.915822
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040768",
+      "manager_phone": "09358895982"
     },
     {
       "row": 15,
@@ -286,7 +314,9 @@
         "latitude": 38.059066,
         "longitude": 55.929877
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000914",
+      "manager_phone": "09157196210"
     },
     {
       "row": 16,
@@ -305,7 +335,9 @@
         "latitude": 38.022893,
         "longitude": 55.936393
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040768",
+      "manager_phone": "09358895982"
     },
     {
       "row": 17,
@@ -324,7 +356,9 @@
         "latitude": 38.03047,
         "longitude": 55.838165
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040059",
+      "manager_phone": "09373931490"
     },
     {
       "row": 18,
@@ -343,7 +377,9 @@
         "latitude": 38.023365,
         "longitude": 55.919604
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21020924",
+      "manager_phone": "09919792097"
     },
     {
       "row": 19,
@@ -362,7 +398,9 @@
         "latitude": 38.025374,
         "longitude": 55.965377
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040055",
+      "manager_phone": "09154916288"
     },
     {
       "row": 20,
@@ -381,7 +419,9 @@
         "latitude": 38.024306,
         "longitude": 55.984032
       },
-      "facility_type": "ساختمان گلی سنگی"
+      "facility_type": "ساختمان گلی سنگی",
+      "manager_personnel_code": "21001031",
+      "manager_phone": "09936138851"
     },
     {
       "row": 21,
@@ -400,7 +440,9 @@
         "latitude": 38.069829,
         "longitude": 55.903989
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "32091378",
+      "manager_phone": "09151887841"
     },
     {
       "row": 22,
@@ -419,7 +461,9 @@
         "latitude": 38.006801,
         "longitude": 55.983968
       },
-      "facility_type": "خانه عشایر"
+      "facility_type": "خانه عشایر",
+      "manager_personnel_code": "21020883",
+      "manager_phone": "09960990611"
     },
     {
       "row": 23,
@@ -438,7 +482,9 @@
         "latitude": 37.753806,
         "longitude": 55.381895
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21980763",
+      "manager_phone": "09105121098"
     },
     {
       "row": 24,
@@ -457,7 +503,9 @@
         "latitude": 37.749477,
         "longitude": 55.384874
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040358",
+      "manager_phone": "09333497319"
     },
     {
       "row": 25,
@@ -476,7 +524,9 @@
         "latitude": 37.747346,
         "longitude": 55.360552
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21041331",
+      "manager_phone": "09153889200"
     },
     {
       "row": 26,
@@ -495,7 +545,9 @@
         "latitude": 37.683979,
         "longitude": 55.308369
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040358",
+      "manager_phone": "09333497319"
     },
     {
       "row": 27,
@@ -514,7 +566,9 @@
         "latitude": 37.667059,
         "longitude": 55.418561
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21990055",
+      "manager_phone": "09911572559"
     },
     {
       "row": 28,
@@ -533,7 +587,9 @@
         "latitude": 37.653501,
         "longitude": 55.461334
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21020456",
+      "manager_phone": "09157424629"
     },
     {
       "row": 29,
@@ -552,7 +608,9 @@
         "latitude": 37.656411,
         "longitude": 55.492487
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21990055",
+      "manager_phone": "09911572559"
     },
     {
       "row": 30,
@@ -571,7 +629,9 @@
         "latitude": 37.609094,
         "longitude": 55.378298
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21030328",
+      "manager_phone": "09154562978"
     },
     {
       "row": 31,
@@ -590,7 +650,9 @@
         "latitude": 37.67358,
         "longitude": 55.333122
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040056",
+      "manager_phone": "09157194058"
     },
     {
       "row": 32,
@@ -609,7 +671,9 @@
         "latitude": 37.848437,
         "longitude": 55.995531
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21990062",
+      "manager_phone": "09915157001"
     },
     {
       "row": 33,
@@ -628,7 +692,9 @@
         "latitude": 37.836678,
         "longitude": 56.046504
       },
-      "facility_type": "ساختمان"
+      "facility_type": "ساختمان",
+      "manager_personnel_code": "21030469",
+      "manager_phone": "09930602190"
     },
     {
       "row": 34,
@@ -647,7 +713,9 @@
         "latitude": 37.865297,
         "longitude": 55.884303
       },
-      "facility_type": "ساختمان"
+      "facility_type": "ساختمان",
+      "manager_personnel_code": "21030353",
+      "manager_phone": "09157423137"
     },
     {
       "row": 35,
@@ -666,7 +734,9 @@
         "latitude": 37.808743,
         "longitude": 55.724112
       },
-      "facility_type": "ساختمان"
+      "facility_type": "ساختمان",
+      "manager_personnel_code": "21000951",
+      "manager_phone": "09013972477"
     },
     {
       "row": 36,
@@ -685,7 +755,9 @@
         "latitude": 37.946627,
         "longitude": 55.663372
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21001033",
+      "manager_phone": "09156412823"
     },
     {
       "row": 37,
@@ -704,7 +776,9 @@
         "latitude": 37.816645,
         "longitude": 55.793543
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21030319",
+      "manager_phone": "09039192508"
     },
     {
       "row": 38,
@@ -723,7 +797,9 @@
         "latitude": 37.944379,
         "longitude": 55.68806
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21030298",
+      "manager_phone": "09361895815"
     },
     {
       "row": 39,
@@ -742,7 +818,9 @@
         "latitude": 37.812623,
         "longitude": 55.652238
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "32091586",
+      "manager_phone": "09151890903"
     },
     {
       "row": 40,
@@ -761,7 +839,9 @@
         "latitude": 37.841222,
         "longitude": 56.038597
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21030368",
+      "manager_phone": "09007071110"
     },
     {
       "row": 41,
@@ -780,7 +860,9 @@
         "latitude": 37.852758,
         "longitude": 55.948386
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000378",
+      "manager_phone": "09904172097"
     },
     {
       "row": 42,
@@ -799,7 +881,9 @@
         "latitude": 37.823934,
         "longitude": 55.69874
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "34990190",
+      "manager_phone": "09155983634"
     },
     {
       "row": 43,
@@ -818,7 +902,9 @@
         "latitude": 37.801387,
         "longitude": 55.743174
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "32065128",
+      "manager_phone": "09035157463"
     },
     {
       "row": 44,
@@ -837,7 +923,9 @@
         "latitude": 37.808743,
         "longitude": 55.724112
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000958",
+      "manager_phone": "09211828854"
     },
     {
       "row": 45,
@@ -856,7 +944,9 @@
         "latitude": 37.937351,
         "longitude": 55.744833
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21001035",
+      "manager_phone": "09035913617"
     },
     {
       "row": 46,
@@ -875,7 +965,9 @@
         "latitude": 37.923594,
         "longitude": 55.788675
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21030299",
+      "manager_phone": "09359598341"
     },
     {
       "row": 47,
@@ -894,7 +986,9 @@
         "latitude": 37.918017,
         "longitude": 55.765599
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21001035",
+      "manager_phone": "09035913617"
     },
     {
       "row": 48,
@@ -913,7 +1007,9 @@
         "latitude": 37.990001,
         "longitude": 55.66834
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "94060934",
+      "manager_phone": "09933234302"
     },
     {
       "row": 49,
@@ -932,7 +1028,9 @@
         "latitude": 37.968327,
         "longitude": 55.605045
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "94060958",
+      "manager_phone": "09013571096"
     },
     {
       "row": 50,
@@ -951,7 +1049,9 @@
         "latitude": 37.916396,
         "longitude": 55.818806
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "34990271",
+      "manager_phone": "09384337676"
     },
     {
       "row": 51,
@@ -970,7 +1070,9 @@
         "latitude": 38.081876,
         "longitude": 55.638347
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "34990171",
+      "manager_phone": "09388361702"
     },
     {
       "row": 52,
@@ -989,7 +1091,9 @@
         "latitude": 37.923915,
         "longitude": 55.792954
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "94060986",
+      "manager_phone": "09930272171"
     },
     {
       "row": 53,
@@ -1008,7 +1112,9 @@
         "latitude": 37.965188,
         "longitude": 55.725315
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000457",
+      "manager_phone": "09014932534"
     },
     {
       "row": 54,
@@ -1027,7 +1133,9 @@
         "latitude": 37.94415,
         "longitude": 55.805159
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21031494",
+      "manager_phone": "09921904221"
     },
     {
       "row": 55,
@@ -1046,7 +1154,9 @@
         "latitude": 37.952534,
         "longitude": 55.637634
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21001034",
+      "manager_phone": "09934054998"
     },
     {
       "row": 56,
@@ -1065,7 +1175,9 @@
         "latitude": 38.081833,
         "longitude": 55.638159
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "34990169",
+      "manager_phone": "09051901431"
     },
     {
       "row": 57,
@@ -1084,7 +1196,9 @@
         "latitude": 37.963933,
         "longitude": 55.728187
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21020867",
+      "manager_phone": "09921881619"
     },
     {
       "row": 58,
@@ -1103,7 +1217,9 @@
         "latitude": 37.804505,
         "longitude": 55.520207
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21001038",
+      "manager_phone": "09301507882"
     },
     {
       "row": 59,
@@ -1122,7 +1238,9 @@
         "latitude": 37.825987,
         "longitude": 55.502295
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21001032",
+      "manager_phone": "09381843293"
     },
     {
       "row": 60,
@@ -1141,7 +1259,9 @@
         "latitude": 37.859033,
         "longitude": 55.509529
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21001037",
+      "manager_phone": "09928106265"
     },
     {
       "row": 61,
@@ -1160,7 +1280,9 @@
         "latitude": 37.785965,
         "longitude": 55.446797
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21001040",
+      "manager_phone": "09915499149"
     },
     {
       "row": 62,
@@ -1179,7 +1301,9 @@
         "latitude": 37.824963,
         "longitude": 55.508831
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000956",
+      "manager_phone": "09033865617"
     },
     {
       "row": 63,
@@ -1198,7 +1322,9 @@
         "latitude": 37.816602,
         "longitude": 55.462916
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000950",
+      "manager_phone": "09397446134"
     },
     {
       "row": 64,
@@ -1217,7 +1343,9 @@
         "latitude": 37.86681,
         "longitude": 55.509265
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000955",
+      "manager_phone": "09386230635"
     },
     {
       "row": 65,
@@ -1236,7 +1364,9 @@
         "latitude": 37.806393,
         "longitude": 55.511482
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000954",
+      "manager_phone": "09962940944"
     },
     {
       "row": 66,
@@ -1255,7 +1385,9 @@
         "latitude": 37.804347,
         "longitude": 55.535981
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21001039",
+      "manager_phone": "09052117082"
     },
     {
       "row": 67,
@@ -1274,7 +1406,9 @@
         "latitude": 37.801283,
         "longitude": 55.420563
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21980763",
+      "manager_phone": "09105121098"
     },
     {
       "row": 68,
@@ -1293,7 +1427,9 @@
         "latitude": 37.887133,
         "longitude": 55.659477
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21030430",
+      "manager_phone": "09961019848"
     },
     {
       "row": 69,
@@ -1312,7 +1448,9 @@
         "latitude": 37.862464,
         "longitude": 55.321179
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21030344",
+      "manager_phone": "09928566037"
     },
     {
       "row": 70,
@@ -1331,7 +1469,9 @@
         "latitude": 37.800703,
         "longitude": 55.413549
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21030454",
+      "manager_phone": "09933740221"
     },
     {
       "row": 71,
@@ -1350,7 +1490,9 @@
         "latitude": 37.836381,
         "longitude": 55.324929
       },
-      "facility_type": "ساختمان سیمانی نیاز به تعمیر"
+      "facility_type": "ساختمان سیمانی نیاز به تعمیر",
+      "manager_personnel_code": "21000304",
+      "manager_phone": "09357806498"
     },
     {
       "row": 72,
@@ -1369,7 +1511,9 @@
         "latitude": 37.799207,
         "longitude": 55.38951
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21030415",
+      "manager_phone": "09905059502"
     },
     {
       "row": 73,
@@ -1388,7 +1532,9 @@
         "latitude": 37.893981,
         "longitude": 55.296938
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "94049096",
+      "manager_phone": "09157164247"
     },
     {
       "row": 74,
@@ -1407,7 +1553,9 @@
         "latitude": 37.90824,
         "longitude": 55.325645
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21030345",
+      "manager_phone": "09915847468"
     },
     {
       "row": 75,
@@ -1426,7 +1574,9 @@
         "latitude": 37.793707,
         "longitude": 55.3595
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000304",
+      "manager_phone": "09357806498"
     },
     {
       "row": 76,
@@ -1445,7 +1595,9 @@
         "latitude": 37.858652,
         "longitude": 55.596037
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21980561",
+      "manager_phone": "09038059808"
     },
     {
       "row": 77,
@@ -1464,7 +1616,9 @@
         "latitude": 37.796117,
         "longitude": 55.398468
       },
-      "facility_type": "ساختمان گلی سنگی"
+      "facility_type": "ساختمان گلی سنگی",
+      "manager_personnel_code": "21050150",
+      "manager_phone": "09375042343"
     },
     {
       "row": 78,
@@ -1483,7 +1637,9 @@
         "latitude": 37.855291,
         "longitude": 55.646061
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21980560",
+      "manager_phone": "09154815615"
     },
     {
       "row": 79,
@@ -1502,7 +1658,9 @@
         "latitude": 37.835054,
         "longitude": 55.566274
       },
-      "facility_type": "کانکس"
+      "facility_type": "کانکس",
+      "manager_personnel_code": "94060985",
+      "manager_phone": "09158869554"
     }
   ]
 }
