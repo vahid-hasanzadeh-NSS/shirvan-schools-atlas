@@ -289,18 +289,6 @@ async function startRoute(index, button) {
   }
 }
 
-// Route buttons are inserted dynamically into Leaflet popups and profile panels.
-// Delegation on the document ensures clicks are handled in both locations.
-window.startRoute = startRoute;
-document.addEventListener('click', function(event) {
-  const button = event.target && event.target.closest ? event.target.closest('.route-button') : null;
-  if (!button) return;
-  event.preventDefault();
-  event.stopPropagation();
-  const index = button.getAttribute('data-route-index');
-  startRoute(index, button);
-}, true);
-
 function setupDraggableTabs(nav) {
   const key = 'shirvanAtlasTabOrder';
   const valid = ['mapTab','dashboardTab','terrainTab'];
@@ -500,5 +488,12 @@ window.addEventListener('offline',()=>{statusBox.textContent='حالت آفلا�
 if ('serviceWorker' in navigator) {
   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.error('SW registration failed',e)));
 }
+window.addEventListener('click', function(event) {
+  const target = event.target && event.target.closest ? event.target.closest('.route-button[data-route-index]') : null;
+  if (!target) return;
+  event.preventDefault();
+  event.stopPropagation();
+  startRoute(target.getAttribute('data-route-index'), target);
+}, true);
 loadSchools();
 </script></body></html>
