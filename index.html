@@ -36,6 +36,11 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .profile-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .profile-close{border:0;border-radius:6px;padding:4px 9px;background:#e8eef3;color:#173b57;font:inherit;cursor:pointer}
 .profile-hint{font-size:11px;color:#667085;margin-top:8px}
+.route-button{display:block;width:100%;margin-top:10px;padding:11px 12px;border:0;border-radius:8px;background:#176b45;color:#fff;font:inherit;font-weight:bold;cursor:pointer}
+.route-button:active{transform:scale(.99);background:#115536}
+.route-button:disabled{opacity:.65;cursor:wait}
+.route-status{font-size:12px;line-height:1.8;margin-top:7px;color:#176b45}
+
 
 @media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100vh - 90px)}#map{min-height:280px}.panel{min-height:180px}h1{font-size:18px}}
 </style></head><body>
@@ -62,8 +67,65 @@ function row(label, value) {
   return `<div class="detail-row"><span>${label}</span><span>${esc(value)}</span></div>`;
 }
 function profile(s) {
-  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}${row('مجموع دانش‌آموزان',s.total)}${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}`;
+  const hasCoords = Number.isFinite(s.lat) && Number.isFinite(s.lon);
+  const routeButton = hasCoords
+    ? `<button type="button" class="route-button" onclick="startRoute(${s.lat},${s.lon},this);return false;">مسیریابی از موقعیت فعلی تا این مدرسه</button><div class="route-status" aria-live="polite"></div>`
+    : `<div class="route-status">مختصات این مدرسه برای مسیریابی ثبت نشده است.</div>`;
+  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}${row('مجموع دانش‌آموزان',s.total)}${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${routeButton}`;
 }
+function startRoute(destinationLat, destinationLon, button) {
+  const status = button && button.parentElement
+    ? button.parentElement.querySelector('.route-status')
+    : null;
+  const say = message => {
+    if (status) status.textContent = message;
+    if (statusBox) statusBox.textContent = message;
+  };
+
+  if (!Number.isFinite(destinationLat) || !Number.isFinite(destinationLon)) {
+    say('مختصات مقصد معتبر نیست؛ امکان مسیریابی وجود ندارد.');
+    return;
+  }
+  if (!window.isSecureContext) {
+    say('برای دریافت موقعیت گوشی، اطلس باید با نشانی امن HTTPS باز شود.');
+    return;
+  }
+  if (!navigator.geolocation) {
+    say('مرورگر این دستگاه امکان دریافت موقعیت مکانی را پشتیبانی نمی‌کند.');
+    return;
+  }
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'در حال دریافت موقعیت گوشی...';
+  }
+  say('درخواست دسترسی به موقعیت مکانی گوشی ارسال شد؛ لطفاً اجازه دسترسی را تأیید کنید.');
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const originLat = position.coords.latitude;
+      const originLon = position.coords.longitude;
+      say('موقعیت دریافت شد؛ در حال باز کردن مسیریاب...');
+      const destination = `${destinationLat},${destinationLon}`;
+      const origin = `${originLat},${originLon}`;
+      const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving&dir_action=navigate`;
+      window.location.href = mapsUrl;
+    },
+    error => {
+      let message = 'دریافت موقعیت مکانی ناموفق بود.';
+      if (error && error.code === 1) message = 'دسترسی به موقعیت مکانی رد شد؛ مجوز Location مرورگر را فعال کنید.';
+      else if (error && error.code === 2) message = 'موقعیت مکانی در دسترس نیست؛ GPS گوشی را روشن کنید.';
+      else if (error && error.code === 3) message = 'دریافت موقعیت بیش از حد طول کشید؛ دوباره تلاش کنید.';
+      say(message);
+      if (button) {
+        button.disabled = false;
+        button.textContent = 'تلاش دوباره برای مسیریابی';
+      }
+    },
+    { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+  );
+}
+
 function showProfile(s) {
   // If Leaflet is active, preserve the original online behavior (focus map + popup).
   if (map && markers.length) {
