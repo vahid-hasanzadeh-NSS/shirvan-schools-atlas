@@ -35,7 +35,10 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 #schoolProfile[hidden]{display:none}
 .profile-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .profile-close{border:0;border-radius:6px;padding:4px 9px;background:#e8eef3;color:#173b57;font:inherit;cursor:pointer}
-.profile-hint{font-size:11px;color:#667085;margin-top:8px}.route-btn{display:block;width:100%;margin-top:10px;padding:10px;border:0;border-radius:8px;background:#176b45;color:#fff;font:inherit;font-weight:bold;cursor:pointer}.route-btn:disabled{opacity:.65;cursor:wait}.route-status{display:none;margin-top:8px;padding:8px 10px;border-radius:7px;background:#fff7e6;color:#754c00;font-size:12px;line-height:1.9}.route-status.show{display:block}
+.profile-hint{font-size:11px;color:#667085;margin-top:8px}
+.route-btn{display:block;width:100%;margin-top:10px;padding:9px;border:0;border-radius:8px;background:#176b45;color:#fff;font:inherit;font-weight:bold;cursor:pointer}
+.route-panel{position:absolute;z-index:500;top:12px;left:12px;max-width:280px;background:#fff;border:1px solid #cbd5df;border-radius:10px;padding:10px 12px;box-shadow:0 2px 12px #0003;font-size:12px;line-height:1.9;display:none}
+.route-panel.show{display:block}.route-panel button{margin-right:8px;border:0;border-radius:6px;padding:4px 8px;background:#e8eef3;color:#173b57;font:inherit;cursor:pointer}
 
 @media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100vh - 90px)}#map{min-height:280px}.panel{min-height:180px}h1{font-size:18px}}
 </style></head><body>
@@ -44,7 +47,7 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 <input id="search" type="search" placeholder="جست‌وجوی نام مدرسه، کد، مدیر یا راهبر...">
 <section id="schoolProfile" hidden aria-live="polite"></section>
 <div id="list"></div><div class="note">برای مشاهده پرونده کامل مدرسه روی نام آن کلیک کنید. نمایش نقشه زمینه‌ای به اینترنت نیاز دارد؛ فهرست و پرونده مدارس در حالت آفلاین نیز در دسترس است.</div>
-<div id="appStatus" class="note" role="status">در حال آماده‌سازی اطلس...</div></aside><div id="map"></div></div>
+<div id="appStatus" class="note" role="status">در حال آماده‌سازی اطلس...</div></aside><div id="map"><div id="routePanel" class="route-panel" role="status" aria-live="polite"></div></div></div>
 <script>
 'use strict';
 let schools = [];
@@ -64,8 +67,8 @@ function row(label, value) {
 function profile(s) {
   const coordsOk = Number.isFinite(s.lat) && Number.isFinite(s.lon);
   const routeButton = coordsOk
-    ? `<button type="button" class="route-btn" data-route-lat="${s.lat}" data-route-lon="${s.lon}">مسیریابی از موقعیت فعلی تا مدرسه</button><div class="route-status" aria-live="polite"></div>`
-    : `<div class="route-status show">مختصات مکانی این مدرسه برای مسیریابی ثبت نشده است.</div>`;
+    ? `<button type="button" class="route-btn" data-route-lat="${s.lat}" data-route-lon="${s.lon}">نمایش مسیر روی نقشه اطلس</button>`
+    : '';
   return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}${row('مجموع دانش‌آموزان',s.total)}${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${routeButton}`;
 }
 function showProfile(s) {
@@ -84,47 +87,90 @@ function showProfile(s) {
   }
 }
 
-function routeMessage(button, message) {
-  const box = button.parentElement && button.parentElement.querySelector('.route-status');
-  if (box) { box.textContent = message; box.classList.add('show'); }
-  else { statusBox.textContent = message; }
+let routeLayer = null;
+let userLocationMarker = null;
+let routeRequestId = 0;
+
+function showRoutePanel(message, showClear=false) {
+  const panel = document.getElementById('routePanel');
+  if (!panel) return;
+  panel.innerHTML = `${esc(message)}${showClear ? '<button type="button" id="clearRoute">پاک‌کردن مسیر</button>' : ''}`;
+  panel.classList.add('show');
 }
-function startRoute(button) {
-  const lat = Number(button.dataset.routeLat), lon = Number(button.dataset.routeLon);
-  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
-    routeMessage(button, 'مختصات مدرسه معتبر نیست؛ امکان مسیریابی وجود ندارد.'); return;
+function clearRoute() {
+  if (map && routeLayer) map.removeLayer(routeLayer);
+  if (map && userLocationMarker) map.removeLayer(userLocationMarker);
+  routeLayer = null;
+  userLocationMarker = null;
+  const panel = document.getElementById('routePanel');
+  if (panel) { panel.classList.remove('show'); panel.innerHTML=''; }
+}
+async function drawRouteToSchool(button) {
+  const destinationLat = Number(button.dataset.routeLat);
+  const destinationLon = Number(button.dataset.routeLon);
+  if (!map || !window.L) {
+    statusBox.textContent = 'نقشه اطلس هنوز آماده نیست؛ برای نمایش مسیر، اتصال اینترنت و بارگذاری نقشه را بررسی کنید.';
+    return;
   }
-  if (!window.isSecureContext) {
-    routeMessage(button, 'برای دریافت موقعیت مکانی، اطلس باید با نشانی امن HTTPS باز شود.'); return;
+  if (!Number.isFinite(destinationLat) || !Number.isFinite(destinationLon)) {
+    showRoutePanel('مختصات مدرسه معتبر نیست.');
+    return;
   }
-  if (!navigator.geolocation) {
-    routeMessage(button, 'مرورگر شما از دریافت موقعیت مکانی پشتیبانی نمی‌کند.'); return;
+  if (!window.isSecureContext || !navigator.geolocation) {
+    showRoutePanel('برای دریافت موقعیت فعلی، اطلس را با HTTPS باز کنید و از مرورگر دارای مکان‌یابی استفاده کنید.');
+    return;
   }
+  const requestId = ++routeRequestId;
   button.disabled = true;
-  routeMessage(button, 'در حال دریافت موقعیت مکانی گوشی؛ اگر درخواست مجوز نمایش داده شد، اجازه دسترسی را تأیید کنید.');
-  navigator.geolocation.getCurrentPosition(position => {
-    const origin = `${position.coords.latitude},${position.coords.longitude}`;
-    const destination = `${lat},${lon}`;
-    const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving&dir_action=navigate`;
-    routeMessage(button, 'موقعیت شما دریافت شد؛ در حال باز کردن مسیریاب...');
-    window.location.href = url;
-    button.disabled = false;
+  showRoutePanel('در حال دریافت موقعیت فعلی گوشی...');
+  navigator.geolocation.getCurrentPosition(async position => {
+    if (requestId !== routeRequestId) return;
+    const userLat = position.coords.latitude;
+    const userLon = position.coords.longitude;
+    showRoutePanel('موقعیت دریافت شد؛ در حال محاسبه مسیر روی نقشه...');
+    try {
+      const url = `https://router.project-osrm.org/route/v1/driving/${userLon},${userLat};${destinationLon},${destinationLat}?overview=full&geometries=geojson&steps=false`;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Route service HTTP ' + response.status);
+      const data = await response.json();
+      if (data.code !== 'Ok' || !data.routes || !data.routes.length) throw new Error('No route');
+      if (requestId !== routeRequestId) return;
+      clearRoute();
+      const route = data.routes[0];
+      const latlngs = route.geometry.coordinates.map(c => [c[1], c[0]]);
+      routeLayer = L.polyline(latlngs, {color:'#1769d2', weight:6, opacity:0.9}).addTo(map);
+      userLocationMarker = L.circleMarker([userLat,userLon], {radius:8,color:'#fff',weight:3,fillColor:'#1684e8',fillOpacity:1}).addTo(map)
+        .bindPopup('موقعیت فعلی شما');
+      const destinationMarker = L.circleMarker([destinationLat,destinationLon], {radius:7,color:'#fff',weight:2,fillColor:'#d94841',fillOpacity:1}).addTo(map);
+      routeLayer.addLayer(destinationMarker);
+      map.fitBounds(routeLayer.getBounds(), {padding:[35,35]});
+      const km = (route.distance / 1000).toFixed(1);
+      const mins = Math.round(route.duration / 60);
+      const timeText = mins >= 60 ? `${Math.floor(mins/60)} ساعت و ${mins%60} دقیقه` : `${mins} دقیقه`;
+      showRoutePanel(`مسیر تا مدرسه: ${km} کیلومتر | زمان تقریبی: ${timeText}`, true);
+    } catch (error) {
+      console.error('Route calculation failed', error);
+      showRoutePanel('محاسبه مسیر انجام نشد. سرویس مسیریابی در دسترس نیست یا اتصال اینترنت محدود است؛ دوباره تلاش کنید.');
+    } finally {
+      button.disabled = false;
+    }
   }, error => {
     button.disabled = false;
-    if (error.code === error.PERMISSION_DENIED) {
-      routeMessage(button, 'دسترسی مکان‌یابی برای این سایت مسدود است. از تنظیمات مجوزهای سایت، Location را روی Allow قرار دهید و دوباره تلاش کنید.');
-    } else if (error.code === error.POSITION_UNAVAILABLE) {
-      routeMessage(button, 'موقعیت مکانی گوشی در دسترس نیست. احتمالاً مکان‌یابی (GPS/Location) گوشی خاموش است یا سیگنال دریافت نمی‌شود. مکان‌یابی گوشی را روشن کنید و دوباره همین دکمه را بزنید.');
-    } else if (error.code === error.TIMEOUT) {
-      routeMessage(button, 'دریافت موقعیت مکانی طول کشید. GPS را روشن کنید، در فضای باز امتحان کنید و دوباره بزنید.');
-    } else {
-      routeMessage(button, 'دریافت موقعیت مکانی ناموفق بود. تنظیمات مکان‌یابی گوشی را بررسی و دوباره تلاش کنید.');
-    }
-  }, {enableHighAccuracy:true, timeout:20000, maximumAge:0});
+    if (error.code === error.PERMISSION_DENIED) showRoutePanel('دسترسی مکان‌یابی مسدود است؛ مجوز Location سایت را فعال کنید.');
+    else if (error.code === error.POSITION_UNAVAILABLE) showRoutePanel('موقعیت گوشی در دسترس نیست؛ مکان‌یابی گوشی را روشن کنید.');
+    else if (error.code === error.TIMEOUT) showRoutePanel('دریافت موقعیت طول کشید؛ دوباره تلاش کنید.');
+    else showRoutePanel('دریافت موقعیت مکانی ناموفق بود.');
+  }, {enableHighAccuracy:false, timeout:10000, maximumAge:60000});
 }
+
 document.addEventListener('click', event => {
-  const button = event.target.closest && event.target.closest('.route-btn');
-  if (button) { event.preventDefault(); startRoute(button); }
+  const routeButton = event.target.closest && event.target.closest('.route-btn');
+  if (routeButton) {
+    event.preventDefault();
+    drawRouteToSchool(routeButton);
+    return;
+  }
+  if (event.target && event.target.id === 'clearRoute') clearRoute();
 });
 
 function render(query='') {
