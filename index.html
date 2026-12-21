@@ -259,14 +259,23 @@ function initTerrainMap(located) {
       marker.bindPopup(profile(s));
     });
     if(located.length) window.terrainMap.fitBounds(L.latLngBounds(located.map(s=>[s.lat,s.lon])).pad(.12));
+    // The terrain tab can be opened before Leaflet finishes loading; refresh its size after creation.
+    setTimeout(()=>{ if(window.terrainMap) window.terrainMap.invalidateSize(true); },150);
   } catch(e) { console.warn('Terrain map unavailable.',e); }
 }
 function loadLeaflet() {
   if (!navigator.onLine) return;
   const css=document.createElement('link'); css.rel='stylesheet'; css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
   const script=document.createElement('script'); script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-  script.onload=initMapIfAvailable;
-  script.onerror=()=>{statusBox.textContent='فهرست و پرونده مدارس فعال است؛ نقشه زمینه‌ای در دسترس نیست.';};
+  script.onload=()=>{
+    initMapIfAvailable();
+    // If the user opened the terrain tab while Leaflet was still loading, initialize it now.
+    const terrainTab=document.getElementById('terrainTab');
+    if(terrainTab && terrainTab.classList.contains('active')) {
+      initTerrainMap(schools.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon)));
+    }
+  };
+  script.onerror=()=>{statusBox.textContent='کتابخانه نقشه بارگذاری نشد؛ اتصال اینترنت یا دسترسی به unpkg را بررسی کنید.';};
   document.head.appendChild(script);
 }
 async function loadSchools() {
