@@ -147,7 +147,7 @@ function row(label, value) {
 }
 function profile(s) {
   const routeIndex = schools.indexOf(s);
-  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('کد پرسنلی مدیر',s.teacherPersonnelCode)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat!==0&&s.lon!==0?`<button type="button" class="route-button" data-route-index="${routeIndex}">مسیریابی از موقعیت فعلی تا این مدرسه</button>`:''}`;
+  return `<div class="detail-title">${esc(s.name)}</div>${row('کد مدرسه',s.code)}${row('نام مدیر',s.manager)}${row('کد پرسنلی مدیر',s.teacherPersonnelCode)}${row('راهبر آموزشی',s.guide)}${row('تعداد کلاس',s.classrooms)}<details class="student-details"><summary><span>تعداد دانش‌آموزان</span><span>${esc(s.total)} نفر　⌄</span></summary><div class="student-breakdown">${row('دانش‌آموز دختر',s.girls)}${row('دانش‌آموز پسر',s.boys)}</div></details>${row('نوع فضای آموزشی',s.facility)}${row('مختصات GIS',s.gis)}${Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat!==0&&s.lon!==0?`<button type="button" class="route-button" onclick="startRoute(${routeIndex}, this)">مسیریابی از موقعیت فعلی تا این مدرسه</button>`:''}`;
 }
 function showProfile(s) {
   // If Leaflet is active, preserve the original online behavior (focus map + popup).
@@ -487,14 +487,5 @@ window.addEventListener('offline',()=>{statusBox.textContent='حالت آفلا�
 if ('serviceWorker' in navigator) {
   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.error('SW registration failed',e)));
 }
-// Capture the route-button click before Leaflet stops popup event bubbling.
-document.addEventListener('click', e => {
-  const target = e.target instanceof Element ? e.target : e.target?.parentElement;
-  const button = target?.closest('[data-route-index]');
-  if (button) {
-    e.preventDefault();
-    startRoute(button.getAttribute('data-route-index'), button);
-  }
-}, true);
 loadSchools();
 </script></body></html>
