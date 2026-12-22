@@ -60,20 +60,16 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .tab-btn.active{background:#173b57;color:#fff;border-color:#173b57}
 .tab-btn{position:relative;user-select:none}.tab-btn.dragging{opacity:.45}.tab-btn.drag-over{outline:2px dashed #176b87;outline-offset:2px}.tab-move{display:inline-flex;gap:3px;margin-right:8px;vertical-align:middle}.tab-move span{border:0;border-radius:4px;background:#e8eef3;color:#173b57;padding:1px 5px;font:12px Tahoma;cursor:pointer}.tab-btn.active .tab-move span{background:#315b76;color:#fff}.tab-move span:disabled{opacity:.25;cursor:default}
 .tab-content{display:none}.tab-content.active{display:block}
-.terrain-layout{padding:12px;height:calc(100vh - 145px);min-height:460px;display:flex;flex-direction:column;gap:8px}
-.terrain-intro{background:#fff;border:1px solid #dce2e8;border-radius:10px;padding:9px 12px;font-size:12px;color:#344054;line-height:1.8;flex:0 0 auto}
-#terrainMap{height:auto;min-height:380px;flex:1 1 auto;width:100%;border-radius:12px;border:1px solid #dce2e8;z-index:1;background:#e8edf0}
 .stats-page{padding:14px;height:calc(100vh - 145px);overflow:auto}
 .stats-page .stats-panel{max-width:900px;margin:0 auto;padding:18px}
 .stats-page .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .stats-page .stat-card{padding:16px 10px}.stats-page .stat-card strong{font-size:24px}
-@media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100vh - 145px)}#map{min-height:280px}.panel{min-height:180px}h1{font-size:18px}.terrain-layout{height:calc(100vh - 145px);min-height:420px}#terrainMap{min-height:350px}.stats-page{height:calc(100vh - 145px)}.stats-page .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tab-btn{flex:1;padding:10px 6px;font-size:12px}}
+@media(max-width:760px){.layout{grid-template-columns:1fr;grid-template-rows:42% 58%;height:calc(100vh - 145px)}#map{min-height:280px}.panel{min-height:180px}h1{font-size:18px}.stats-page{height:calc(100vh - 145px)}.stats-page .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tab-btn{flex:1;padding:10px 6px;font-size:12px}}
 
 </style></head><body>
 <header><h1>اطلس مدارس عشایری شهرستان شیروان</h1><div class="sub">نمایش موقعیت مکانی و پرونده اطلاعاتی مدارس عشایری شهرستان شیروان</div></header>
 <nav class="tabbar" aria-label="بخش‌های اطلس">
 <button type="button" class="tab-btn active" data-tab="mapTab" draggable="true">نقشه مدارس <span class="tab-move"><span role="button" tabindex="0" data-move="right" aria-label="انتقال تب به راست">◀</span><span role="button" tabindex="0" data-move="left" aria-label="انتقال تب به چپ">▶</span></span></button>
-<button type="button" class="tab-btn" data-tab="terrainTab" draggable="true">عوارض و ناهمواری زمین <span class="tab-move"><span role="button" tabindex="0" data-move="right" aria-label="انتقال تب به راست">◀</span><span role="button" tabindex="0" data-move="left" aria-label="انتقال تب به چپ">▶</span></span></button>
 <button type="button" class="tab-btn" data-tab="statsTab" draggable="true">پنل آماری <span class="tab-move"><span role="button" tabindex="0" data-move="right" aria-label="انتقال تب به راست">◀</span><span role="button" tabindex="0" data-move="left" aria-label="انتقال تب به چپ">▶</span></span></button>
 </nav>
 <section id="mapTab" class="tab-content active">
@@ -83,12 +79,6 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 <section id="schoolProfile" hidden aria-live="polite"></section>
 <div id="list"></div><div class="note">برای مشاهده پرونده کامل مدرسه روی نام آن کلیک کنید. نمایش نقشه زمینه‌ای به اینترنت نیاز دارد؛ فهرست و پرونده مدارس در حالت آفلاین نیز در دسترس است.</div>
 <div id="appStatus" class="note" role="status">در حال آماده‌سازی اطلس...</div></aside><div id="map"><div id="routePanel" class="route-panel" role="status"></div></div></div>
-</section>
-<section id="terrainTab" class="tab-content">
-<div class="terrain-layout">
-<div class="terrain-intro">در این نما، همان موقعیت ۷۹ مدرسه روی نقشه توپوگرافی نمایش داده می‌شود. خطوط میزان و سایه‌روشن ارتفاعی برای درک بهتر پستی‌وبلندی‌ها و عوارض طبیعی زمین قابل مشاهده است. بارگذاری نقشه به اینترنت نیاز دارد.</div>
-<div id="terrainStatus" class="note" role="status">در حال آماده‌سازی نقشه توپوگرافی...</div><div id="terrainMap" aria-label="نقشه توپوگرافی مدارس عشایری"></div>
-</div>
 </section>
 <section id="statsTab" class="tab-content stats-page">
 <section class="stats-panel" aria-label="پنل آمار مدارس">
@@ -188,6 +178,14 @@ async function drawRouteToSchool(button) {
     button.disabled=false; button.textContent='نمایش مسیر روی خود اطلس';
   }
 }
+function showSidebarProfile(s) {
+  const panel=document.getElementById('schoolProfile');
+  if(!panel) return;
+  panel.innerHTML=`<div class="profile-head"><strong>پرونده مدرسه</strong><button type="button" class="profile-close" id="closeProfile" aria-label="بستن پرونده مدرسه">× بستن</button></div>${profile(s)}`;
+  panel.hidden=false;
+  panel.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
 function showProfile(s) {
   // If Leaflet is active, preserve the original online behavior (focus map + popup).
   if (map && markers.length) {
@@ -196,12 +194,7 @@ function showProfile(s) {
     if (found) { found.marker.openPopup(); return; }
   }
   // Offline or map-unavailable: show the complete record directly in the sidebar.
-  const panel = document.getElementById('schoolProfile');
-  if (panel) {
-    panel.innerHTML = `<div class="profile-head"><strong>پرونده مدرسه</strong><button type="button" class="profile-close" id="closeProfile">بستن</button></div>${profile(s)}<div class="profile-hint">این پرونده از اطلاعات ذخیره‌شده روی دستگاه نمایش داده شده است.</div>`;
-    panel.hidden = false;
-    panel.scrollIntoView({block:'nearest'});
-  }
+  showSidebarProfile(s);
 }
 
 function updateStats() {
@@ -239,58 +232,12 @@ function initMapIfAvailable() {
       const marker=L.marker([s.lat,s.lon]).addTo(map);
       marker.bindTooltip(esc(s.name),{permanent:true,direction:'right',offset:[8,0],className:'school-label'});
       marker.bindPopup(profile(s));
-      marker.on('click',()=>{const p=document.getElementById('schoolProfile');if(p){p.innerHTML=profile(s);p.hidden=false;}});
+      marker.on('click',()=>showSidebarProfile(s));
       markers.push({marker,school:s});
     });
     const located=schools.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon));
     if(located.length) map.fitBounds(L.latLngBounds(located.map(s=>[s.lat,s.lon])).pad(.12));
   } catch(e) { console.warn('Map unavailable; offline directory remains active.',e); }
-}
-function initTerrainMap() {
-  if (!window.L || !schools.length) return;
-  const located=schools.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon));
-  if (!located.length) {
-    const hint=document.getElementById('terrainStatus');
-    if(hint) hint.textContent='مختصات مدارس برای نمایش نقشه در دسترس نیست.';
-    return;
-  }
-  const container=document.getElementById('terrainMap');
-  if(!container) return;
-  try {
-    if (!window.terrainMap) {
-      window.terrainMap=L.map(container,{preferCanvas:true,zoomControl:true}).setView([located[0].lat,located[0].lon],9);
-      const layers={
-        'عوارض زمین (Esri)':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri — Sources: Esri, USGS, NOAA, OpenStreetMap contributors'}),
-        'توپوگرافی (OpenTopoMap)':L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'Map data: &copy; OpenStreetMap contributors | Style: &copy; OpenTopoMap (CC-BY-SA)'}),
-        'نقشه پایه (OpenStreetMap)':L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'})
-      };
-      let activeLayer=layers['عوارض زمین (Esri)'];
-      activeLayer.addTo(window.terrainMap);
-      L.control.layers(layers,null,{collapsed:false,position:'topright'}).addTo(window.terrainMap);
-      let tileLoaded=false;
-      activeLayer.on('tileload',()=>{tileLoaded=true;const h=document.getElementById('terrainStatus');if(h)h.textContent='نقشه عوارض زمین بارگذاری شد.';});
-      activeLayer.on('tileerror',()=>{
-        if(tileLoaded) return;
-        const h=document.getElementById('terrainStatus');
-        if(h)h.textContent='منبع فعلی نقشه در دسترس نیست؛ از انتخاب‌گر لایه، OpenTopoMap یا نقشه پایه را انتخاب کنید.';
-      });
-    }
-    if (!window.terrainMarkersAdded) {
-      located.forEach(s=>{
-        const marker=L.marker([s.lat,s.lon]).addTo(window.terrainMap);
-        marker.bindTooltip(esc(s.name),{permanent:true,direction:'right',offset:[8,0],className:'school-label'});
-        marker.bindPopup(profile(s));
-      });
-      window.terrainMarkersAdded=true;
-      window.terrainMap.fitBounds(L.latLngBounds(located.map(s=>[s.lat,s.lon])).pad(.12));
-    }
-    requestAnimationFrame(()=>{if(window.terrainMap)window.terrainMap.invalidateSize(true);});
-    setTimeout(()=>{if(window.terrainMap)window.terrainMap.invalidateSize(true);},400);
-  } catch(e) {
-    console.error('Terrain map initialization failed.',e);
-    const hint=document.getElementById('terrainStatus');
-    if(hint) hint.textContent='راه‌اندازی نقشه با خطا روبه‌رو شد: '+(e.message||'خطای نامشخص');
-  }
 }
 function loadLeaflet() {
   if (!navigator.onLine) return;
@@ -298,11 +245,6 @@ function loadLeaflet() {
   const script=document.createElement('script'); script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
   script.onload=()=>{
     initMapIfAvailable();
-    // If the user opened the terrain tab while Leaflet was still loading, initialize it now.
-    const terrainTab=document.getElementById('terrainTab');
-    if(terrainTab && terrainTab.classList.contains('active')) {
-      initTerrainMap();
-    }
   };
   script.onerror=()=>{statusBox.textContent='کتابخانه نقشه بارگذاری نشد؛ اتصال اینترنت یا دسترسی به unpkg را بررسی کنید.';};
   document.head.appendChild(script);
@@ -349,7 +291,6 @@ function activateTab(button) {
   document.querySelectorAll('.tab-content').forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab));
   setTimeout(()=>{
     if(button.dataset.tab==='mapTab' && map) map.invalidateSize(true);
-    if(button.dataset.tab==='terrainTab') { initTerrainMap(); if(window.terrainMap) setTimeout(()=>window.terrainMap.invalidateSize(true),350); }
   },180);
 }
 document.querySelectorAll('.tab-btn').forEach(button=>{
