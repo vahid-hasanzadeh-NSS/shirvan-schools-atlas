@@ -1,6 +1,6 @@
 {
   "title": "اطلس مدارس عشایری شهرستان شیروان",
-  "version": 3,
+  "version": 4,
   "count": 79,
   "schools": [
     {
@@ -32,9 +32,9 @@
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
-        "girls": 7,
-        "boys": 6,
-        "total": 13
+        "girls": 3,
+        "boys": 3,
+        "total": 6
       },
       "GIS": "37.808056, 56.881583",
       "location": {
@@ -53,9 +53,9 @@
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
-        "girls": 2,
-        "boys": 2,
-        "total": 4
+        "girls": 7,
+        "boys": 6,
+        "total": 13
       },
       "GIS": "37.741813, 56.926134",
       "location": {
@@ -74,9 +74,9 @@
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
-        "girls": 4,
-        "boys": 0,
-        "total": 4
+        "girls": 2,
+        "boys": 4,
+        "total": 6
       },
       "GIS": "37.712557, 57.009603",
       "location": {
@@ -95,9 +95,9 @@
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
-        "girls": 0,
+        "girls": 1,
         "boys": 1,
-        "total": 1
+        "total": 2
       },
       "GIS": "37.709574, 57.022520",
       "location": {
@@ -116,9 +116,9 @@
       "educational_guide": "جلال عدالت",
       "classrooms": 1,
       "students": {
-        "girls": 1,
-        "boys": 2,
-        "total": 3
+        "girls": 4,
+        "boys": 1,
+        "total": 5
       },
       "GIS": "37.837772, 56.961333",
       "location": {
@@ -172,237 +172,6 @@
       "manager_phone": "09921551602"
     },
     {
-      "row": 9,
-      "school_code": 53732700,
-      "school_name": "خیراباد تیره  3",
-      "manager_name": "امیر محمد لطیفی",
-      "educational_guide": "حسین ریحانی",
-      "classrooms": 1,
-      "students": {
-        "girls": 7,
-        "boys": 10,
-        "total": 17
-      },
-      "GIS": "38.016852, 55.991394",
-      "location": {
-        "latitude": 38.016852,
-        "longitude": 55.991394
-      },
-      "facility_type": "کانکس",
-      "manager_personnel_code": "21000957",
-      "manager_phone": "09154936887"
-    },
-    {
-      "row": 10,
-      "school_code": 53732605,
-      "school_name": "نامانلوتیره 2",
-      "manager_name": "امين عيدمحمدزاده عبداباد",
-      "educational_guide": "حسین ریحانی",
-      "classrooms": 1,
-      "students": {
-        "girls": 1,
-        "boys": 2,
-        "total": 3
-      },
-      "GIS": "38.031855, 56.029588",
-      "location": {
-        "latitude": 38.031855,
-        "longitude": 56.029588
-      },
-      "facility_type": "کانکس",
-      "manager_personnel_code": "21000683",
-      "manager_phone": "09332846364"
-    },
-    {
-      "row": 11,
-      "school_code": 53749001,
-      "school_name": "عشایربلغان",
-      "manager_name": "مهدی رشیدی توپکانلو",
-      "educational_guide": "حسین ریحانی",
-      "classrooms": 1,
-      "students": {
-        "girls": 4,
-        "boys": 4,
-        "total": 8
-      },
-      "GIS": "38.012566, 55.868555",
-      "location": {
-        "latitude": 38.012566,
-        "longitude": 55.868555
-      },
-      "facility_type": "کانکس",
-      "manager_personnel_code": "21040057",
-      "manager_phone": "09050133276"
-    },
-    {
-      "row": 12,
-      "school_code": 53733300,
-      "school_name": "هشت مرخ مراوه",
-      "manager_name": "امین مقدس کورکانلو",
-      "educational_guide": "حسین ریحانی",
-      "classrooms": 1,
-      "students": {
-        "girls": 4,
-        "boys": 2,
-        "total": 6
-      },
-      "GIS": "38.007410, 55.859335",
-      "location": {
-        "latitude": 38.00741,
-        "longitude": 55.859335
-      },
-      "facility_type": "کانکس",
-      "manager_personnel_code": "21040360",
-      "manager_phone": "09157189683"
-    },
-    {
-      "row": 13,
-      "school_code": 53759401,
-      "school_name": "شهیدرمضانی",
-      "manager_name": "محمد رضا پناهی",
-      "educational_guide": "حسین ریحانی",
-      "classrooms": 1,
-      "students": {
-        "girls": 4,
-        "boys": 0,
-        "total": 4
-      },
-      "GIS": "38.025516, 55.817021",
-      "location": {
-        "latitude": 38.025516,
-        "longitude": 55.817021
-      },
-      "facility_type": "کانکس",
-      "manager_personnel_code": "21020924",
-      "manager_phone": "09307677890"
-    },
-    {
-      "row": 14,
-      "school_code": 53739703,
-      "school_name": "اسلام آبادتیره ا",
-      "manager_name": "جلیل نشان",
-      "educational_guide": "حسین ریحانی",
-      "classrooms": 1,
-      "students": {
-        "girls": 0,
-        "boys": 2,
-        "total": 2
-      },
-      "GIS": "38.011258,  55.915822",
-      "location": {
-        "latitude": 38.011258,
-        "longitude": 55.915822
-      },
-      "facility_type": "کانکس",
-      "manager_personnel_code": "21040768",
-      "manager_phone": "09358895982"
-    },
-    {
-      "row": 15,
-      "school_code": 53752301,
-      "school_name": "آموزشگاه عشایری بیک گوگلان",
-      "manager_name": "علی محمد نادری",
-      "educational_guide": "حسین ریحانی",
-      "classrooms": 1,
-      "students": {
-        "girls": 1,
-        "boys": 2,
-        "total": 3
-      },
-      "GIS": "38.059066, 55.929877",
-      "location": {
-        "latitude": 38.059066,
-        "longitude": 55.929877
-      },
-      "facility_type": "کانکس",
-      "manager_personnel_code": "21000914",
-      "manager_phone": "09157196210"
-    },
-    {
-      "row": 16,
-      "school_code": 53732108,
-      "school_name": "ترانلوتیره 1",
-      "manager_name": "جلیل نشان (شیفت)",
-      "educational_guide": "حسین ریحانی",
-      "classrooms": 1,
-      "students": {
-        "girls": 4,
-        "boys": 4,
-        "total": 8
-      },
-      "GIS": "38.022893, 55.936393",
-      "location": {
-        "latitude": 38.022893,
-        "longitude": 55.936393
-      },
-      "facility_type": "کانکس",
-      "manager_personnel_code": "21040768",
-      "manager_phone": "09358895982"
-    },
-    {
-      "row": 17,
-      "school_code": 53732203,
-      "school_name": "ترانلو تیره 2",
-      "manager_name": "محمد کاظم زاده مایوان",
-      "educational_guide": "حسین ریحانی",
-      "classrooms": 1,
-      "students": {
-        "girls": 1,
-        "boys": 2,
-        "total": 3
-      },
-      "GIS": "38.030470, 55.838165",
-      "location": {
-        "latitude": 38.03047,
-        "longitude": 55.838165
-      },
-      "facility_type": "کانکس",
-      "manager_personnel_code": "21040059",
-      "manager_phone": "09373931490"
-    },
-    {
-      "row": 18,
-      "school_code": 53732309,
-      "school_name": "سیبکانلوتیره 1",
-      "manager_name": "جواد قوی هیکل بوانلو",
-      "educational_guide": "حسین ریحانی",
-      "classrooms": 1,
-      "students": {
-        "girls": 3,
-        "boys": 3,
-        "total": 6
-      },
-      "GIS": "38.023365, 55.919604",
-      "location": {
-        "latitude": 38.023365,
-        "longitude": 55.919604
-      },
-      "facility_type": "کانکس",
-      "manager_personnel_code": "21020924",
-      "manager_phone": "09919792097"
-    },
-    {
-      "row": 19,
-      "school_code": 53732404,
-      "school_name": "سیبکانلوتیره 2",
-      "manager_name": "عارف قوی اندام",
-      "educational_guide": "حسین ریحانی",
-      "classrooms": 1,
-      "students": {
-        "girls": 3,
-        "boys": 5,
-        "total": 8
-      },
-      "GIS": "38.025374, 55.965377",
-      "location": {
-        "latitude": 38.025374,
-        "longitude": 55.965377
-      },
-      "facility_type": "کانکس",
-      "manager_personnel_code": "21040055",
-      "manager_phone": "09154916288"
-    },
-    {
       "row": 20,
       "school_code": 53731709,
       "school_name": "میلانلو عشایر",
@@ -410,9 +179,9 @@
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
-        "girls": 1,
-        "boys": 1,
-        "total": 2
+        "girls": 3,
+        "boys": 2,
+        "total": 5
       },
       "GIS": "38.024306, 55.984032",
       "location": {
@@ -432,8 +201,8 @@
       "classrooms": 1,
       "students": {
         "girls": 2,
-        "boys": 1,
-        "total": 3
+        "boys": 2,
+        "total": 4
       },
       "GIS": "38.069829, 55.903989",
       "location": {
@@ -445,6 +214,237 @@
       "manager_phone": "09151887841"
     },
     {
+      "row": 16,
+      "school_code": 53732108,
+      "school_name": "ترانلوتیره 1",
+      "manager_name": "جلیل نشان (شیفت)",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 0,
+        "total": 2
+      },
+      "GIS": "38.022893, 55.936393",
+      "location": {
+        "latitude": 38.022893,
+        "longitude": 55.936393
+      },
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040768",
+      "manager_phone": "09358895982"
+    },
+    {
+      "row": 17,
+      "school_code": 53732203,
+      "school_name": "ترانلو تیره 2",
+      "manager_name": "محمد کاظم زاده مایوان",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 3,
+        "boys": 1,
+        "total": 4
+      },
+      "GIS": "38.030470, 55.838165",
+      "location": {
+        "latitude": 38.03047,
+        "longitude": 55.838165
+      },
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040059",
+      "manager_phone": "09373931490"
+    },
+    {
+      "row": 18,
+      "school_code": 53732309,
+      "school_name": "سیبکانلوتیره 1",
+      "manager_name": "جواد قوی هیکل بوانلو",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 3,
+        "total": 5
+      },
+      "GIS": "38.023365, 55.919604",
+      "location": {
+        "latitude": 38.023365,
+        "longitude": 55.919604
+      },
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040412",
+      "manager_phone": "09919792097"
+    },
+    {
+      "row": 19,
+      "school_code": 53732404,
+      "school_name": "سیبکانلوتیره 2",
+      "manager_name": "عارف قوی اندام",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 5,
+        "boys": 3,
+        "total": 8
+      },
+      "GIS": "38.025374, 55.965377",
+      "location": {
+        "latitude": 38.025374,
+        "longitude": 55.965377
+      },
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040055",
+      "manager_phone": "09154916288"
+    },
+    {
+      "row": 10,
+      "school_code": 53732605,
+      "school_name": "نامانلوتیره 2",
+      "manager_name": "امين عيدمحمدزاده عبداباد",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 3,
+        "boys": 0,
+        "total": 3
+      },
+      "GIS": "38.031855, 56.029588",
+      "location": {
+        "latitude": 38.031855,
+        "longitude": 56.029588
+      },
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000683",
+      "manager_phone": "09332846364"
+    },
+    {
+      "row": 9,
+      "school_code": 53732700,
+      "school_name": "خیراباد تیره  3",
+      "manager_name": "امیر محمد لطیفی",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 1,
+        "total": 2
+      },
+      "GIS": "38.016852, 55.991394",
+      "location": {
+        "latitude": 38.016852,
+        "longitude": 55.991394
+      },
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000957",
+      "manager_phone": "09154936887"
+    },
+    {
+      "row": 12,
+      "school_code": 53733300,
+      "school_name": "هشت مرخ مراوه",
+      "manager_name": "امین مقدس کورکانلو",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 0,
+        "boys": 2,
+        "total": 2
+      },
+      "GIS": "38.007410, 55.859335",
+      "location": {
+        "latitude": 38.00741,
+        "longitude": 55.859335
+      },
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040360",
+      "manager_phone": "09157189683"
+    },
+    {
+      "row": 14,
+      "school_code": 53739703,
+      "school_name": "اسلام آبادتیره ا",
+      "manager_name": "جلیل نشان",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 3,
+        "total": 5
+      },
+      "GIS": "38.011258,  55.915822",
+      "location": {
+        "latitude": 38.011258,
+        "longitude": 55.915822
+      },
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040768",
+      "manager_phone": "09358895982"
+    },
+    {
+      "row": 11,
+      "school_code": 53749001,
+      "school_name": "عشایربلغان",
+      "manager_name": "مهدی رشیدی توپکانلو",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 1,
+        "boys": 1,
+        "total": 2
+      },
+      "GIS": "38.012566, 55.868555",
+      "location": {
+        "latitude": 38.012566,
+        "longitude": 55.868555
+      },
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21040057",
+      "manager_phone": "09050133276"
+    },
+    {
+      "row": 15,
+      "school_code": 53752301,
+      "school_name": "آموزشگاه عشایری بیک گوگلان",
+      "manager_name": "علی محمد نادری",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 3,
+        "total": 5
+      },
+      "GIS": "38.059066, 55.929877",
+      "location": {
+        "latitude": 38.059066,
+        "longitude": 55.929877
+      },
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21000914",
+      "manager_phone": "09157196210"
+    },
+    {
+      "row": 13,
+      "school_code": 53759401,
+      "school_name": "شهیدرمضانی",
+      "manager_name": "محمد رضا پناهی",
+      "educational_guide": "حسین ریحانی",
+      "classrooms": 1,
+      "students": {
+        "girls": 2,
+        "boys": 1,
+        "total": 3
+      },
+      "GIS": "38.025516, 55.817021",
+      "location": {
+        "latitude": 38.025516,
+        "longitude": 55.817021
+      },
+      "facility_type": "کانکس",
+      "manager_personnel_code": "21020924",
+      "manager_phone": "09307677890"
+    },
+    {
       "row": 22,
       "school_code": 57675507,
       "school_name": "تپه خانلق",
@@ -452,9 +452,9 @@
       "educational_guide": "حسین ریحانی",
       "classrooms": 1,
       "students": {
-        "girls": 2,
-        "boys": 1,
-        "total": 3
+        "girls": 1,
+        "boys": 4,
+        "total": 5
       },
       "GIS": "38.006801, 55.983968",
       "location": {
@@ -473,9 +473,9 @@
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
-        "girls": 2,
+        "girls": 0,
         "boys": 1,
-        "total": 3
+        "total": 1
       },
       "GIS": "37.753806, 55.381895",
       "location": {
@@ -515,9 +515,9 @@
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
-        "girls": 0,
+        "girls": 2,
         "boys": 2,
-        "total": 2
+        "total": 4
       },
       "GIS": "37.747346, 55.360552",
       "location": {
@@ -536,9 +536,9 @@
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
-        "girls": 1,
-        "boys": 1,
-        "total": 2
+        "girls": 3,
+        "boys": 10,
+        "total": 13
       },
       "GIS": "37.683979, 55.308369",
       "location": {
@@ -558,8 +558,8 @@
       "classrooms": 1,
       "students": {
         "girls": 1,
-        "boys": 8,
-        "total": 9
+        "boys": 2,
+        "total": 3
       },
       "GIS": "37.667059,  55.418561",
       "location": {
@@ -578,9 +578,9 @@
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
-        "girls": 9,
-        "boys": 5,
-        "total": 14
+        "girls": 0,
+        "boys": 2,
+        "total": 2
       },
       "GIS": "37.653501, 55.461334",
       "location": {
@@ -599,9 +599,9 @@
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
-        "girls": 3,
-        "boys": 3,
-        "total": 6
+        "girls": 1,
+        "boys": 2,
+        "total": 3
       },
       "GIS": "37.656411, 55.492487",
       "location": {
@@ -620,9 +620,9 @@
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
-        "girls": 3,
-        "boys": 4,
-        "total": 7
+        "girls": 1,
+        "boys": 1,
+        "total": 2
       },
       "GIS": "37.609094, 55.378298",
       "location": {
@@ -641,9 +641,9 @@
       "educational_guide": "سید حسن باقرزاده",
       "classrooms": 1,
       "students": {
-        "girls": 2,
+        "girls": 0,
         "boys": 1,
-        "total": 3
+        "total": 1
       },
       "GIS": "37.673580, 55.333122",
       "location": {
@@ -662,9 +662,9 @@
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
-        "girls": 7,
+        "girls": 4,
         "boys": 3,
-        "total": 10
+        "total": 7
       },
       "GIS": "37.848437, 55.995531",
       "location": {
@@ -705,8 +705,8 @@
       "classrooms": 1,
       "students": {
         "girls": 0,
-        "boys": 5,
-        "total": 5
+        "boys": 4,
+        "total": 4
       },
       "GIS": "37.865297,55.884303",
       "location": {
@@ -725,9 +725,9 @@
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
-        "girls": 7,
-        "boys": 8,
-        "total": 15
+        "girls": 0,
+        "boys": 1,
+        "total": 1
       },
       "GIS": "37.808743, 55.724112",
       "location": {
@@ -746,9 +746,9 @@
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
-        "girls": 0,
-        "boys": 7,
-        "total": 7
+        "girls": 1,
+        "boys": 1,
+        "total": 2
       },
       "GIS": "37.946627, 55.663372",
       "location": {
@@ -768,8 +768,8 @@
       "classrooms": 1,
       "students": {
         "girls": 2,
-        "boys": 0,
-        "total": 2
+        "boys": 1,
+        "total": 3
       },
       "GIS": "37.816645, 55.793543",
       "location": {
@@ -788,9 +788,9 @@
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
-        "girls": 6,
-        "boys": 4,
-        "total": 10
+        "girls": 0,
+        "boys": 5,
+        "total": 5
       },
       "GIS": "37.944379, 55.688060",
       "location": {
@@ -809,9 +809,9 @@
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
-        "girls": 3,
-        "boys": 4,
-        "total": 7
+        "girls": 6,
+        "boys": 0,
+        "total": 6
       },
       "GIS": "37.812623, 55.652238",
       "location": {
@@ -831,8 +831,8 @@
       "classrooms": 2,
       "students": {
         "girls": 4,
-        "boys": 10,
-        "total": 14
+        "boys": 11,
+        "total": 15
       },
       "GIS": "37.841222, 56.038597",
       "location": {
@@ -851,9 +851,9 @@
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
-        "girls": 1,
+        "girls": 2,
         "boys": 3,
-        "total": 4
+        "total": 5
       },
       "GIS": "37.852758, 55.948386",
       "location": {
@@ -872,9 +872,9 @@
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
-        "girls": 7,
+        "girls": 1,
         "boys": 3,
-        "total": 10
+        "total": 4
       },
       "GIS": "37.823934, 55.698740",
       "location": {
@@ -893,9 +893,9 @@
       "educational_guide": "سید محسن علوی",
       "classrooms": 2,
       "students": {
-        "girls": 2,
-        "boys": 3,
-        "total": 5
+        "girls": 3,
+        "boys": 11,
+        "total": 14
       },
       "GIS": "37.801387, 55.743174",
       "location": {
@@ -914,8 +914,8 @@
       "educational_guide": "سید محسن علوی",
       "classrooms": 1,
       "students": {
-        "girls": 7,
-        "boys": 8,
+        "girls": 6,
+        "boys": 9,
         "total": 15
       },
       "GIS": "37.808743, 55.724112",
@@ -935,9 +935,9 @@
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
-        "girls": 2,
-        "boys": 2,
-        "total": 4
+        "girls": 0,
+        "boys": 5,
+        "total": 5
       },
       "GIS": "37.937351, 55.744833",
       "location": {
@@ -956,9 +956,9 @@
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
-        "girls": 2,
-        "boys": 2,
-        "total": 4
+        "girls": 7,
+        "boys": 7,
+        "total": 14
       },
       "GIS": "37.923594, 55.788675",
       "location": {
@@ -977,9 +977,9 @@
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
-        "girls": 2,
-        "boys": 0,
-        "total": 2
+        "girls": 9,
+        "boys": 5,
+        "total": 14
       },
       "GIS": "37.918017, 55.765599",
       "location": {
@@ -999,8 +999,8 @@
       "classrooms": 1,
       "students": {
         "girls": 0,
-        "boys": 2,
-        "total": 2
+        "boys": 3,
+        "total": 3
       },
       "GIS": "37.990001, 55.668340",
       "location": {
@@ -1019,8 +1019,8 @@
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
-        "girls": 0,
-        "boys": 3,
+        "girls": 2,
+        "boys": 1,
         "total": 3
       },
       "GIS": "37.968327, 55.605045",
@@ -1040,9 +1040,9 @@
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
-        "girls": 2,
-        "boys": 0,
-        "total": 2
+        "girls": 3,
+        "boys": 4,
+        "total": 7
       },
       "GIS": "37.916396, 55.818806",
       "location": {
@@ -1061,9 +1061,9 @@
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
-        "girls": 2,
-        "boys": 2,
-        "total": 4
+        "girls": 4,
+        "boys": 6,
+        "total": 10
       },
       "GIS": "38.081876, 55.638347",
       "location": {
@@ -1082,8 +1082,8 @@
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
-        "girls": 4,
-        "boys": 1,
+        "girls": 2,
+        "boys": 3,
         "total": 5
       },
       "GIS": "37.923915, 55.792954",
@@ -1103,9 +1103,9 @@
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
-        "girls": 6,
-        "boys": 6,
-        "total": 12
+        "girls": 4,
+        "boys": 5,
+        "total": 9
       },
       "GIS": "37.965188, 55.725315",
       "location": {
@@ -1124,9 +1124,9 @@
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
-        "girls": 4,
-        "boys": 2,
-        "total": 6
+        "girls": 2,
+        "boys": 1,
+        "total": 3
       },
       "GIS": "37.944150, 55.805159",
       "location": {
@@ -1166,9 +1166,9 @@
       "educational_guide": "محسن اسمعیلی",
       "classrooms": 1,
       "students": {
-        "girls": 1,
-        "boys": 5,
-        "total": 6
+        "girls": 3,
+        "boys": 0,
+        "total": 3
       },
       "GIS": "38.081833, 55.638159",
       "location": {
@@ -1208,9 +1208,9 @@
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
-        "girls": 1,
-        "boys": 4,
-        "total": 5
+        "girls": 9,
+        "boys": 6,
+        "total": 15
       },
       "GIS": "37.804505, 55.520207",
       "location": {
@@ -1229,9 +1229,9 @@
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
-        "girls": 0,
-        "boys": 2,
-        "total": 2
+        "girls": 1,
+        "boys": 3,
+        "total": 4
       },
       "GIS": "37.825987, 55.502295",
       "location": {
@@ -1250,9 +1250,9 @@
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
-        "girls": 4,
-        "boys": 0,
-        "total": 4
+        "girls": 5,
+        "boys": 4,
+        "total": 9
       },
       "GIS": "37.859033, 55.509529",
       "location": {
@@ -1271,9 +1271,9 @@
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
-        "girls": 8,
-        "boys": 4,
-        "total": 12
+        "girls": 0,
+        "boys": 2,
+        "total": 2
       },
       "GIS": "37.785965, 55.446797",
       "location": {
@@ -1292,9 +1292,9 @@
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
-        "girls": 4,
-        "boys": 11,
-        "total": 15
+        "girls": 1,
+        "boys": 2,
+        "total": 3
       },
       "GIS": "37.824963, 55.508831",
       "location": {
@@ -1313,9 +1313,9 @@
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
-        "girls": 2,
-        "boys": 3,
-        "total": 5
+        "girls": 0,
+        "boys": 2,
+        "total": 2
       },
       "GIS": "37.816602, 55.462916",
       "location": {
@@ -1335,8 +1335,8 @@
       "classrooms": 1,
       "students": {
         "girls": 7,
-        "boys": 5,
-        "total": 12
+        "boys": 6,
+        "total": 13
       },
       "GIS": "37.866810,  55.509265",
       "location": {
@@ -1355,9 +1355,9 @@
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
-        "girls": 3,
-        "boys": 1,
-        "total": 4
+        "girls": 5,
+        "boys": 2,
+        "total": 7
       },
       "GIS": "37.806393, 55.511482",
       "location": {
@@ -1376,9 +1376,9 @@
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
-        "girls": 8,
-        "boys": 2,
-        "total": 10
+        "girls": 7,
+        "boys": 1,
+        "total": 8
       },
       "GIS": "37.804347, 55.535981",
       "location": {
@@ -1397,8 +1397,8 @@
       "educational_guide": "هادی الهی",
       "classrooms": 1,
       "students": {
-        "girls": 0,
-        "boys": 3,
+        "girls": 1,
+        "boys": 2,
         "total": 3
       },
       "GIS": "37.801283, 55.420563",
@@ -1418,8 +1418,8 @@
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
-        "girls": 0,
-        "boys": 4,
+        "girls": 1,
+        "boys": 3,
         "total": 4
       },
       "GIS": "37.887133, 55.659477",
@@ -1439,9 +1439,9 @@
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
-        "girls": 1,
-        "boys": 3,
-        "total": 4
+        "girls": 0,
+        "boys": 2,
+        "total": 2
       },
       "GIS": "37.862464, 55.321179",
       "location": {
@@ -1460,9 +1460,9 @@
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
-        "girls": 3,
-        "boys": 3,
-        "total": 6
+        "girls": 10,
+        "boys": 5,
+        "total": 15
       },
       "GIS": "37.800703, 55.413549",
       "location": {
@@ -1481,9 +1481,9 @@
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
-        "girls": 0,
-        "boys": 2,
-        "total": 2
+        "girls": 5,
+        "boys": 3,
+        "total": 8
       },
       "GIS": "37.836381, 55.324929",
       "location": {
@@ -1502,9 +1502,9 @@
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
-        "girls": 4,
-        "boys": 3,
-        "total": 7
+        "girls": 0,
+        "boys": 2,
+        "total": 2
       },
       "GIS": "37.799207, 55.389510",
       "location": {
@@ -1524,8 +1524,8 @@
       "classrooms": 1,
       "students": {
         "girls": 5,
-        "boys": 4,
-        "total": 9
+        "boys": 3,
+        "total": 8
       },
       "GIS": "37.893981, 55.296938",
       "location": {
@@ -1544,9 +1544,9 @@
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
-        "girls": 6,
+        "girls": 5,
         "boys": 5,
-        "total": 11
+        "total": 10
       },
       "GIS": "37.908240, 55.325645",
       "location": {
@@ -1565,9 +1565,9 @@
       "educational_guide": "یونس حسینی",
       "classrooms": 2,
       "students": {
-        "girls": 1,
-        "boys": 4,
-        "total": 5
+        "girls": 5,
+        "boys": 3,
+        "total": 8
       },
       "GIS": "37.793707, 55.359500",
       "location": {
@@ -1586,9 +1586,9 @@
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
-        "girls": 1,
-        "boys": 2,
-        "total": 3
+        "girls": 7,
+        "boys": 6,
+        "total": 13
       },
       "GIS": "37.858652, 55.596037",
       "location": {
@@ -1607,9 +1607,9 @@
       "educational_guide": "یونس حسینی",
       "classrooms": 1,
       "students": {
-        "girls": 1,
-        "boys": 3,
-        "total": 4
+        "girls": 4,
+        "boys": 1,
+        "total": 5
       },
       "GIS": "37.796117, 55.398468",
       "location": {
@@ -1650,8 +1650,8 @@
       "classrooms": 1,
       "students": {
         "girls": 2,
-        "boys": 1,
-        "total": 3
+        "boys": 2,
+        "total": 4
       },
       "GIS": "37.835054, 55.566274",
       "location": {
