@@ -58,7 +58,7 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 .tabbar{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px 0;background:#f4f6f8}
 .tab-btn{border:1px solid #cbd5df;background:#fff;color:#173b57;border-radius:9px;padding:10px 16px;font:inherit;font-size:13px;cursor:pointer}
 .tab-btn.active{background:#173b57;color:#fff;border-color:#173b57}
-.tab-btn{position:relative;user-select:none}.tab-btn.dragging{opacity:.45}.tab-btn.drag-over{outline:2px dashed #176b87;outline-offset:2px}.tab-move{display:inline-flex;gap:3px;margin-right:8px;vertical-align:middle}.tab-move span{border:0;border-radius:4px;background:#e8eef3;color:#173b57;padding:1px 5px;font:12px Tahoma;cursor:pointer}.tab-btn.active .tab-move span{background:#315b76;color:#fff}.tab-move span:disabled{opacity:.25;cursor:default}
+.tab-btn{position:relative;user-select:none}.tab-btn.dragging{opacity:.45}.tab-btn.drag-over{outline:2px dashed #176b87;outline-offset:2px}.tab-btn{cursor:grab;touch-action:pan-y}.tab-btn:active{cursor:grabbing}.tab-btn.dragging{opacity:.45}.tab-btn.drag-over{outline:2px dashed #176b87;outline-offset:2px}
 .tab-content{display:none}.tab-content.active{display:block}
 .stats-page{padding:14px;height:calc(100vh - 145px);overflow:auto}
 .stats-page .stats-panel{max-width:900px;margin:0 auto;padding:18px}
@@ -69,8 +69,8 @@ header{background:#173b57;color:#fff;padding:16px 20px}h1{font-size:22px;margin:
 </style></head><body>
 <header><h1>اطلس مدارس عشایری شهرستان شیروان</h1><div class="sub">نمایش موقعیت مکانی و پرونده اطلاعاتی مدارس عشایری شهرستان شیروان</div></header>
 <nav class="tabbar" aria-label="بخش‌های اطلس">
-<button type="button" class="tab-btn active" data-tab="mapTab" draggable="true">نقشه مدارس <span class="tab-move"><span role="button" tabindex="0" data-move="right" aria-label="انتقال تب به راست">◀</span><span role="button" tabindex="0" data-move="left" aria-label="انتقال تب به چپ">▶</span></span></button>
-<button type="button" class="tab-btn" data-tab="statsTab" draggable="true">پنل آماری <span class="tab-move"><span role="button" tabindex="0" data-move="right" aria-label="انتقال تب به راست">◀</span><span role="button" tabindex="0" data-move="left" aria-label="انتقال تب به چپ">▶</span></span></button>
+<button type="button" class="tab-btn active" data-tab="mapTab" draggable="true">نقشه مدارس</button>
+<button type="button" class="tab-btn" data-tab="statsTab" draggable="true">پنل آماری</button>
 </nav>
 <section id="mapTab" class="tab-content active">
 <div class="layout"><aside class="panel"><div class="stat">تعداد مدارس: <span id="count">در حال بارگذاری...</span></div>
@@ -229,8 +229,10 @@ function initMapIfAvailable() {
     map=L.map('map');
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
     schools.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon)).forEach(s=>{
-      const marker=L.marker([s.lat,s.lon]).addTo(map);
-      marker.bindTooltip(esc(s.name),{permanent:true,direction:'right',offset:[8,0],className:'school-label'});
+      const marker=L.circleMarker([s.lat,s.lon],{
+        radius:4, color:'#ffffff', weight:1.2,
+        fillColor:'#176b87', fillOpacity:0.95
+      }).addTo(map);
       marker.bindPopup(profile(s));
       marker.on('click',()=>showSidebarProfile(s));
       markers.push({marker,school:s});
@@ -294,27 +296,66 @@ function activateTab(button) {
   },180);
 }
 document.querySelectorAll('.tab-btn').forEach(button=>{
-  button.addEventListener('click',e=>{if(e.target.closest('[data-move]'))return;activateTab(button);});
-  button.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',button.dataset.tab);e.dataTransfer.effectAllowed='move';button.classList.add('dragging');});
-  button.addEventListener('dragend',()=>{button.classList.remove('dragging');document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('drag-over'));});
+  button.addEventListener('click',()=>activateTab(button));
+  // Desktop drag-and-drop
+  button.addEventListener('dragstart',e=>{
+    e.dataTransfer.setData('text/plain',button.dataset.tab);
+    e.dataTransfer.effectAllowed='move';
+    button.classList.add('dragging');
+  });
+  button.addEventListener('dragend',()=>{
+    button.classList.remove('dragging');
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('drag-over'));
+  });
   button.addEventListener('dragover',e=>{e.preventDefault();button.classList.add('drag-over');});
   button.addEventListener('dragleave',()=>button.classList.remove('drag-over'));
   button.addEventListener('drop',e=>{
     e.preventDefault();button.classList.remove('drag-over');
-    const id=e.dataTransfer.getData('text/plain');const moving=document.querySelector(`.tab-btn[data-tab="${id}"]`);
-    if(moving&&moving!==button){const bar=document.querySelector('.tabbar');const items=[...bar.querySelectorAll('.tab-btn')];const from=items.indexOf(moving),to=items.indexOf(button);bar.insertBefore(moving,from<to?button.nextSibling:button);}
+    const id=e.dataTransfer.getData('text/plain');
+    const moving=document.querySelector(`.tab-btn[data-tab="${id}"]`);
+    if(moving&&moving!==button) moveTabBeforeOrAfter(moving,button,e.clientX);
     saveTabOrder();
   });
 });
-function saveTabOrder(){localStorage.setItem('atlasTabOrder',[...document.querySelectorAll('.tab-btn')].map(b=>b.dataset.tab).join(','));}
-function restoreTabOrder(){const saved=localStorage.getItem('atlasTabOrder');if(!saved)return;const bar=document.querySelector('.tabbar');saved.split(',').forEach(id=>{const b=bar.querySelector(`.tab-btn[data-tab="${id}"]`);if(b)bar.appendChild(b);});}
-document.querySelectorAll('.tab-move [data-move]').forEach(control=>control.addEventListener('click',e=>{
-  e.stopPropagation();const tab=control.closest('.tab-btn');const dir=control.dataset.move;const sibling=dir==='left'?tab.previousElementSibling:tab.nextElementSibling;
-  if(!sibling||!sibling.classList.contains('tab-btn'))return;
-  if(dir==='left')tab.parentNode.insertBefore(tab,sibling);else tab.parentNode.insertBefore(sibling,tab);
-  saveTabOrder();
-}));
-document.querySelectorAll('.tab-move [data-move]').forEach(control=>control.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();control.click();}}));
+
+// Touch drag-and-drop for phones and tablets
+let touchDrag=null;
+document.querySelectorAll('.tab-btn').forEach(button=>{
+  button.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='touch') return;
+    touchDrag={button,startX:e.clientX,startY:e.clientY,moved:false};
+  });
+});
+document.addEventListener('pointermove',e=>{
+  if(!touchDrag) return;
+  if(!touchDrag.moved && Math.hypot(e.clientX-touchDrag.startX,e.clientY-touchDrag.startY)<9) return;
+  touchDrag.moved=true;
+  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.tab-btn');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('drag-over',b===target&&b!==touchDrag.button));
+  if(target&&target!==touchDrag.button){
+    const rect=target.getBoundingClientRect();
+    const before=e.clientX<rect.left+rect.width/2;
+    target.parentNode.insertBefore(touchDrag.button,before?target:target.nextSibling);
+  }
+});
+document.addEventListener('pointerup',()=>{
+  if(!touchDrag) return;
+  if(touchDrag.moved) saveTabOrder();
+  touchDrag=null;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('dragging','drag-over'));
+});
+function moveTabBeforeOrAfter(moving,target,x){
+  const rect=target.getBoundingClientRect();
+  target.parentNode.insertBefore(moving,x<rect.left+rect.width/2?target:target.nextSibling);
+}
+function saveTabOrder(){
+  localStorage.setItem('atlasTabOrder',[...document.querySelectorAll('.tab-btn')].map(b=>b.dataset.tab).join(','));
+}
+function restoreTabOrder(){
+  const saved=localStorage.getItem('atlasTabOrder');if(!saved)return;
+  const bar=document.querySelector('.tabbar');
+  saved.split(',').forEach(id=>{const b=bar.querySelector(`.tab-btn[data-tab="${id}"]`);if(b)bar.appendChild(b);});
+}
 restoreTabOrder();
 search.addEventListener('input',e=>render(e.target.value));
 document.getElementById('schoolProfile').addEventListener('click',e=>{
