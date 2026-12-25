@@ -228,14 +228,27 @@ function initMapIfAvailable() {
   try {
     map=L.map('map');
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+    // اندازه نشانگرها با بزرگ‌نمایی نقشه کمی افزایش می‌یابد تا در زوم نزدیک گم نشوند.
+    const schoolMarkerRadius = () => {
+      const z = map.getZoom();
+      if (z >= 14) return 8;
+      if (z >= 12) return 7;
+      if (z >= 10) return 6;
+      return 5;
+    };
     schools.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon)).forEach(s=>{
       const marker=L.circleMarker([s.lat,s.lon],{
-        radius:4, color:'#ffffff', weight:1.2,
-        fillColor:'#176b87', fillOpacity:0.95
+        radius:schoolMarkerRadius(),
+        color:'#ffffff', weight:2, opacity:1,
+        fillColor:'#0786b5', fillOpacity:1
       }).addTo(map);
       marker.bindPopup(profile(s));
       marker.on('click',()=>showSidebarProfile(s));
       markers.push({marker,school:s});
+    });
+    map.on('zoomend',()=>{
+      const radius=schoolMarkerRadius();
+      markers.forEach(item=>item.marker.setRadius(radius));
     });
     const located=schools.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon));
     if(located.length) map.fitBounds(L.latLngBounds(located.map(s=>[s.lat,s.lon])).pad(.12));
