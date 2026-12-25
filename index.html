@@ -231,9 +231,9 @@ function initMapIfAvailable() {
     // اندازه نشانگرها با بزرگ‌نمایی نقشه کمی افزایش می‌یابد تا در زوم نزدیک گم نشوند.
     const schoolMarkerRadius = () => {
       const z = map.getZoom();
-      if (z >= 14) return 8;
-      if (z >= 12) return 7;
-      if (z >= 10) return 6;
+      if (z >= 14) return 10;
+      if (z >= 12) return 9;
+      if (z >= 10) return 7;
       return 5;
     };
     schools.filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon)).forEach(s=>{
@@ -242,6 +242,14 @@ function initMapIfAvailable() {
         color:'#ffffff', weight:2, opacity:1,
         fillColor:'#0786b5', fillOpacity:1
       }).addTo(map);
+      // نام مدرسه فقط هنگام قرار گرفتن نشانگر موس نمایش داده می‌شود؛ کلیک، پرونده مدرسه را باز می‌کند.
+      marker.bindTooltip(esc(s.name),{
+        direction:'top',
+        offset:[0,-9],
+        opacity:0.97,
+        className:'school-label',
+        sticky:false
+      });
       marker.bindPopup(profile(s));
       marker.on('click',()=>showSidebarProfile(s));
       markers.push({marker,school:s});
