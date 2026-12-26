@@ -272,19 +272,42 @@ function loadLeaflet() {
   script.onerror=()=>{statusBox.textContent='کتابخانه نقشه بارگذاری نشد؛ اتصال اینترنت یا دسترسی به unpkg را بررسی کنید.';};
   document.head.appendChild(script);
 }
+function parseGISCoordinates(value) {
+  // GIS is the authoritative map coordinate field in schools-v3.json.
+  const normalized=String(value??'')
+    .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/،/g,',');
+  const parts=normalized.split(',').map(v=>Number(v.trim()));
+  if(parts.length===2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])
+     && Math.abs(parts[0])<=90 && Math.abs(parts[1])<=180) {
+    return {lat:parts[0],lon:parts[1]};
+  }
+  return null;
+}
 async function loadSchools() {
   try {
-    const response=await fetch('./schools-v3.json');
+    // no-store prevents the browser HTTP cache from masking a new GitHub JSON version.
+    const response=await fetch('./schools-v3.json',{cache:'no-store'});
     if(!response.ok) throw new Error('HTTP '+response.status);
     const data=await response.json();
-    schools=(data.schools||[]).map(x=>({
-      name:x.school_name, code:String(x.school_code??''), manager:x.manager_name,
-      personnelCode:String(x.manager_personnel_code??''), phone:String(x.manager_phone??''),
-      guide:x.educational_guide, classrooms:x.classrooms,
-      girls:x.students?.girls, boys:x.students?.boys, total:x.students?.total,
-      facility:x.facility_type, gis:x.GIS,
-      lat:Number(x.location?.latitude), lon:Number(x.location?.longitude)
-    })).filter(x=>x.name);
+    schools=(data.schools||[]).map(x=>{
+      const gisCoordinates=parseGISCoordinates(x.GIS);
+      const locationLat=Number(x.location?.latitude);
+      const locationLon=Number(x.location?.longitude);
+      const coordinates=gisCoordinates || (
+        Number.isFinite(locationLat) && Number.isFinite(locationLon)
+          ? {lat:locationLat,lon:locationLon} : {lat:NaN,lon:NaN}
+      );
+      return {
+        name:x.school_name, code:String(x.school_code??''), manager:x.manager_name,
+        personnelCode:String(x.manager_personnel_code??''), phone:String(x.manager_phone??''),
+        guide:x.educational_guide, classrooms:x.classrooms,
+        girls:x.students?.girls, boys:x.students?.boys, total:x.students?.total,
+        facility:x.facility_type, gis:x.GIS,
+        lat:coordinates.lat, lon:coordinates.lon
+      };
+    }).filter(x=>x.name);
     if(schools.length!==79) throw new Error('Expected 79 records, got '+schools.length);
     render();
     updateStats();
